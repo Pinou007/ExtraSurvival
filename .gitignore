@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+HyperXray/
+HyperFonts/
+HyperBetterGrass/
+Datapacks/*/versions/
+Plugins/_lib/
+Plugins/*/_classes/
