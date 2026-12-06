@@ -153,54 +153,90 @@ def java_p_anti_mob_grief(pkg: str, cls: str) -> str:
     return f"""
 package {pkg};
 
+import dev.pinou.compat.Compat;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class {cls} extends JavaPlugin implements Listener {{
     private boolean enabledFeature;
+    private boolean disablePhantoms;
 
     @Override
     public void onEnable() {{
         saveDefaultConfig();
         enabledFeature = getConfig().getBoolean("enabled", true);
+        disablePhantoms = getConfig().getBoolean("disable-phantoms", false);
         Bukkit.getPluginManager().registerEvents(this, this);
-        getLogger().info("[pAntiMobGrief] Loaded!");
+        applyRules();
+        getLogger().info("[pAntiMobGrief] Loaded! disable-phantoms=" + disablePhantoms);
     }}
 
-    @EventHandler
-    public void onEntityExplode(EntityExplodeEvent e) {{
-        if (enabledFeature && !(e.getEntity() instanceof Player)) {{
-            e.blockList().clear();
+    private void applyRules() {{
+        for (World w : Bukkit.getWorlds()) {{
+            Compat.setBoolGameRule(w, !disablePhantoms, "spawn_phantoms", "doInsomnia");
         }}
     }}
 
     @EventHandler
+    public void onEntityExplode(EntityExplodeEvent e) {{
+        if (enabledFeature && !(e.getEntity() instanceof Player)) e.blockList().clear();
+    }}
+
+    @EventHandler
     public void onEntityChangeBlock(EntityChangeBlockEvent e) {{
-        if (enabledFeature && !(e.getEntity() instanceof Player)) {{
+        if (enabledFeature && !(e.getEntity() instanceof Player)) e.setCancelled(true);
+    }}
+
+    @EventHandler
+    public void onPhantomSpawn(CreatureSpawnEvent e) {{
+        if (disablePhantoms && e.getEntityType() == EntityType.PHANTOM) e.setCancelled(true);
+    }}
+
+    @EventHandler
+    public void onPhantomEggClick(PlayerInteractEvent e) {{
+        if (!disablePhantoms) return;
+        if ((e.getAction() == Action.RIGHT_CLICK_AIR || e.getAction() == Action.RIGHT_CLICK_BLOCK)
+                && e.getItem() != null && e.getItem().getType() == Material.PHANTOM_SPAWN_EGG) {{
             e.setCancelled(true);
+            e.getPlayer().sendMessage(ChatColor.RED + "[pAntiMobGrief] Phantoms are currently disabled!");
         }}
     }}
 
     @Override
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {{
-        if (args.length > 0 && args[0].equalsIgnoreCase("disable")) {{
-            enabledFeature = false;
-        }} else if (args.length > 0 && args[0].equalsIgnoreCase("enable")) {{
-            enabledFeature = true;
-        }} else {{
-            enabledFeature = !enabledFeature;
+        if (args.length > 0 && args[0].equalsIgnoreCase("phantoms")) {{
+            disablePhantoms = !disablePhantoms;
+            getConfig().set("disable-phantoms", disablePhantoms);
+            saveConfig();
+            applyRules();
+            sender.sendMessage(ChatColor.AQUA + "[pAntiMobGrief] Disable Phantoms: " + disablePhantoms);
+            return true;
         }}
+        if (args.length > 0 && args[0].equalsIgnoreCase("disable")) enabledFeature = false;
+        else if (args.length > 0 && args[0].equalsIgnoreCase("enable")) enabledFeature = true;
+        else if (args.length > 0 && args[0].equalsIgnoreCase("settings")) {{
+            sender.sendMessage(ChatColor.GOLD + "=== pAntiMobGrief Settings ===");
+            sender.sendMessage(ChatColor.GRAY + "- Mob Grief Protection: " + enabledFeature);
+            sender.sendMessage(ChatColor.GRAY + "- Disable Phantoms: " + disablePhantoms + " (/pantimobgrief phantoms)");
+            return true;
+        }} else enabledFeature = !enabledFeature;
         getConfig().set("enabled", enabledFeature);
         saveConfig();
-        sender.sendMessage(ChatColor.AQUA + "[pAntiMobGrief] Enabled: " + enabledFeature);
+        sender.sendMessage(ChatColor.AQUA + "[pAntiMobGrief] Mob Grief Protection: " + enabledFeature + " | Disable Phantoms: " + disablePhantoms);
         return true;
     }}
 }}
@@ -621,9 +657,17 @@ public class {cls} extends JavaPlugin implements Listener {{
             AttributeInstance inst = maxAttr != null ? le.getAttribute(maxAttr) : null;
             double maxHp = inst != null ? inst.getValue() : 20.0;
             double hp = Math.max(0.0, le.getHealth());
-            int bars = (int) Math.round((hp / maxHp) * 10.0);
-            String bar = ChatColor.GREEN + "|".repeat(Math.max(0, bars)) + ChatColor.DARK_GRAY + "|".repeat(Math.max(0, 10 - bars));
-            le.setCustomName(ChatColor.DARK_GRAY + "[" + bar + ChatColor.DARK_GRAY + "] " + ChatColor.WHITE + String.format("%.1f/%.0f HP", hp, maxHp));
+            int curHearts = (int) Math.ceil(hp / 2.0);
+            int maxHearts = (int) Math.ceil(maxHp / 2.0);
+            String label;
+            if (maxHearts <= 10) {{
+                label = ChatColor.RED + "\\u2764".repeat(Math.max(0, curHearts)) + ChatColor.DARK_GRAY + "\\u2661".repeat(Math.max(0, maxHearts - curHearts));
+            }} else {{
+                int scaled = (int) Math.round((hp / maxHp) * 10.0);
+                label = ChatColor.RED + "\\u2764".repeat(Math.max(0, scaled)) + ChatColor.DARK_GRAY + "\\u2661".repeat(Math.max(0, 10 - scaled))
+                        + ChatColor.WHITE + " (" + curHearts + "/" + maxHearts + "\\u2764)";
+            }}
+            le.setCustomName(label);
             le.setCustomNameVisible(true);
             expireAt.put(le.getUniqueId(), System.currentTimeMillis() + getConfig().getLong("hide-after-ms", 5000L));
         }}, 1L);
@@ -653,15 +697,20 @@ import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.player.PlayerAnimationEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.List;
 
 public class {cls} extends JavaPlugin implements Listener {{
     private NamespacedKey tierKey;
@@ -673,25 +722,60 @@ public class {cls} extends JavaPlugin implements Listener {{
         getLogger().info("[pMultitool] Loaded!");
     }}
 
-    @EventHandler
-    public void onMineClick(PlayerInteractEvent e) {{
-        if (e.getAction() != Action.LEFT_CLICK_BLOCK || e.getClickedBlock() == null) return;
-        ItemStack hand = e.getPlayer().getInventory().getItemInMainHand();
-        if (hand.getType() == Material.AIR || !hand.hasItemMeta()) return;
-        String tier = hand.getItemMeta().getPersistentDataContainer().get(tierKey, PersistentDataType.STRING);
-        if (tier == null) return;
-
-        Block b = e.getClickedBlock();
-        String kind = "PICKAXE";
-        if (Tag.MINEABLE_AXE.isTagged(b.getType())) kind = "AXE";
-        else if (Tag.MINEABLE_SHOVEL.isTagged(b.getType())) kind = "SHOVEL";
-        else if (Tag.MINEABLE_HOE.isTagged(b.getType())) kind = "HOE";
-
+    private void swapTool(Player p, ItemStack hand, String tier, String kind) {{
         Material target = Material.matchMaterial(tier.toUpperCase() + "_" + kind);
         if (target != null && hand.getType() != target) {{
             ItemStack swapped = hand.clone();
             swapped.setType(target);
-            e.getPlayer().getInventory().setItemInMainHand(swapped);
+            p.getInventory().setItemInMainHand(swapped);
+        }}
+    }}
+
+    private String getTier(ItemStack hand) {{
+        if (hand == null || hand.getType() == Material.AIR || !hand.hasItemMeta()) return null;
+        return hand.getItemMeta().getPersistentDataContainer().get(tierKey, PersistentDataType.STRING);
+    }}
+
+    private String kindForBlock(Block b) {{
+        Material m = b.getType();
+        if (Tag.MINEABLE_AXE.isTagged(m)) return "AXE";
+        if (Tag.MINEABLE_SHOVEL.isTagged(m)) return "SHOVEL";
+        if (Tag.MINEABLE_HOE.isTagged(m)) return "HOE";
+        if (Tag.MINEABLE_PICKAXE.isTagged(m)) return "PICKAXE";
+        return "PICKAXE"; // Fallback if block has no mineable tag
+    }}
+
+    @EventHandler
+    public void onMineClick(PlayerInteractEvent e) {{
+        if (e.getAction() != Action.LEFT_CLICK_BLOCK || e.getClickedBlock() == null) return;
+        ItemStack hand = e.getPlayer().getInventory().getItemInMainHand();
+        String tier = getTier(hand);
+        if (tier != null) swapTool(e.getPlayer(), hand, tier, kindForBlock(e.getClickedBlock()));
+    }}
+
+    @EventHandler
+    public void onSwing(PlayerAnimationEvent e) {{
+        Player p = e.getPlayer();
+        ItemStack hand = p.getInventory().getItemInMainHand();
+        String tier = getTier(hand);
+        if (tier == null) return;
+        var res = p.getWorld().rayTraceEntities(p.getEyeLocation(), p.getEyeLocation().getDirection(), 5.0, ent -> ent != p && ent instanceof LivingEntity);
+        if (res != null && res.getHitEntity() instanceof LivingEntity) {{
+            swapTool(p, hand, tier, "SWORD");
+            return;
+        }}
+        Block target = p.getTargetBlockExact(5);
+        if (target != null && !target.getType().isAir()) {{
+            swapTool(p, hand, tier, kindForBlock(target));
+        }}
+    }}
+
+    @EventHandler
+    public void onHitEntity(EntityDamageByEntityEvent e) {{
+        if (e.getDamager() instanceof Player p) {{
+            ItemStack hand = p.getInventory().getItemInMainHand();
+            String tier = getTier(hand);
+            if (tier != null) swapTool(p, hand, tier, "SWORD");
         }}
     }}
 
@@ -704,15 +788,21 @@ public class {cls} extends JavaPlugin implements Listener {{
             p.sendMessage(ChatColor.RED + "Usage: /pmultitool <stone|iron|diamond|netherite>");
             return true;
         }}
+        String pretty = tier.substring(0, 1) + tier.substring(1).toLowerCase();
         ItemStack item = new ItemStack(mat);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {{
-            meta.setDisplayName(ChatColor.AQUA + tier.substring(0, 1) + tier.substring(1).toLowerCase() + " Multitool");
+            meta.setDisplayName(ChatColor.AQUA + "" + ChatColor.BOLD + "\\u2726 OmniTool [" + pretty + "] \\u2726");
+            meta.setLore(List.of(
+                ChatColor.GRAY + "Auto-adapts to blocks & mobs",
+                ChatColor.GOLD + "Pickaxe | Axe | Shovel | Hoe | Sword",
+                ChatColor.GREEN + "Keeps durability & enchantments"
+            ));
             meta.getPersistentDataContainer().set(tierKey, PersistentDataType.STRING, tier);
             item.setItemMeta(meta);
         }}
         p.getInventory().addItem(item);
-        p.sendMessage(ChatColor.GREEN + "[pMultitool] Given " + tier + " Multitool!");
+        p.sendMessage(ChatColor.GREEN + "[pMultitool] Given " + pretty + " OmniTool!");
         return true;
     }}
 }}
@@ -729,15 +819,20 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.lang.reflect.Method;
+import java.util.List;
 
 public class {cls} extends JavaPlugin implements Listener {{
     private NamespacedKey pocketKey;
@@ -763,15 +858,26 @@ public class {cls} extends JavaPlugin implements Listener {{
     @Override
     public boolean onCommand(CommandSender s, Command c, String l, String[] a) {{
         if (!(s instanceof Player p)) return true;
-        ItemStack item = new ItemStack(Material.ENDER_CHEST);
+        // Use PAPER (non-placeable!) styled as Ender Chest via item_model when on 1.21.2+
+        ItemStack item = new ItemStack(Material.PAPER);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {{
-            meta.setDisplayName(ChatColor.LIGHT_PURPLE + "Ender Pocket");
+            meta.setDisplayName(ChatColor.LIGHT_PURPLE + "" + ChatColor.BOLD + "Ender Pocket");
+            meta.setLore(List.of(
+                ChatColor.GRAY + "Right-click anywhere (Overworld, Nether, End)",
+                ChatColor.GREEN + "Cannot be placed as a block"
+            ));
+            meta.addEnchant(Enchantment.UNBREAKING, 1, true);
+            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            try {{
+                Method m = meta.getClass().getMethod("setItemModel", NamespacedKey.class);
+                m.invoke(meta, NamespacedKey.minecraft("ender_chest"));
+            }} catch (Throwable ignored) {{}}
             meta.getPersistentDataContainer().set(pocketKey, PersistentDataType.BYTE, (byte) 1);
             item.setItemMeta(meta);
         }}
         p.getInventory().addItem(item);
-        p.sendMessage(ChatColor.LIGHT_PURPLE + "[pEnderPocket] Right-click to open your Ender Chest anywhere!");
+        p.sendMessage(ChatColor.LIGHT_PURPLE + "[pEnderPocket] Right-click anywhere to open your Ender Chest!");
         return true;
     }}
 }}
@@ -838,6 +944,8 @@ package {pkg};
 
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -846,16 +954,21 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.AsyncPlayerPreLoginEvent;
+import org.bukkit.event.player.PlayerMoveEvent;
+import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class {cls} extends JavaPlugin implements Listener {{
     private boolean enabledFeature;
     private File bansFile;
     private YamlConfiguration bans;
+    private final Map<UUID, Location> deathLocks = new ConcurrentHashMap<>();
 
     @Override
     public void onEnable() {{
@@ -864,6 +977,36 @@ public class {cls} extends JavaPlugin implements Listener {{
         bansFile = new File(getDataFolder(), "bans.yml");
         bans = YamlConfiguration.loadConfiguration(bansFile);
         Bukkit.getPluginManager().registerEvents(this, this);
+
+        Bukkit.getScheduler().runTaskTimer(this, () -> {{
+            if (!enabledFeature) return;
+            long now = System.currentTimeMillis();
+            for (Player p : Bukkit.getOnlinePlayers()) {{
+                long until = bans.getLong(p.getUniqueId().toString(), 0L);
+                if (until <= 0) continue;
+                long rem = until - now;
+                if (rem <= 0) {{
+                    bans.set(p.getUniqueId().toString(), null);
+                    saveBans();
+                    deathLocks.remove(p.getUniqueId());
+                    p.setGameMode(GameMode.SURVIVAL);
+                    p.sendTitle("", "", 0, 1, 0);
+                    p.sendMessage(ChatColor.GREEN + "[pDeathBan] Your death lockout has expired. Welcome back!");
+                }} else {{
+                    if (p.getGameMode() != GameMode.SPECTATOR) p.setGameMode(GameMode.SPECTATOR);
+                    Location lock = deathLocks.get(p.getUniqueId());
+                    if (lock != null && (!p.getWorld().equals(lock.getWorld()) || p.getLocation().distanceSquared(lock) > 0.25)) {{
+                        p.teleport(lock);
+                    }}
+                    long secs = (rem / 1000L);
+                    long m = secs / 60L;
+                    long s = secs % 60L;
+                    p.sendTitle(ChatColor.RED + "" + ChatColor.BOLD + "YOU DIED",
+                                ChatColor.GRAY + "Respawn in " + ChatColor.GOLD + String.format("%02d:%02d", m, s),
+                                0, 25, 5);
+                }}
+            }}
+        }}, 20L, 20L);
         getLogger().info("[pDeathBan] Loaded! Duration=" + getConfig().getLong("ban-minutes", 30) + " min (real-time)");
     }}
 
@@ -879,14 +1022,37 @@ public class {cls} extends JavaPlugin implements Listener {{
         long until = System.currentTimeMillis() + mins * 60_000L;
         bans.set(p.getUniqueId().toString(), until);
         saveBans();
-        Bukkit.getScheduler().runTaskLater(this, () -> {{
-            if (p.isOnline()) p.kickPlayer(ChatColor.RED + "You died! Death ban active for " + mins + " minutes.");
-        }}, 2L);
+        Location loc = p.getLocation().getBlock().getLocation().add(0.5, 0.0, 0.5);
+        deathLocks.put(p.getUniqueId(), loc);
+        if (getConfig().getString("mode", "spectator").equalsIgnoreCase("kick")) {{
+            Bukkit.getScheduler().runTaskLater(this, () -> {{
+                if (p.isOnline()) p.kickPlayer(ChatColor.RED + "You died! Death ban active for " + mins + " minutes.");
+            }}, 2L);
+        }}
+    }}
+
+    @EventHandler
+    public void onRespawn(PlayerRespawnEvent e) {{
+        if (!enabledFeature) return;
+        Location lock = deathLocks.get(e.getPlayer().getUniqueId());
+        if (lock != null) {{
+            e.setRespawnLocation(lock);
+            Bukkit.getScheduler().runTaskLater(this, () -> e.getPlayer().setGameMode(GameMode.SPECTATOR), 1L);
+        }}
+    }}
+
+    @EventHandler
+    public void onMove(PlayerMoveEvent e) {{
+        if (!enabledFeature) return;
+        Location lock = deathLocks.get(e.getPlayer().getUniqueId());
+        if (lock != null && e.getTo() != null && (!e.getTo().getWorld().equals(lock.getWorld()) || e.getTo().distanceSquared(lock) > 0.25)) {{
+            e.setTo(lock);
+        }}
     }}
 
     @EventHandler
     public void onPreLogin(AsyncPlayerPreLoginEvent e) {{
-        if (!enabledFeature) return;
+        if (!enabledFeature || !getConfig().getString("mode", "spectator").equalsIgnoreCase("kick")) return;
         String key = e.getUniqueId().toString();
         long until = bans.getLong(key, 0L);
         long rem = until - System.currentTimeMillis();
@@ -905,7 +1071,9 @@ public class {cls} extends JavaPlugin implements Listener {{
             @SuppressWarnings("deprecation")
             var off = Bukkit.getOfflinePlayer(a[1]);
             bans.set(off.getUniqueId().toString(), null);
+            deathLocks.remove(off.getUniqueId());
             saveBans();
+            if (off.isOnline() && off.getPlayer() != null) off.getPlayer().setGameMode(GameMode.SURVIVAL);
             s.sendMessage(ChatColor.GREEN + "[pDeathBan] Unbanned " + a[1]);
             return true;
         }}
@@ -1040,11 +1208,11 @@ public class {cls} extends JavaPlugin implements Listener {{
         World w = e.getClickedBlock().getWorld();
         Bukkit.getScheduler().runTaskLater(this, () -> {{
             if (e.getPlayer().isSleeping()) {{
-                w.setTime(w.getTime() < 12541 ? 13000L : 1000L);
+                w.setFullTime(w.getFullTime() + 24000L);
                 w.setStorm(false);
                 w.setThundering(false);
                 e.getPlayer().wakeup(false);
-                e.getPlayer().sendMessage(ChatColor.AQUA + "[pSleepAnytime] Rested!");
+                e.getPlayer().sendMessage(ChatColor.AQUA + "[pSleepAnytime] Slept! 1 full day passed (+24000 ticks).");
             }}
         }}, 25L);
     }}
@@ -1127,18 +1295,33 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
-public class {cls} extends JavaPlugin {{
+public class {cls} extends JavaPlugin implements Listener {{
+    private final List<NamespacedKey> keys = new ArrayList<>();
+
     @Override
     public void onEnable() {{
         saveDefaultConfig();
+        Bukkit.getPluginManager().registerEvents(this, this);
         registerAll();
+        for (Player p : Bukkit.getOnlinePlayers()) p.discoverRecipes(keys);
         getLogger().info("[pCraftRecipes] Loaded custom endgame recipes!");
+    }}
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent e) {{
+        e.getPlayer().discoverRecipes(keys);
     }}
 
     private void add(String id, Material out, String r1, String r2, String r3, Object... ing) {{
@@ -1151,9 +1334,11 @@ public class {cls} extends JavaPlugin {{
             sr.setIngredient((Character) ing[i], (Material) ing[i + 1]);
         }}
         Bukkit.addRecipe(sr);
+        keys.add(key);
     }}
 
     private void registerAll() {{
+        keys.clear();
         add("elytra", Material.ELYTRA, "PSP", "ENE", "MLM",
             'P', Material.PHANTOM_MEMBRANE, 'S', Material.SHULKER_SHELL, 'E', Material.END_ROD,
             'N', Material.NETHER_STAR, 'M', Material.DIAMOND_BLOCK, 'L', Material.LEATHER);
@@ -1197,9 +1382,16 @@ public class {cls} extends JavaPlugin {{
 
     @Override
     public boolean onCommand(CommandSender s, Command c, String l, String[] a) {{
+        if (a.length > 0 && a[0].equalsIgnoreCase("list")) {{
+            s.sendMessage(ChatColor.GOLD + "=== pCraftRecipes (Unlocked in Crafting Book) ===");
+            s.sendMessage(ChatColor.AQUA + "- Elytra, Trident, Totem of Undying, Enchanted Golden Apple");
+            s.sendMessage(ChatColor.AQUA + "- Spawner, Budding Amethyst, Reinforced Deepslate, Saddle, Name Tag, Bell, Cobweb, 12 Music Discs");
+            return true;
+        }}
         reloadConfig();
         registerAll();
-        s.sendMessage(ChatColor.GREEN + "[pCraftRecipes] Recipes reloaded!");
+        for (Player p : Bukkit.getOnlinePlayers()) p.discoverRecipes(keys);
+        s.sendMessage(ChatColor.GREEN + "[pCraftRecipes] Recipes reloaded & unlocked!");
         return true;
     }}
 }}
@@ -1208,7 +1400,7 @@ public class {cls} extends JavaPlugin {{
 
 PLUGINS = [
     ("pNoPhantoms", "ExtraNoPhantoms", "pnophantoms", java_p_no_phantoms, "enabled: true\n"),
-    ("pAntiMobGrief", "ExtraAntiMobGrief", "pantimobgrief", java_p_anti_mob_grief, "enabled: true\n"),
+    ("pAntiMobGrief", "ExtraAntiMobGrief", "pantimobgrief", java_p_anti_mob_grief, "enabled: true\ndisable-phantoms: false\n"),
     ("pMobHeads", "ExtraMobHeads", "pmobheads", java_p_mob_heads, "enabled: true\nbase-chance: 0.10\nlooting-bonus: 0.03\n"),
     ("pMobEggDrops", "ExtraMobEggDrops", "pmobeggdrops", java_p_mob_egg_drops, "enabled: true\npassive-chance: 0.12\nhostile-chance: 0.06\nrare-chance: 0.03\nlooting-bonus: 0.02\n"),
     ("pOldPvP", "ExtraOldPvP", "poldpvp", java_p_old_pvp, "enabled: true\n"),
@@ -1218,7 +1410,7 @@ PLUGINS = [
     ("pMultitool", "ExtraMultitool", "pmultitool", java_p_multitool, "enabled: true\n"),
     ("pEnderPocket", "ExtraEnderPocket", "penderpocket", java_p_ender_pocket, "enabled: true\n"),
     ("pPlayerHeadDrop", "ExtraPlayerHeadDrop", "pplayerheaddrop", java_p_player_head_drop, "enabled: true\nrequire-player-kill: true\n"),
-    ("pDeathBan", "ExtraDeathBan", "pdeathban", java_p_death_ban, "enabled: true\nban-minutes: 30\n"),
+    ("pDeathBan", "ExtraDeathBan", "pdeathban", java_p_death_ban, "enabled: true\nmode: spectator\nban-minutes: 30\n"),
     ("pMineableSpawner", "ExtraMineableSpawner", "pmineablespawner", java_p_mineable_spawner, "require-silk-touch: false\n"),
     ("pSleepAnytime", "ExtraSleepAnytime", "psleepanytime", java_p_sleep_anytime, "enabled: true\n"),
     ("pNoLocateBar", "ExtraNoLocateBar", "pnolocatebar", java_p_no_locate_bar, "enabled: true\n"),
@@ -1454,6 +1646,16 @@ public class pHyperSurvival extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onHit(EntityDamageByEntityEvent e) {
+        if (e.getDamager() instanceof Player p && getConfig().getBoolean("modules.multitool", true)) {
+            ItemStack hand = p.getInventory().getItemInMainHand();
+            if (hand.hasItemMeta()) {
+                String tier = hand.getItemMeta().getPersistentDataContainer().get(tierKey, PersistentDataType.STRING);
+                if (tier != null) {
+                    Material swMat = Material.matchMaterial(tier.toUpperCase() + "_SWORD");
+                    if (swMat != null && hand.getType() != swMat) { ItemStack sw = hand.clone(); sw.setType(swMat); p.getInventory().setItemInMainHand(sw); }
+                }
+            }
+        }
         if (!getConfig().getBoolean("modules.mob-health-bar", true) || !(e.getEntity() instanceof LivingEntity le) || le instanceof Player) return;
         if (le.getCustomName() != null && !hpExpire.containsKey(le.getUniqueId())) return;
         Bukkit.getScheduler().runTaskLater(this, () -> {
@@ -1461,9 +1663,12 @@ public class pHyperSurvival extends JavaPlugin implements Listener {
             Attribute a = Compat.resolveAttribute("max_health", "GENERIC_MAX_HEALTH");
             double maxHp = (a != null && le.getAttribute(a) != null) ? le.getAttribute(a).getValue() : 20.0;
             double hp = Math.max(0.0, le.getHealth());
-            int bars = (int) Math.round((hp / maxHp) * 10.0);
-            String bar = ChatColor.GREEN + "|".repeat(Math.max(0, bars)) + ChatColor.DARK_GRAY + "|".repeat(Math.max(0, 10 - bars));
-            le.setCustomName(ChatColor.DARK_GRAY + "[" + bar + ChatColor.DARK_GRAY + "] " + ChatColor.WHITE + String.format("%.1f/%.0f HP", hp, maxHp));
+            int curH = (int) Math.ceil(hp / 2.0);
+            int maxH = (int) Math.ceil(maxHp / 2.0);
+            String label = (maxH <= 10)
+                ? ChatColor.RED + "\\u2764".repeat(Math.max(0, curH)) + ChatColor.DARK_GRAY + "\\u2661".repeat(Math.max(0, maxH - curH))
+                : ChatColor.RED + "\\u2764".repeat(Math.max(0, (int) Math.round((hp / maxHp) * 10.0))) + ChatColor.WHITE + " (" + curH + "/" + maxH + "\\u2764)";
+            le.setCustomName(label);
             le.setCustomNameVisible(true);
             hpExpire.put(le.getUniqueId(), System.currentTimeMillis() + 5000L);
         }, 1L);
@@ -1488,7 +1693,7 @@ public class pHyperSurvival extends JavaPlugin implements Listener {
             e.setCancelled(true);
             p.sleep(e.getClickedBlock().getLocation(), true);
             World w = e.getClickedBlock().getWorld();
-            Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isSleeping()) { w.setTime(w.getTime() < 12541 ? 13000L : 1000L); w.setStorm(false); p.wakeup(false); } }, 25L);
+            Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isSleeping()) { w.setFullTime(w.getFullTime() + 24000L); w.setStorm(false); p.wakeup(false); } }, 25L);
         }
         if (e.getAction() == Action.LEFT_CLICK_BLOCK && e.getClickedBlock() != null && getConfig().getBoolean("modules.multitool", true)) {
             ItemStack hand = p.getInventory().getItemInMainHand();
@@ -1551,9 +1756,15 @@ public class pHyperSurvival extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
         if (s instanceof Player p && a.length > 0 && a[0].equalsIgnoreCase("enderpocket")) {
-            ItemStack item = new ItemStack(Material.ENDER_CHEST);
+            ItemStack item = new ItemStack(Material.PAPER);
             ItemMeta m = item.getItemMeta();
-            if (m != null) { m.setDisplayName(ChatColor.LIGHT_PURPLE + "Ender Pocket"); m.getPersistentDataContainer().set(pocketKey, PersistentDataType.BYTE, (byte) 1); item.setItemMeta(m); }
+            if (m != null) {
+                m.setDisplayName(ChatColor.LIGHT_PURPLE + "" + ChatColor.BOLD + "Ender Pocket");
+                m.setLore(List.of(ChatColor.GRAY + "Right-click anywhere", ChatColor.GREEN + "Cannot be placed as a block"));
+                try { m.getClass().getMethod("setItemModel", NamespacedKey.class).invoke(m, NamespacedKey.minecraft("ender_chest")); } catch (Throwable ignored) {}
+                m.getPersistentDataContainer().set(pocketKey, PersistentDataType.BYTE, (byte) 1);
+                item.setItemMeta(m);
+            }
             p.getInventory().addItem(item);
             return true;
         }
@@ -1561,9 +1772,15 @@ public class pHyperSurvival extends JavaPlugin implements Listener {
             String tier = a.length > 1 ? a[1].toUpperCase() : "DIAMOND";
             Material mat = Material.matchMaterial(tier + "_PICKAXE");
             if (mat != null) {
+                String pretty = tier.substring(0, 1) + tier.substring(1).toLowerCase();
                 ItemStack item = new ItemStack(mat);
                 ItemMeta m = item.getItemMeta();
-                if (m != null) { m.setDisplayName(ChatColor.AQUA + tier + " Multitool"); m.getPersistentDataContainer().set(tierKey, PersistentDataType.STRING, tier); item.setItemMeta(m); }
+                if (m != null) {
+                    m.setDisplayName(ChatColor.AQUA + "" + ChatColor.BOLD + "\\u2726 OmniTool [" + pretty + "] \\u2726");
+                    m.setLore(List.of(ChatColor.GRAY + "Auto-adapts to blocks & mobs", ChatColor.GOLD + "Pickaxe | Axe | Shovel | Hoe | Sword"));
+                    m.getPersistentDataContainer().set(tierKey, PersistentDataType.STRING, tier);
+                    item.setItemMeta(m);
+                }
                 p.getInventory().addItem(item);
             }
             return true;

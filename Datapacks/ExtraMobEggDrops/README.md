@@ -1,6 +1,6 @@
 # ExtraMobEggDrops
 
-![ExtraMobEggDrops pictogram icon](./icon.png)
+![ExtraMobEggDrops icon](./icon.png)
 
 Adds rare official spawn egg drops for every mob in Minecraft when killed by a player.
 

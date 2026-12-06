@@ -1,8 +1,8 @@
 # ExtraSleepAnytime
 
-![ExtraSleepAnytime pictogram icon](./icon.png)
+![ExtraSleepAnytime icon](./icon.png)
 
-Allows sleeping in a bed at any time (even during the day) regardless of other players online.
+Allows sleeping in a bed at any time, advancing a full day (+24000 ticks) even during daytime.
 
 ## Commands
 

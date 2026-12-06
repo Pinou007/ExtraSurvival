@@ -1,6 +1,6 @@
 # ExtraPlayerHeadDrop
 
-![ExtraPlayerHeadDrop pictogram icon](./icon.png)
+![ExtraPlayerHeadDrop icon](./icon.png)
 
 Drops the killed player's head with their skin in PvP combat.
 

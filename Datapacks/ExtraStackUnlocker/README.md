@@ -1,6 +1,6 @@
 # ExtraStackUnlocker
 
-![ExtraStackUnlocker pictogram icon](./icon.png)
+![ExtraStackUnlocker icon](./icon.png)
 
 Unlocks stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books, Totems, and more.
 

@@ -6,15 +6,20 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.lang.reflect.Method;
+import java.util.List;
 
 public class pEnderPocket extends JavaPlugin implements Listener {
     private NamespacedKey pocketKey;
@@ -40,15 +45,26 @@ public class pEnderPocket extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
         if (!(s instanceof Player p)) return true;
-        ItemStack item = new ItemStack(Material.ENDER_CHEST);
+        // Use PAPER (non-placeable!) styled as Ender Chest via item_model when on 1.21.2+
+        ItemStack item = new ItemStack(Material.PAPER);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
-            meta.setDisplayName(ChatColor.LIGHT_PURPLE + "Ender Pocket");
+            meta.setDisplayName(ChatColor.LIGHT_PURPLE + "" + ChatColor.BOLD + "Ender Pocket");
+            meta.setLore(List.of(
+                ChatColor.GRAY + "Right-click anywhere (Overworld, Nether, End)",
+                ChatColor.GREEN + "Cannot be placed as a block"
+            ));
+            meta.addEnchant(Enchantment.UNBREAKING, 1, true);
+            meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
+            try {
+                Method m = meta.getClass().getMethod("setItemModel", NamespacedKey.class);
+                m.invoke(meta, NamespacedKey.minecraft("ender_chest"));
+            } catch (Throwable ignored) {}
             meta.getPersistentDataContainer().set(pocketKey, PersistentDataType.BYTE, (byte) 1);
             item.setItemMeta(meta);
         }
         p.getInventory().addItem(item);
-        p.sendMessage(ChatColor.LIGHT_PURPLE + "[pEnderPocket] Right-click to open your Ender Chest anywhere!");
+        p.sendMessage(ChatColor.LIGHT_PURPLE + "[pEnderPocket] Right-click anywhere to open your Ender Chest!");
         return true;
     }
 }

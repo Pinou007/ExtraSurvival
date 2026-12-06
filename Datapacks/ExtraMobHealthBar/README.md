@@ -1,8 +1,8 @@
 # ExtraMobHealthBar
 
-![ExtraMobHealthBar pictogram icon](./icon.png)
+![ExtraMobHealthBar icon](./icon.png)
 
-Displays a clean health bar above mobs when hit and restores normal state after 5 seconds.
+Displays heart emojis above mobs when hit and restores normal state after 5 seconds.
 
 ## Commands
 

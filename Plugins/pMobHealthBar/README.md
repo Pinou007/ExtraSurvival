@@ -1,8 +1,8 @@
 # pMobHealthBar
 
-![pMobHealthBar pictogram icon](./icon.png)
+![pMobHealthBar icon](./icon.png)
 
-Displays a clean health bar above mobs when hit and restores normal state after 5 seconds.
+Displays heart emojis above mobs when hit and restores normal state after 5 seconds.
 
 ## Server Compatibility
 
@@ -11,9 +11,6 @@ Displays a clean health bar above mobs when hit and restores normal state after 
 ## Commands and Configuration
 
 - Command: /pmobhealthbar (permission: pmobhealthbar.admin)
-- Configuration file: plugins/pMobHealthBar/config.yml
+- Config: plugins/pMobHealthBar/config.yml
 
-## Installation
 
-1. Download uilds/pMobHealthBar.jar.
-2. Place it in your server plugins/ folder and restart the server.

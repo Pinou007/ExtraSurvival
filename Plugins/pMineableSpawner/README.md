@@ -1,6 +1,6 @@
 # pMineableSpawner
 
-![pMineableSpawner pictogram icon](./icon.png)
+![pMineableSpawner icon](./icon.png)
 
 Allows mining Monster Spawners while keeping their mob type, with configurable pickaxe rules.
 
@@ -11,9 +11,6 @@ Allows mining Monster Spawners while keeping their mob type, with configurable p
 ## Commands and Configuration
 
 - Command: /pmineablespawner (permission: pmineablespawner.admin)
-- Configuration file: plugins/pMineableSpawner/config.yml
+- Config: plugins/pMineableSpawner/config.yml
 
-## Installation
 
-1. Download uilds/pMineableSpawner.jar.
-2. Place it in your server plugins/ folder and restart the server.

@@ -1,8 +1,8 @@
 # pAntiMobGrief
 
-![pAntiMobGrief pictogram icon](./icon.png)
+![pAntiMobGrief icon](./icon.png)
 
-Prevents all mobs (Endermen, Creepers, Ghasts, Withers, Zombies) from griefing blocks.
+Prevents all mobs from griefing blocks, with an optional Phantom toggle (disabled by default) in settings.
 
 ## Server Compatibility
 
@@ -11,9 +11,10 @@ Prevents all mobs (Endermen, Creepers, Ghasts, Withers, Zombies) from griefing b
 ## Commands and Configuration
 
 - Command: /pantimobgrief (permission: pantimobgrief.admin)
-- Configuration file: plugins/pAntiMobGrief/config.yml
+- Config: plugins/pAntiMobGrief/config.yml
 
-## Installation
+## Settings and Phantom Toggle
 
-1. Download uilds/pAntiMobGrief.jar.
-2. Place it in your server plugins/ folder and restart the server.
+- **Datapack / Mod**: Run /function extraantimobgrief:settings to open the clickable chat menu (includes **Disable Phantoms**, which is OFF by default).
+- **Plugin (pAntiMobGrief)**: Edit plugins/pAntiMobGrief/config.yml (disable-phantoms: false) or run /pantimobgrief phantoms / /pantimobgrief settings.
+

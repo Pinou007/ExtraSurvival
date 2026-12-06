@@ -1,6 +1,6 @@
 # ExtraNoLocateBar
 
-![ExtraNoLocateBar pictogram icon](./icon.png)
+![ExtraNoLocateBar icon](./icon.png)
 
 Disables the 1.21.6+ multiplayer Locator Bar by default.
 

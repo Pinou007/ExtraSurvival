@@ -35,11 +35,11 @@ public class pSleepAnytime extends JavaPlugin implements Listener {
         World w = e.getClickedBlock().getWorld();
         Bukkit.getScheduler().runTaskLater(this, () -> {
             if (e.getPlayer().isSleeping()) {
-                w.setTime(w.getTime() < 12541 ? 13000L : 1000L);
+                w.setFullTime(w.getFullTime() + 24000L);
                 w.setStorm(false);
                 w.setThundering(false);
                 e.getPlayer().wakeup(false);
-                e.getPlayer().sendMessage(ChatColor.AQUA + "[pSleepAnytime] Rested!");
+                e.getPlayer().sendMessage(ChatColor.AQUA + "[pSleepAnytime] Slept! 1 full day passed (+24000 ticks).");
             }
         }, 25L);
     }

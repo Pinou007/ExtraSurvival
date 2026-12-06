@@ -1,6 +1,6 @@
 # pNoPhantoms
 
-![pNoPhantoms pictogram icon](./icon.png)
+![pNoPhantoms icon](./icon.png)
 
 Disables natural phantom spawning and blocks manual phantom spawns with an English chat warning.
 
@@ -11,9 +11,6 @@ Disables natural phantom spawning and blocks manual phantom spawns with an Engli
 ## Commands and Configuration
 
 - Command: /pnophantoms (permission: pnophantoms.admin)
-- Configuration file: plugins/pNoPhantoms/config.yml
+- Config: plugins/pNoPhantoms/config.yml
 
-## Installation
 
-1. Download uilds/pNoPhantoms.jar.
-2. Place it in your server plugins/ folder and restart the server.

@@ -1,8 +1,8 @@
 # ExtraMultitool
 
-![ExtraMultitool pictogram icon](./icon.png)
+![ExtraMultitool icon](./icon.png)
 
-Adds Stone, Iron, Diamond, and Netherite Multitools that auto-switch to match the aimed block while keeping durability.
+OmniTool in Stone, Iron, Diamond, and Netherite that auto-adapts to any block or mob while keeping enchants and durability.
 
 ## Commands
 

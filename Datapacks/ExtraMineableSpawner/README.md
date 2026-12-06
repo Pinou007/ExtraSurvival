@@ -1,6 +1,6 @@
 # ExtraMineableSpawner
 
-![ExtraMineableSpawner pictogram icon](./icon.png)
+![ExtraMineableSpawner icon](./icon.png)
 
 Allows mining Monster Spawners while keeping their mob type, with configurable pickaxe rules.
 

@@ -1,22 +1,19 @@
 # ExtraAntiMobGrief Mod
 
-![ExtraAntiMobGrief pictogram icon](./icon.png)
+![ExtraAntiMobGrief icon](./icon.png)
 
-Prevents all mobs (Endermen, Creepers, Ghasts, Withers, Zombies) from griefing blocks.
+Prevents all mobs from griefing blocks, with an optional Phantom toggle (disabled by default) in settings.
 
 ## Supported Mod Loaders
 
-- **Fabric and Quilt** (1.16.5 through 26.2+, with Fabric API installed)
-- **Forge** (1.16.5 through 1.21+ via lowcodefml)
-- **NeoForge** (1.20.2 through 26.2+ via lowcodefml)
+- Fabric and Quilt (with Fabric API), Forge, and NeoForge (1.16.5 through 26.2+)
 
-## Files
+## Settings and Phantom Toggle
 
-- ExtraAntiMobGrief-Mod-1.20.2+.jar — For Minecraft 1.20.2 and newer
-- ExtraAntiMobGrief-Mod-1.16.5-1.20.1.jar — For Minecraft 1.16.5 through 1.20.1
-
+- **Datapack / Mod**: Run /function extraantimobgrief:settings to open the clickable chat menu (includes **Disable Phantoms**, which is OFF by default).
+- **Plugin (pAntiMobGrief)**: Edit plugins/pAntiMobGrief/config.yml (disable-phantoms: false) or run /pantimobgrief phantoms / /pantimobgrief settings.
 ## Commands
 
-- /function extraantimobgrief:disable — Disable the module
-- /function extraantimobgrief:enable — Enable the module
-- /function extraantimobgrief:status — Check status
+- /function extraantimobgrief:disable
+- /function extraantimobgrief:enable
+- /function extraantimobgrief:status

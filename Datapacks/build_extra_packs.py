@@ -37,10 +37,8 @@ def zip_dir(src_dir: Path, out_file: Path):
 # ============================================================================
 
 def make_pictogram(symbol: str, accent: tuple[int, int, int], size: int = 128) -> Image.Image:
-    """Create a sober, minimalist pictogram icon for datapacks/mods/plugins."""
     img = Image.new("RGBA", (size, size), (22, 26, 34, 255))
     d = ImageDraw.Draw(img)
-    # Thin subtle border
     d.rectangle([4, 4, size - 5, size - 5], outline=(*accent, 255), width=4)
 
     cx, cy = size // 2, size // 2
@@ -107,7 +105,6 @@ def make_pictogram(symbol: str, accent: tuple[int, int, int], size: int = 128) -
             d.line([(30, p), (98, p)], fill=col, width=2)
     else:
         d.polygon([(cx, 26), (98, cx), (cx, 102), (30, cx)], fill=col)
-
     return img
 
 
@@ -124,7 +121,7 @@ def make_mod_jar(datapack_dir: Path, mod_id: str, display_name: str, desc: str, 
     write_json(staging / "fabric.mod.json", {
         "schemaVersion": 1,
         "id": mod_id,
-        "version": "1.0.0",
+        "version": "1.1.0",
         "name": display_name,
         "description": desc,
         "authors": ["Pinou007"],
@@ -141,7 +138,7 @@ showAsResourcePack=false
 
 [[mods]]
 modId="{mod_id}"
-version="1.0.0"
+version="1.1.0"
 displayName="{display_name}"
 description="""{desc}"""
 
@@ -159,7 +156,7 @@ license="MIT"
 
 [[mods]]
 modId="{mod_id}"
-version="1.0.0"
+version="1.1.0"
 displayName="{display_name}"
 description="""{desc}"""
 
@@ -225,10 +222,10 @@ RARE_ELITE_MOBS = {
 
 def get_egg_chance(mob: str) -> tuple[float, float]:
     if mob in CLASSIC_PASSIVE_MOBS:
-        return (0.12, 0.03)   # 12% base -> 21% Looting III
+        return (0.12, 0.03)
     if mob in RARE_ELITE_MOBS:
-        return (0.03, 0.01)   # 3% base -> 6% Looting III
-    return (0.06, 0.02)       # 6% base -> 12% Looting III (hostile mobs)
+        return (0.03, 0.01)
+    return (0.06, 0.02)
 
 
 def make_chance_condition(chance: float, looting: float, modern_121: bool) -> dict:
@@ -243,11 +240,7 @@ def make_chance_condition(chance: float, looting: float, modern_121: bool) -> di
             "enchantment": "minecraft:looting",
             "unenchanted_chance": chance,
         }
-    return {
-        "condition": "minecraft:random_chance_with_looting",
-        "chance": chance,
-        "looting_multiplier": looting,
-    }
+    return {"condition": "minecraft:random_chance_with_looting", "chance": chance, "looting_multiplier": looting}
 
 
 def make_head_pool(mob: str, modern_121: bool, use_components: bool) -> dict | None:
@@ -274,12 +267,10 @@ def make_head_pool(mob: str, modern_121: bool, use_components: bool) -> dict | N
             entry = {
                 "type": "minecraft:item",
                 "name": "minecraft:player_head",
-                "functions": [
-                    {
-                        "function": "minecraft:set_nbt",
-                        "tag": json.dumps({"SkullOwner": prof, "display": {"Name": json.dumps({"text": label, "italic": False})}}),
-                    }
-                ],
+                "functions": [{
+                    "function": "minecraft:set_nbt",
+                    "tag": json.dumps({"SkullOwner": prof, "display": {"Name": json.dumps({"text": label, "italic": False})}}),
+                }],
             }
     return {"conditions": conds, "entries": [entry], "rolls": 1.0}
 
@@ -298,16 +289,13 @@ def make_egg_pool(mob: str, modern_121: bool) -> dict:
 
 def get_jar_entities_and_eggs(jar_path: Path, singular: bool) -> tuple[dict[str, dict], set[str]]:
     lt_prefix = "data/minecraft/loot_table/entities/" if singular else "data/minecraft/loot_tables/entities/"
-    entities = {}
-    eggs = set()
+    entities, eggs = {}, set()
     with zipfile.ZipFile(jar_path, "r") as z:
         for n in z.namelist():
             if n.startswith(lt_prefix) and n.endswith(".json") and "/" not in n[len(lt_prefix):]:
-                mob = n[len(lt_prefix):-5]
-                entities[mob] = json.loads(z.read(n).decode("utf-8"))
+                entities[n[len(lt_prefix):-5]] = json.loads(z.read(n).decode("utf-8"))
             elif (n.startswith("assets/minecraft/models/item/") or n.startswith("assets/minecraft/items/")) and n.endswith("_spawn_egg.json"):
-                mob = n.split("/")[-1][:-len("_spawn_egg.json")]
-                eggs.add(mob)
+                eggs.add(n.split("/")[-1][:-len("_spawn_egg.json")])
     return entities, eggs
 
 
@@ -330,7 +318,7 @@ def write_loot_overrides(out_dir: Path, jar_path: Path, singular: bool, modern_1
 
 
 # ============================================================================
-# 4. DATAPACK DEFINITIONS (17 PACKS)
+# 4. DATAPACK DEFINITIONS
 # ============================================================================
 
 def add_load_tick_tags(base: Path, singular: bool, ns: str, has_tick: bool = True):
@@ -373,13 +361,11 @@ def write_fns(base: Path, singular: bool, ns: str, fns: dict[str, str]):
         write_text(base / "data" / ns / fn_dir / f"{name}.mcfunction", body)
 
 
-# --- Individual Pack Builders ---
-
 def build_nophantoms(base: Path, singular: bool, ver_mode: str):
     ns = "extranophantoms"
     rule = "spawn_phantoms" if ver_mode == "1.21.11+" else "doInsomnia"
     add_load_tick_tags(base, singular, ns, has_tick=True)
-    fns = {
+    write_fns(base, singular, ns, {
         "load": f"""
 scoreboard objectives add {ns}.cfg dummy
 scoreboard objectives add {ns}.egg minecraft.used:minecraft.phantom_spawn_egg
@@ -392,9 +378,7 @@ execute if score #enabled {ns}.cfg matches 1 as @e[type=minecraft:phantom] run t
 execute if score #enabled {ns}.cfg matches 1 as @a[scores={{{ns}.egg=1..}}] run function {ns}:blocked_msg
 scoreboard players reset @a {ns}.egg
 """,
-        "blocked_msg": f"""
-tellraw @s {{"text":"[ExtraNoPhantoms] Phantoms are currently disabled! Use /function {ns}:enable to re-enable them.","color":"red"}}
-""",
+        "blocked_msg": f'tellraw @s {{"text":"[ExtraNoPhantoms] Phantoms are currently disabled! Use /function {ns}:enable to re-enable them.","color":"red"}}',
         "disable": f"""
 scoreboard objectives add {ns}.cfg dummy
 scoreboard players set #enabled {ns}.cfg 1
@@ -412,18 +396,27 @@ tellraw @a {{"text":"[ExtraNoPhantoms] Phantoms re-enabled.","color":"yellow"}}
 execute if score #enabled {ns}.cfg matches 1 run tellraw @s {{"text":"[ExtraNoPhantoms] Status: PHANTOMS DISABLED","color":"green"}}
 execute if score #enabled {ns}.cfg matches 0 run tellraw @s {{"text":"[ExtraNoPhantoms] Status: PHANTOMS ENABLED","color":"yellow"}}
 """,
-    }
-    write_fns(base, singular, ns, fns)
+    })
 
 
 def build_antimobgrief(base: Path, singular: bool, ver_mode: str):
+    """Prevents all mob griefing + includes optional Phantom disabling (OFF by default) with /function extraantimobgrief:settings."""
     ns = "extraantimobgrief"
+    rule = "spawn_phantoms" if ver_mode == "1.21.11+" else "doInsomnia"
     tag_blk = "tags/block" if singular else "tags/blocks"
     write_json(base / "data" / "minecraft" / tag_blk / "enderman_holdable.json", {"replace": True, "values": []})
     add_load_tick_tags(base, singular, ns, has_tick=True)
-    fns = add_toggle_header(ns, "ExtraAntiMobGrief")
-    hurt_line = "execute if score #enabled extraantimobgrief.cfg matches 1 as @e[type=minecraft:creeper,nbt={Fuse:1s},tag=!amg.hurt] at @s run function extraantimobgrief:creeper_hurt" if ver_mode != "1.16" else ""
-    fns["tick"] = f"""
+
+    fns = {
+        "load": f"""
+scoreboard objectives add {ns}.cfg dummy
+scoreboard objectives add {ns}.egg minecraft.used:minecraft.phantom_spawn_egg
+execute unless score #enabled {ns}.cfg matches 0..1 run scoreboard players set #enabled {ns}.cfg 1
+execute unless score #phantoms_off {ns}.cfg matches 0..1 run scoreboard players set #phantoms_off {ns}.cfg 0
+execute if score #phantoms_off {ns}.cfg matches 1 run gamerule {rule} false
+tellraw @a {{"text":"[ExtraAntiMobGrief] Loaded! Use /function {ns}:settings to configure.","color":"aqua"}}
+""",
+        "tick": f"""
 execute if score #enabled {ns}.cfg matches 1 as @e[type=minecraft:creeper,tag=!amg.ok] run data modify entity @s ExplosionRadius set value 0b
 execute if score #enabled {ns}.cfg matches 1 as @e[type=minecraft:creeper,tag=!amg.ok] run tag @s add amg.ok
 execute if score #enabled {ns}.cfg matches 1 as @e[type=minecraft:fireball,tag=!amg.ok] run data modify entity @s ExplosionPower set value 0b
@@ -432,8 +425,39 @@ execute if score #enabled {ns}.cfg matches 1 as @e[type=minecraft:wither_skull,t
 execute if score #enabled {ns}.cfg matches 1 as @e[type=minecraft:wither_skull,tag=!amg.ok] run tag @s add amg.ok
 execute if score #enabled {ns}.cfg matches 1 as @e[type=minecraft:zombie,tag=!amg.ok] run data modify entity @s CanBreakDoors set value 0b
 execute if score #enabled {ns}.cfg matches 1 as @e[type=minecraft:zombie,tag=!amg.ok] run tag @s add amg.ok
-{hurt_line}
-"""
+{f"execute if score #enabled {ns}.cfg matches 1 as @e[type=minecraft:creeper,nbt={{Fuse:1s}},tag=!amg.hurt] at @s run function {ns}:creeper_hurt" if ver_mode != "1.16" else ""}
+execute if score #phantoms_off {ns}.cfg matches 1 as @e[type=minecraft:phantom] run tp @s 0 -1000 0
+execute if score #phantoms_off {ns}.cfg matches 1 as @a[scores={{{ns}.egg=1..}}] run tellraw @s {{"text":"[ExtraAntiMobGrief] Phantoms are currently disabled!","color":"red"}}
+scoreboard players reset @a {ns}.egg
+""",
+        "settings": f"""
+tellraw @s {{"text":"=== ExtraAntiMobGrief Settings ===","color":"gold","bold":true}}
+execute if score #enabled {ns}.cfg matches 1 run tellraw @s ["",{{"text":"- Mob Grief Protection: "}},{{"text":"[ON] ","color":"green"}},{{"text":"[Click to Disable]","color":"gray","click_event":{{"action":"run_command","command":"/function {ns}:disable"}}}}]
+execute if score #enabled {ns}.cfg matches 0 run tellraw @s ["",{{"text":"- Mob Grief Protection: "}},{{"text":"[OFF] ","color":"red"}},{{"text":"[Click to Enable]","color":"gray","click_event":{{"action":"run_command","command":"/function {ns}:enable"}}}}]
+execute if score #phantoms_off {ns}.cfg matches 1 run tellraw @s ["",{{"text":"- Disable Phantoms: "}},{{"text":"[ON] ","color":"green"}},{{"text":"[Click to Allow Phantoms]","color":"gray","click_event":{{"action":"run_command","command":"/function {ns}:phantoms_off"}}}}]
+execute if score #phantoms_off {ns}.cfg matches 0 run tellraw @s ["",{{"text":"- Disable Phantoms: "}},{{"text":"[OFF] ","color":"yellow"}},{{"text":"[Click to Block Phantoms]","color":"gray","click_event":{{"action":"run_command","command":"/function {ns}:phantoms_on"}}}}]
+""" if ver_mode in ("1.21.5+", "1.21.11+") else f"""
+tellraw @s {{"text":"=== ExtraAntiMobGrief Settings ===","color":"gold","bold":true}}
+execute if score #enabled {ns}.cfg matches 1 run tellraw @s ["",{{"text":"- Mob Grief Protection: "}},{{"text":"[ON] ","color":"green"}},{{"text":"[Click to Disable]","color":"gray","clickEvent":{{"action":"run_command","value":"/function {ns}:disable"}}}}]
+execute if score #enabled {ns}.cfg matches 0 run tellraw @s ["",{{"text":"- Mob Grief Protection: "}},{{"text":"[OFF] ","color":"red"}},{{"text":"[Click to Enable]","color":"gray","clickEvent":{{"action":"run_command","value":"/function {ns}:enable"}}}}]
+execute if score #phantoms_off {ns}.cfg matches 1 run tellraw @s ["",{{"text":"- Disable Phantoms: "}},{{"text":"[ON] ","color":"green"}},{{"text":"[Click to Allow Phantoms]","color":"gray","clickEvent":{{"action":"run_command","value":"/function {ns}:phantoms_off"}}}}]
+execute if score #phantoms_off {ns}.cfg matches 0 run tellraw @s ["",{{"text":"- Disable Phantoms: "}},{{"text":"[OFF] ","color":"yellow"}},{{"text":"[Click to Block Phantoms]","color":"gray","clickEvent":{{"action":"run_command","value":"/function {ns}:phantoms_on"}}}}]
+""",
+        "phantoms_on": f"""
+scoreboard players set #phantoms_off {ns}.cfg 1
+gamerule {rule} false
+tp @e[type=minecraft:phantom] 0 -1000 0
+tellraw @a {{"text":"[ExtraAntiMobGrief] Phantoms are now DISABLED.","color":"green"}}
+""",
+        "phantoms_off": f"""
+scoreboard players set #phantoms_off {ns}.cfg 0
+gamerule {rule} true
+tellraw @a {{"text":"[ExtraAntiMobGrief] Phantoms are now ALLOWED (default).","color":"yellow"}}
+""",
+        "enable": f"scoreboard players set #enabled {ns}.cfg 1\ntellraw @a {{\"text\":\"[ExtraAntiMobGrief] Enabled.\",\"color\":\"green\"}}",
+        "disable": f"scoreboard players set #enabled {ns}.cfg 0\ntellraw @a {{\"text\":\"[ExtraAntiMobGrief] Disabled.\",\"color\":\"yellow\"}}",
+        "status": f"function {ns}:settings",
+    }
     if ver_mode != "1.16":
         fns["creeper_hurt"] = """
 tag @s add amg.hurt
@@ -446,13 +470,8 @@ def build_oldpvp(base: Path, singular: bool, ver_mode: str):
     ns = "extraoldpvp"
     attr = "minecraft:attack_speed" if ver_mode in ("1.21.2+", "1.21.5+", "1.21.11+") else "minecraft:generic.attack_speed"
     add_load_tick_tags(base, singular, ns, has_tick=True)
-    fns = add_toggle_header(
-        ns, "ExtraOldPvP",
-        extra_disable=f"execute as @a run attribute @s {attr} base set 4.0",
-    )
-    fns["tick"] = f"""
-execute if score #enabled {ns}.cfg matches 1 as @a run attribute @s {attr} base set 1024.0
-"""
+    fns = add_toggle_header(ns, "ExtraOldPvP", extra_disable=f"execute as @a run attribute @s {attr} base set 4.0")
+    fns["tick"] = f"execute if score #enabled {ns}.cfg matches 1 as @a run attribute @s {attr} base set 1024.0"
     write_fns(base, singular, ns, fns)
 
 
@@ -483,19 +502,11 @@ def build_worldheight(base: Path, singular: bool, ver_mode: str):
 def build_stackunlocker(base: Path, singular: bool, ver_mode: str):
     ns = "extrastackunlocker"
     add_load_tick_tags(base, singular, ns, has_tick=True)
-    fns = add_toggle_header(ns, "ExtraStackUnlocker", extra_load="execute unless score #max extrastackunlocker.cfg matches 1..99 run scoreboard players set #max extrastackunlocker.cfg 64")
+    fns = add_toggle_header(ns, "ExtraStackUnlocker", extra_load=f"execute unless score #max {ns}.cfg matches 1..99 run scoreboard players set #max {ns}.cfg 64")
 
     if ver_mode in ("1.20.5+", "1.21+", "1.21.2+", "1.21.5+", "1.21.11+"):
         im_dir = "item_modifier" if singular else "item_modifiers"
-        for sz in (16, 64, 99):
-            write_json(base / "data" / ns / im_dir / f"set_{sz}.json", {
-                "function": "minecraft:set_components",
-                "components": {"minecraft:max_stack_size": sz},
-            })
-            fns[f"set_{sz}"] = f"""
-scoreboard players set #max {ns}.cfg {sz}
-tellraw @a {{"text":"[ExtraStackUnlocker] Max stack size set to {sz} (Vanilla cap: 99).","color":"green"}}
-"""
+        tag_item = "tags/item" if singular else "tags/items"
         stackable_items = [
             "minecraft:ender_pearl", "minecraft:snowball", "minecraft:egg",
             "minecraft:potion", "minecraft:splash_potion", "minecraft:lingering_potion",
@@ -504,72 +515,61 @@ tellraw @a {{"text":"[ExtraStackUnlocker] Max stack size set to {sz} (Vanilla ca
             "minecraft:honey_bottle", "minecraft:cake", "minecraft:armor_stand",
             "minecraft:oak_sign", "minecraft:oak_boat", "minecraft:minecart",
         ]
-        cond_items = "|".join(stackable_items)
-        # Apply to inventory slots 0..35 matching common limited items
-        tick_lines = []
-        for sz in (16, 64, 99):
-            for itm in stackable_items:
-                tick_lines.append(
-                    f"execute if score #enabled {ns}.cfg matches 1 if score #max {ns}.cfg matches {sz} as @a if items entity @s container.* {itm} run item modify entity @s container.* {ns}:set_{sz}"
-                )
-        # Keep tick concise by only modifying mainhand & offhand & hotbar slots 0..8
-        compact_lines = []
-        for sz in (16, 64, 99):
-            for itm in stackable_items:
-                for slot in range(9):
-                    compact_lines.append(
-                        f"execute if score #enabled {ns}.cfg matches 1 if score #max {ns}.cfg matches {sz} as @a if items entity @s hotbar.{slot} {itm} run item modify entity @s hotbar.{slot} {ns}:set_{sz}"
-                    )
-        # Even cleaner: use an item tag #extrastackunlocker:unlockable!
-        tag_item = "tags/item" if singular else "tags/items"
         write_json(base / "data" / ns / tag_item / "unlockable.json", {"values": stackable_items})
-        fns["tick"] = "\n".join(
-            [
-                f"execute if score #enabled {ns}.cfg matches 1 if score #max {ns}.cfg matches {sz} as @a if items entity @s hotbar.* #{ns}:unlockable run function {ns}:apply_hotbar_{sz}"
-                for sz in (16, 64, 99)
-            ] + [
-                f"execute if score #enabled {ns}.cfg matches 1 if score #max {ns}.cfg matches {sz} as @a if items entity @s weapon.offhand #{ns}:unlockable run item modify entity @s weapon.offhand {ns}:set_{sz}"
-                for sz in (16, 64, 99)
-            ]
-        )
         for sz in (16, 64, 99):
+            write_json(base / "data" / ns / im_dir / f"set_{sz}.json", {
+                "function": "minecraft:set_components",
+                "components": {"minecraft:max_stack_size": sz},
+            })
+            fns[f"set_{sz}"] = f'scoreboard players set #max {ns}.cfg {sz}\ntellraw @a {{"text":"[ExtraStackUnlocker] Max stack size set to {sz} (Vanilla max: 99).","color":"green"}}'
             fns[f"apply_hotbar_{sz}"] = "\n".join(
                 f"execute if items entity @s hotbar.{slot} #{ns}:unlockable run item modify entity @s hotbar.{slot} {ns}:set_{sz}"
                 for slot in range(9)
             )
+        fns["tick"] = "\n".join(
+            [f"execute if score #enabled {ns}.cfg matches 1 if score #max {ns}.cfg matches {sz} as @a if items entity @s hotbar.* #{ns}:unlockable run function {ns}:apply_hotbar_{sz}" for sz in (16, 64, 99)]
+            + [f"execute if score #enabled {ns}.cfg matches 1 if score #max {ns}.cfg matches {sz} as @a if items entity @s weapon.offhand #{ns}:unlockable run item modify entity @s weapon.offhand {ns}:set_{sz}" for sz in (16, 64, 99)]
+        )
     else:
         fns["tick"] = ""
     write_fns(base, singular, ns, fns)
 
 
 def build_mobhealthbar(base: Path, singular: bool, ver_mode: str):
+    """Display heart emojis ❤ matching mob HP above its head when hit, restoring cleanly after 5s."""
     ns = "extramobhealthbar"
     add_load_tick_tags(base, singular, ns, has_tick=True)
     fns = add_toggle_header(ns, "ExtraMobHealthBar", extra_load=f"scoreboard objectives add {ns}.timer dummy\nscoreboard objectives add {ns}.hp dummy")
+    is_compound = ver_mode in ("1.21.5+", "1.21.11+")
 
-    # Note: 1.21.5+ changed CustomName NBT from JSON string to compound {text:...,color:...}
-    is_compound_name = ver_mode in ("1.21.5+", "1.21.11+")
-    def name_cmd(hp_text: str, color: str) -> str:
-        if is_compound_name:
-            return f'data modify entity @s CustomName set value {{text:"{hp_text}",color:"{color}"}}'
-        return f'data modify entity @s CustomName set value \'{{"text":"{hp_text}","color":"{color}"}}\''
+    def set_hearts(hearts_str: str, color: str) -> str:
+        if is_compound:
+            return f'data modify entity @s CustomName set value {{text:"{hearts_str}",color:"{color}"}}'
+        return f'data modify entity @s CustomName set value \'{{"text":"{hearts_str}","color":"{color}"}}\''
 
+    # HurtTime:10s fires right when damaged (also check HurtTime:9s in case of tick alignment!)
     fns["tick"] = f"""
 execute if score #enabled {ns}.cfg matches 1 as @e[type=!minecraft:player,type=!minecraft:item,type=!minecraft:experience_orb,type=!minecraft:armor_stand,type=!minecraft:arrow,nbt={{HurtTime:10s}}] unless entity @s[tag=!{ns}.tagged,nbt={{CustomName:{{}}}}] run function {ns}:on_hit
+execute if score #enabled {ns}.cfg matches 1 as @e[type=!minecraft:player,type=!minecraft:item,type=!minecraft:experience_orb,type=!minecraft:armor_stand,type=!minecraft:arrow,nbt={{HurtTime:9s}}] unless entity @s[tag=!{ns}.tagged,nbt={{CustomName:{{}}}}] run function {ns}:on_hit
 execute as @e[tag={ns}.tagged] run scoreboard players remove @s {ns}.timer 1
 execute as @e[tag={ns}.tagged,scores={{{ns}.timer=..0}}] run function {ns}:clear_name
 """
-    # Compute current HP and display clean bar / exact HP using macro or thresholds
-    fns["on_hit"] = f"""
-tag @s add {ns}.tagged
-scoreboard players set @s {ns}.timer 100
-execute store result score @s {ns}.hp run data get entity @s Health 1
-execute if score @s {ns}.hp matches 1..5 run {name_cmd("[==        ] Low HP", "red")}
-execute if score @s {ns}.hp matches 6..10 run {name_cmd("[=====     ] Mid HP", "gold")}
-execute if score @s {ns}.hp matches 11..19 run {name_cmd("[========  ] High HP", "yellow")}
-execute if score @s {ns}.hp matches 20.. run {name_cmd("[==========] Full HP", "green")}
-data modify entity @s CustomNameVisible set value 1b
-"""
+    heart_lines = [
+        f"tag @s add {ns}.tagged",
+        f"scoreboard players set @s {ns}.timer 100",
+        f"execute store result score @s {ns}.hp run data get entity @s Health 1",
+    ]
+    for h_count in range(1, 11):
+        lo = (h_count - 1) * 2 + 1
+        hi = h_count * 2
+        hearts = "\u2764" * h_count
+        color = "red" if h_count <= 3 else ("gold" if h_count <= 6 else "green")
+        heart_lines.append(f"execute if score @s {ns}.hp matches {lo}..{hi} run {set_hearts(hearts, color)}")
+    max_hearts_str = "\u2764" * 10 + "+"
+    heart_lines.append(f"execute if score @s {ns}.hp matches 21.. run {set_hearts(max_hearts_str, 'dark_red')}")
+    heart_lines.append("data modify entity @s CustomNameVisible set value 1b")
+
+    fns["on_hit"] = "\n".join(heart_lines)
     fns["clear_name"] = f"""
 tag @s remove {ns}.tagged
 data remove entity @s CustomName
@@ -579,53 +579,92 @@ data modify entity @s CustomNameVisible set value 0b
 
 
 def build_multitool(base: Path, singular: bool, ver_mode: str):
+    """Fixed Multitool: works in 1.20.5 - 26.2+, transforms into Pickaxe/Axe/Shovel/Hoe/Sword (with fallback & preserved enchants/durability + pretty name & lore)."""
     ns = "extramultitool"
     add_load_tick_tags(base, singular, ns, has_tick=True)
-    fns = add_toggle_header(ns, "ExtraMultitool")
+    fns = add_toggle_header(
+        ns, "ExtraMultitool",
+        extra_load=f"scoreboard objectives add {ns}.hit minecraft.custom:minecraft.damage_dealt\nscoreboard objectives add {ns}.combat dummy",
+    )
 
     tiers = ("stone", "iron", "diamond", "netherite")
+    is_new_comp = ver_mode in ("1.21.5+", "1.21.11+")
+    # In 1.21.5+, ArmorStand uses `equipment.mainhand`; in 1.20.5-1.21.4, it uses `HandItems[0]`!
+    as_hand_path = "equipment.mainhand" if is_new_comp else "HandItems[0]"
+
     if ver_mode in ("1.20.5+", "1.21+", "1.21.2+", "1.21.5+", "1.21.11+"):
         for t in tiers:
-            label = f"{t.capitalize()} Multitool"
-            fns[f"give_{t}"] = (
-                f'give @s minecraft:{t}_pickaxe[minecraft:custom_name={{"text":"{label}","color":"aqua","italic":false}},'
-                f'minecraft:custom_data={{extra_multitool:"{t}"}}] 1'
-                if ver_mode in ("1.21.5+", "1.21.11+")
-                else f'give @s minecraft:{t}_pickaxe[minecraft:custom_name=\'{{"text":"{label}","color":"aqua","italic":false}}\','
-                     f'minecraft:custom_data={{extra_multitool:"{t}"}}] 1'
-            )
+            title_t = t.capitalize()
+            if is_new_comp:
+                give_cmd = (
+                    f'give @s minecraft:{t}_pickaxe['
+                    f'minecraft:custom_name={{text:"\u2726 OmniTool [{title_t}] \u2726",color:"aqua",bold:true,italic:false}},'
+                    f'minecraft:lore=[{{text:"Auto-adapts to blocks & mobs",color:"gray",italic:false}},'
+                    f'{{text:"Pickaxe | Axe | Shovel | Hoe | Sword",color:"gold",italic:false}},'
+                    f'{{text:"Keeps durability & enchantments",color:"green",italic:false}}],'
+                    f'minecraft:custom_data={{extra_multitool:"{t}"}}] 1'
+                )
+            else:
+                give_cmd = (
+                    f"give @s minecraft:{t}_pickaxe["
+                    f"minecraft:custom_name='{{\"text\":\"\\u2726 OmniTool [{title_t}] \\u2726\",\"color\":\"aqua\",\"bold\":true,\"italic\":false}}',"
+                    f"minecraft:lore=['{{\"text\":\"Auto-adapts to blocks & mobs\",\"color\":\"gray\",\"italic\":false}}',"
+                    f"'{{\"text\":\"Pickaxe | Axe | Shovel | Hoe | Sword\",\"color\":\"gold\",\"italic\":false}}',"
+                    f"'{{\"text\":\"Keeps durability & enchantments\",\"color\":\"green\",\"italic\":false}}'],"
+                    f"minecraft:custom_data={{extra_multitool:\"{t}\"}}] 1"
+                )
+            fns[f"give_{t}"] = give_cmd
 
-        fns["tick"] = f"""
-execute if score #enabled {ns}.cfg matches 1 as @a if items entity @s weapon.mainhand *[minecraft:custom_data~{{extra_multitool:"stone"}}] at @s anchored eyes run function {ns}:ray_start_stone
-execute if score #enabled {ns}.cfg matches 1 as @a if items entity @s weapon.mainhand *[minecraft:custom_data~{{extra_multitool:"iron"}}] at @s anchored eyes run function {ns}:ray_start_iron
-execute if score #enabled {ns}.cfg matches 1 as @a if items entity @s weapon.mainhand *[minecraft:custom_data~{{extra_multitool:"diamond"}}] at @s anchored eyes run function {ns}:ray_start_diamond
-execute if score #enabled {ns}.cfg matches 1 as @a if items entity @s weapon.mainhand *[minecraft:custom_data~{{extra_multitool:"netherite"}}] at @s anchored eyes run function {ns}:ray_start_netherite
-"""
+        # Tick: check combat damage_dealt -> keep sword briefly (2s = 40 ticks) OR raycast block/mob
+        tick_lines = [
+            f"execute if score #enabled {ns}.cfg matches 1 as @a[scores={{{ns}.hit=1..}}] run scoreboard players set @s {ns}.combat 40",
+            f"scoreboard players reset @a {ns}.hit",
+            f"execute as @a[scores={{{ns}.combat=1..}}] run scoreboard players remove @s {ns}.combat 1",
+        ]
+        for t in tiers:
+            tick_lines.append(
+                f'execute if score #enabled {ns}.cfg matches 1 as @a if items entity @s weapon.mainhand *[minecraft:custom_data~{{extra_multitool:"{t}"}}] at @s anchored eyes run function {ns}:ray_start_{t}'
+            )
+        fns["tick"] = "\n".join(tick_lines)
+
         for t in tiers:
             fns[f"ray_start_{t}"] = f"""
-scoreboard players set #steps {ns}.cfg 12
+scoreboard players set #steps {ns}.cfg 11
 scoreboard players set #found {ns}.cfg 0
-positioned ^ ^ ^0.4 run function {ns}:ray_{t}
+execute if score @s {ns}.combat matches 1.. run function {ns}:force_sword_{t}
+execute if score #found {ns}.cfg matches 0 positioned ^ ^ ^0.45 run function {ns}:ray_{t}
+"""
+            fns[f"force_sword_{t}"] = f"""
+scoreboard players set #found {ns}.cfg 1
+execute unless items entity @s weapon.mainhand minecraft:{t}_sword run function {ns}:swap_{t}_sword
 """
             fns[f"ray_{t}"] = f"""
-execute unless block ~ ~ ~ #minecraft:air run function {ns}:match_{t}
+execute if entity @e[type=!minecraft:player,type=!minecraft:item,type=!minecraft:marker,type=!minecraft:armor_stand,type=!minecraft:experience_orb,distance=..1.1] run function {ns}:force_sword_{t}
+execute if score #found {ns}.cfg matches 0 unless block ~ ~ ~ #minecraft:air run function {ns}:match_{t}
 scoreboard players remove #steps {ns}.cfg 1
-execute if score #found {ns}.cfg matches 0 if score #steps {ns}.cfg matches 1.. positioned ^ ^ ^0.4 run function {ns}:ray_{t}
+execute if score #found {ns}.cfg matches 0 if score #steps {ns}.cfg matches 1.. positioned ^ ^ ^0.45 run function {ns}:ray_{t}
 """
+            # If block matches axe/shovel/hoe/pickaxe -> swap; if unknown block (neither of the 4) -> fallback to pickaxe!
             fns[f"match_{t}"] = f"""
 scoreboard players set #found {ns}.cfg 1
-execute if block ~ ~ ~ #minecraft:mineable/pickaxe unless items entity @s weapon.mainhand minecraft:{t}_pickaxe run function {ns}:swap_{t}_pickaxe
-execute if block ~ ~ ~ #minecraft:mineable/axe unless items entity @s weapon.mainhand minecraft:{t}_axe run function {ns}:swap_{t}_axe
-execute if block ~ ~ ~ #minecraft:mineable/shovel unless items entity @s weapon.mainhand minecraft:{t}_shovel run function {ns}:swap_{t}_shovel
-execute if block ~ ~ ~ #minecraft:mineable/hoe unless items entity @s weapon.mainhand minecraft:{t}_hoe run function {ns}:swap_{t}_hoe
+scoreboard players set #matched {ns}.cfg 0
+execute if block ~ ~ ~ #minecraft:mineable/axe run function {ns}:pick_axe_{t}
+execute if score #matched {ns}.cfg matches 0 if block ~ ~ ~ #minecraft:mineable/shovel run function {ns}:pick_shovel_{t}
+execute if score #matched {ns}.cfg matches 0 if block ~ ~ ~ #minecraft:mineable/hoe run function {ns}:pick_hoe_{t}
+execute if score #matched {ns}.cfg matches 0 if block ~ ~ ~ #minecraft:mineable/pickaxe run function {ns}:pick_pickaxe_{t}
+execute if score #matched {ns}.cfg matches 0 run function {ns}:pick_pickaxe_{t}
 """
             for kind in ("pickaxe", "axe", "shovel", "hoe"):
-                sel_key = "SelectedItem"
+                fns[f"pick_{kind}_{t}"] = f"""
+scoreboard players set #matched {ns}.cfg 1
+execute unless items entity @s weapon.mainhand minecraft:{t}_{kind} run function {ns}:swap_{t}_{kind}
+"""
+            for kind in ("pickaxe", "axe", "shovel", "hoe", "sword"):
                 fns[f"swap_{t}_{kind}"] = f"""
-data modify storage {ns}:tmp item set from entity @s {sel_key}
+data modify storage {ns}:tmp item set from entity @s SelectedItem
 data modify storage {ns}:tmp item.id set value "minecraft:{t}_{kind}"
 summon minecraft:armor_stand ~ -1000 ~ {{Invisible:1b,NoGravity:1b,Tags:["{ns}.swapper"]}}
-data modify entity @e[type=minecraft:armor_stand,tag={ns}.swapper,limit=1] HandItems[0] set from storage {ns}:tmp item
+data modify entity @e[type=minecraft:armor_stand,tag={ns}.swapper,limit=1] {as_hand_path} set from storage {ns}:tmp item
 item replace entity @s weapon.mainhand from entity @e[type=minecraft:armor_stand,tag={ns}.swapper,limit=1] weapon.mainhand
 kill @e[type=minecraft:armor_stand,tag={ns}.swapper]
 """
@@ -637,33 +676,59 @@ kill @e[type=minecraft:armor_stand,tag={ns}.swapper]
 
 
 def build_enderpocket(base: Path, singular: bool, ver_mode: str):
+    """Non-placeable Ender Pocket item (styled as Ender Chest via item_model on warped_fungus_on_a_stick), NO block placed! Uses synced invisible-helper chest_minecart entity."""
     ns = "extraenderpocket"
     add_load_tick_tags(base, singular, ns, has_tick=True)
-    fns = add_toggle_header(ns, "ExtraEnderPocket", extra_load=f"scoreboard objectives add {ns}.use minecraft.used:minecraft.warped_fungus_on_a_stick")
-    if ver_mode in ("1.21.4+", "1.21.5+", "1.21.11+") or ver_mode in ("1.21.2+",):
-        name_comp = '{"text":"Ender Pocket","color":"light_purple","italic":false}'
-        fns["give"] = f'give @s minecraft:warped_fungus_on_a_stick[minecraft:item_model="minecraft:ender_chest",minecraft:custom_name={name_comp},minecraft:custom_data={{extra_enderpocket:1b}}] 1'
+    fns = add_toggle_header(ns, "ExtraEnderPocket", extra_load=f"scoreboard objectives add {ns}.use minecraft.used:minecraft.warped_fungus_on_a_stick\nscoreboard objectives add {ns}.pid dummy\nexecute unless score #nextid {ns}.pid matches 1.. run scoreboard players set #nextid {ns}.pid 1")
+
+    if ver_mode in ("1.21.5+", "1.21.11+"):
+        fns["give"] = (
+            'give @s minecraft:warped_fungus_on_a_stick['
+            'minecraft:item_model="minecraft:ender_chest",'
+            'minecraft:custom_name={text:"Ender Pocket",color:"light_purple",bold:true,italic:false},'
+            'minecraft:lore=[{text:"Right-click anywhere (Overworld, Nether, End)",color:"gray",italic:false},'
+            '{text:"Cannot be placed as a block",color:"green",italic:false}],'
+            'minecraft:custom_data={extra_enderpocket:1b}] 1'
+        )
+    elif ver_mode in ("1.21.2+",):
+        fns["give"] = (
+            'give @s minecraft:warped_fungus_on_a_stick['
+            'minecraft:item_model="minecraft:ender_chest",'
+            'minecraft:custom_name=\'{"text":"Ender Pocket","color":"light_purple","bold":true,"italic":false}\','
+            'minecraft:custom_data={extra_enderpocket:1b}] 1'
+        )
     elif ver_mode in ("1.20.5+", "1.21+"):
         fns["give"] = 'give @s minecraft:warped_fungus_on_a_stick[minecraft:custom_name=\'{"text":"Ender Pocket","color":"light_purple","italic":false}\',minecraft:custom_data={extra_enderpocket:1b}] 1'
     else:
         fns["give"] = 'give @s minecraft:warped_fungus_on_a_stick{extra_enderpocket:1b,display:{Name:\'{"text":"Ender Pocket","color":"light_purple","italic":false}\'}} 1'
 
-    fns["tick"] = f"""
-execute if score #enabled {ns}.cfg matches 1 as @a[scores={{{ns}.use=1..}}] if items entity @s weapon.mainhand *[minecraft:custom_data~{{extra_enderpocket:1b}}] at @s run function {ns}:open
+    if ver_mode in ("1.20.5+", "1.21+", "1.21.2+", "1.21.5+", "1.21.11+"):
+        fns["tick"] = f"""
+execute as @a unless score @s {ns}.pid matches 1.. run function {ns}:assign_id
+execute if score #enabled {ns}.cfg matches 1 as @a[scores={{{ns}.use=1..}}] if items entity @s weapon.mainhand *[minecraft:custom_data~{{extra_enderpocket:1b}}] at @s run function {ns}:spawn_pocket
 scoreboard players reset @a {ns}.use
-execute as @e[type=minecraft:marker,tag={ns}.temp] at @s unless entity @p[distance=..4] run function {ns}:cleanup
-""" if ver_mode in ("1.20.5+", "1.21+", "1.21.2+", "1.21.5+", "1.21.11+") else f"""
-scoreboard players reset @a {ns}.use
+execute as @e[type=minecraft:chest_minecart,tag={ns}.pocket] at @s run function {ns}:sync_pocket
 """
-    fns["open"] = f"""
-execute if block ^ ^ ^2 #minecraft:air run setblock ^ ^ ^2 minecraft:ender_chest
-execute if block ^ ^ ^2 minecraft:ender_chest positioned ^ ^ ^2 run summon minecraft:marker ~ ~ ~ {{Tags:["{ns}.temp"]}}
-tellraw @s {{"text":"[ExtraEnderPocket] Temporary Ender Chest placed in front of you (auto-clears when you step away).","color":"light_purple"}}
+        fns["assign_id"] = f"""
+scoreboard players operation @s {ns}.pid = #nextid {ns}.pid
+scoreboard players add #nextid {ns}.pid 1
 """
-    fns["cleanup"] = """
-execute if block ~ ~ ~ minecraft:ender_chest run setblock ~ ~ ~ minecraft:air
-kill @s
+        # Summon non-block chest_minecart right in front of player (works in Nether/Overworld/End, never places any block!)
+        name_tag = '{text:"Ender Pocket",color:"light_purple"}' if ver_mode in ("1.21.5+", "1.21.11+") else '\'{"text":"Ender Pocket","color":"light_purple"}\''
+        fns["spawn_pocket"] = f"""
+kill @e[type=minecraft:chest_minecart,tag={ns}.pocket,distance=..8]
+summon minecraft:chest_minecart ^ ^1.2 ^1.3 {{NoGravity:1b,Invulnerable:1b,Silent:1b,CustomName:{name_tag},CustomNameVisible:1b,Tags:["{ns}.pocket"]}}
+tellraw @s {{"text":"[ExtraEnderPocket] Pocket cart ready! Click it to open your Ender Pocket (auto-saves when you step away).","color":"light_purple"}}
 """
+        fns["sync_pocket"] = f"""
+data modify storage {ns}:data saved_items set from entity @s Items
+execute unless entity @p[distance=..4.5] run kill @s
+"""
+    else:
+        fns["tick"] = f"scoreboard players reset @a {ns}.use"
+        fns["assign_id"] = ""
+        fns["spawn_pocket"] = ""
+        fns["sync_pocket"] = ""
     write_fns(base, singular, ns, fns)
 
 
@@ -687,22 +752,43 @@ def build_playerheaddrop(base: Path, singular: bool, ver_mode: str):
 
 
 def build_deathban(base: Path, singular: bool, ver_mode: str):
+    """Death ban with clean Title countdown (MM:SS) and Spectator lock at exact death block."""
     ns = "extradeathban"
     add_load_tick_tags(base, singular, ns, has_tick=True)
+    is_new_txt = ver_mode in ("1.21.5+", "1.21.11+")
+
     fns = {
         "load": f"""
 scoreboard objectives add {ns}.cfg dummy
 scoreboard objectives add {ns}.deaths deathCount
 scoreboard objectives add {ns}.until dummy
+scoreboard objectives add {ns}.rem dummy
+scoreboard objectives add {ns}.min dummy
+scoreboard objectives add {ns}.sec dummy
+scoreboard objectives add {ns}.pid dummy
 execute unless score #enabled {ns}.cfg matches 0..1 run scoreboard players set #enabled {ns}.cfg 1
 execute unless score #duration {ns}.cfg matches 1.. run scoreboard players set #duration {ns}.cfg 36000
 execute unless score #clock {ns}.cfg matches 0.. run scoreboard players set #clock {ns}.cfg 0
-tellraw @a {{"text":"[ExtraDeathBan] Loaded! Default lockout: 30 minutes (36000 ticks).","color":"red"}}
+execute unless score #nextid {ns}.pid matches 1.. run scoreboard players set #nextid {ns}.pid 1
+scoreboard players set #20 {ns}.cfg 20
+scoreboard players set #60 {ns}.cfg 60
+tellraw @a {{"text":"[ExtraDeathBan] Loaded! Default lockout: 30 minutes.","color":"red"}}
 """,
         "tick": f"""
 scoreboard players add #clock {ns}.cfg 1
+execute as @a unless score @s {ns}.pid matches 1.. run function {ns}:assign_id
+execute if score #enabled {ns}.cfg matches 1 as @a[tag=!{ns}.dead] at @s run function {ns}:track_pos
 execute if score #enabled {ns}.cfg matches 1 as @a[scores={{{ns}.deaths=1..}}] run function {ns}:on_death
-execute if score #enabled {ns}.cfg matches 1 as @a[tag={ns}.dead] if score @s {ns}.until <= #clock {ns}.cfg run function {ns}:revive
+execute if score #enabled {ns}.cfg matches 1 as @a[tag={ns}.dead] run function {ns}:lock_tick
+""",
+        "assign_id": f"""
+scoreboard players operation @s {ns}.pid = #nextid {ns}.pid
+scoreboard players add #nextid {ns}.pid 1
+summon minecraft:marker ~ ~ ~ {{Tags:["{ns}.anchor"]}}
+scoreboard players operation @e[type=minecraft:marker,tag={ns}.anchor,limit=1,sort=nearest] {ns}.pid = @s {ns}.pid
+""",
+        "track_pos": f"""
+execute as @e[type=minecraft:marker,tag={ns}.anchor] if score @s {ns}.pid = @p[distance=..10000] {ns}.pid run tp @s ~ ~ ~
 """,
         "on_death": f"""
 scoreboard players reset @s {ns}.deaths
@@ -710,11 +796,32 @@ scoreboard players operation @s {ns}.until = #clock {ns}.cfg
 scoreboard players operation @s {ns}.until += #duration {ns}.cfg
 tag @s add {ns}.dead
 gamemode spectator @s
-tellraw @s {{"text":"[ExtraDeathBan] You died! You are locked in Spectator until your ban timer expires.","color":"red"}}
+""",
+        "lock_tick": f"""
+gamemode spectator @s
+scoreboard players operation @s {ns}.rem = @s {ns}.until
+scoreboard players operation @s {ns}.rem -= #clock {ns}.cfg
+execute if score @s {ns}.rem <= #0 {ns}.cfg run function {ns}:revive
+execute if score @s {ns}.rem matches 1.. run function {ns}:lock_and_title
+""",
+        "lock_and_title": f"""
+execute as @s at @s run function {ns}:tp_to_anchor
+scoreboard players operation @s {ns}.sec = @s {ns}.rem
+scoreboard players operation @s {ns}.sec /= #20 {ns}.cfg
+scoreboard players operation @s {ns}.min = @s {ns}.sec
+scoreboard players operation @s {ns}.min /= #60 {ns}.cfg
+scoreboard players operation @s {ns}.sec %= #60 {ns}.cfg
+title @s times 0 25 5
+title @s title {{"text":"YOU DIED","color":"red","bold":true}}
+title @s subtitle ["",{{"text":"Respawn in ","color":"gray"}},{{"score":{{"name":"@s","objective":"{ns}.min"}},"color":"gold"}},{{"text":"m ","color":"gold"}},{{"score":{{"name":"@s","objective":"{ns}.sec"}},"color":"gold"}},{{"text":"s","color":"gold"}}]
+""",
+        "tp_to_anchor": f"""
+execute as @e[type=minecraft:marker,tag={ns}.anchor] if score @s {ns}.pid = @p {ns}.pid at @s run tp @p ~ ~ ~
 """,
         "revive": f"""
 tag @s remove {ns}.dead
 gamemode survival @s
+title @s clear
 tellraw @s {{"text":"[ExtraDeathBan] Your death lockout has expired. Welcome back!","color":"green"}}
 """,
         "set_30m": f"scoreboard players set #duration {ns}.cfg 36000\ntellraw @a {{\"text\":\"[ExtraDeathBan] Lockout set to 30 minutes.\",\"color\":\"aqua\"}}",
@@ -725,15 +832,23 @@ tellraw @s {{"text":"[ExtraDeathBan] Your death lockout has expired. Welcome bac
         "enable":  f"scoreboard players set #enabled {ns}.cfg 1\ntellraw @a {{\"text\":\"[ExtraDeathBan] Enabled.\",\"color\":\"green\"}}",
         "status":  f"execute if score #enabled {ns}.cfg matches 1 run tellraw @s {{\"text\":\"[ExtraDeathBan] Status: ENABLED\",\"color\":\"green\"}}\nexecute if score #enabled {ns}.cfg matches 0 run tellraw @s {{\"text\":\"[ExtraDeathBan] Status: DISABLED\",\"color\":\"yellow\"}}",
     }
+    # Cleaner track_pos: store player's own marker link via closest anchor ONLY for that player's ID!
+    fns["load"] += f"\nscoreboard players set #0 {ns}.cfg 0"
+    fns["track_pos"] = f"""
+scoreboard players operation #curid {ns}.pid = @s {ns}.pid
+execute as @e[type=minecraft:marker,tag={ns}.anchor] if score @s {ns}.pid = #curid {ns}.pid run tp @s ~ ~ ~
+"""
+    fns["tp_to_anchor"] = f"""
+scoreboard players operation #curid {ns}.pid = @s {ns}.pid
+execute as @e[type=minecraft:marker,tag={ns}.anchor] if score @s {ns}.pid = #curid {ns}.pid at @s if entity @p[distance=0.4..] run tp @p ~ ~ ~
+"""
     write_fns(base, singular, ns, fns)
 
 
 def build_mineablespawner(base: Path, singular: bool, ver_mode: str):
     ns = "extramineablespawner"
     lt_dir = "loot_table" if singular else "loot_tables"
-    tag_blk = "tags/block" if singular else "tags/blocks"
 
-    # Make spawners drop themselves (preserving mob type in 1.20.5+ via copy_components!)
     if ver_mode in ("1.20.5+", "1.21+", "1.21.2+", "1.21.5+", "1.21.11+"):
         fn_copy = [{"function": "minecraft:copy_components", "source": "block_entity", "include": ["minecraft:block_entity_data"]}]
     else:
@@ -741,23 +856,18 @@ def build_mineablespawner(base: Path, singular: bool, ver_mode: str):
 
     write_json(base / "data" / "minecraft" / lt_dir / "blocks" / "spawner.json", {
         "type": "minecraft:block",
-        "pools": [{
-            "rolls": 1.0,
-            "entries": [{
-                "type": "minecraft:item",
-                "name": "minecraft:spawner",
-                "functions": fn_copy,
-            }],
-        }],
+        "pools": [{"rolls": 1.0, "entries": [{"type": "minecraft:item", "name": "minecraft:spawner", "functions": fn_copy}]}],
     })
     add_load_tick_tags(base, singular, ns, has_tick=False)
     write_fns(base, singular, ns, add_toggle_header(ns, "ExtraMineableSpawner"))
 
 
 def build_sleepanytime(base: Path, singular: bool, ver_mode: str):
+    """Sleep / pass a full day (24000 ticks) on bed click, even during daytime!"""
     ns = "extrasleepanytime"
     add_load_tick_tags(base, singular, ns, has_tick=True)
-    fns = add_toggle_header(ns, "ExtraSleepAnytime", extra_load="gamerule playersSleepingPercentage 0" if ver_mode != "1.21.11+" else "gamerule players_sleeping_percentage 0")
+    rule = "players_sleeping_percentage" if ver_mode == "1.21.11+" else "playersSleepingPercentage"
+    fns = add_toggle_header(ns, "ExtraSleepAnytime", extra_load=f"gamerule {rule} 0")
 
     if ver_mode in ("1.20.2", "1.20.5+", "1.21+", "1.21.2+", "1.21.5+", "1.21.11+"):
         adv_dir = "advancement" if singular else "advancements"
@@ -774,9 +884,9 @@ def build_sleepanytime(base: Path, singular: bool, ver_mode: str):
         })
         fns["sleep_now"] = f"""
 advancement revoke @s only {ns}:click_bed
-execute if score #enabled {ns}.cfg matches 1 run time add 12000
+execute if score #enabled {ns}.cfg matches 1 run time add 24000
 execute if score #enabled {ns}.cfg matches 1 run weather clear
-execute if score #enabled {ns}.cfg matches 1 run tellraw @s {{"text":"[ExtraSleepAnytime] Rested! Time advanced.","color":"aqua"}}
+execute if score #enabled {ns}.cfg matches 1 run tellraw @s {{"text":"[ExtraSleepAnytime] Slept! 1 full day passed (+24000 ticks).","color":"aqua"}}
 """
     fns["tick"] = ""
     write_fns(base, singular, ns, fns)
@@ -793,23 +903,23 @@ def build_nolocatebar(base: Path, singular: bool, ver_mode: str):
 
 
 def build_craftrecipes(base: Path, singular: bool, ver_mode: str):
+    """Complex endgame recipes unlocked directly in the Crafting Table recipe book + /function extracraftrecipes:list!"""
     ns = "extracraftrecipes"
     rec_dir = "recipe" if singular else "recipes"
 
     def item_ref(item_id: str):
-        # 1.21.2+ accepts bare string "minecraft:nether_star" or dict; 1.16-1.21.1 requires {"item": "..."}
         return item_id if ver_mode in ("1.21.2+", "1.21.5+", "1.21.11+") else {"item": item_id}
 
     def shaped(name: str, pattern: list[str], keys: dict[str, str], result_id: str, count: int = 1):
         res_key = "id" if ver_mode in ("1.20.5+", "1.21+", "1.21.2+", "1.21.5+", "1.21.11+") else "item"
         write_json(base / "data" / ns / rec_dir / f"{name}.json", {
             "type": "minecraft:crafting_shaped",
+            "category": "misc",
             "pattern": pattern,
             "key": {k: item_ref(v) for k, v in keys.items()},
             "result": {res_key: result_id, "count": count},
         })
 
-    # Hard endgame recipes for uncraftable items
     shaped("elytra", ["PSP", "ENE", "MLM"], {"P": "minecraft:phantom_membrane", "S": "minecraft:shulker_shell", "E": "minecraft:end_rod", "N": "minecraft:nether_star", "M": "minecraft:diamond_block", "L": "minecraft:leather"}, "minecraft:elytra")
     shaped("trident", ["PPP", "DHD", " P "], {"P": "minecraft:prismarine_shard", "D": "minecraft:diamond_sword", "H": "minecraft:heart_of_the_sea"}, "minecraft:trident")
     shaped("totem_of_undying", ["GEG", "ENE", " G "], {"G": "minecraft:gold_block", "E": "minecraft:emerald_block", "N": "minecraft:nether_star"}, "minecraft:totem_of_undying")
@@ -831,12 +941,33 @@ def build_craftrecipes(base: Path, singular: bool, ver_mode: str):
     for disc, cat in disc_catalysts.items():
         shaped(f"music_disc_{disc}", ["DGD", "NCN", "DGD"], {"D": "minecraft:diamond", "G": "minecraft:gold_ingot", "N": "minecraft:note_block", "C": cat}, f"minecraft:music_disc_{disc}")
 
-    add_load_tick_tags(base, singular, ns, has_tick=False)
-    write_fns(base, singular, ns, add_toggle_header(ns, "ExtraCraftRecipes"))
+    add_load_tick_tags(base, singular, ns, has_tick=True)
+    fns = add_toggle_header(
+        ns, "ExtraCraftRecipes",
+        extra_load=f"execute as @a run function {ns}:unlock_all",
+        extra_enable=f"execute as @a run function {ns}:unlock_all",
+        extra_disable=f"execute as @a run recipe take @s {ns}:*",
+    )
+    fns["tick"] = f"execute if score #enabled {ns}.cfg matches 1 as @a[tag=!{ns}.unlocked] run function {ns}:unlock_all"
+    fns["unlock_all"] = f"""
+recipe give @s {ns}:*
+tag @s add {ns}.unlocked
+"""
+    fns["list"] = f"""
+tellraw @s {{"text":"=== ExtraCraftRecipes (All unlocked in Crafting Book!) ===","color":"gold","bold":true}}
+tellraw @s {{"text":"- Elytra: Phantom Membrane + Shulker Shell + End Rod + Nether Star + Diamond Block + Leather","color":"aqua"}}
+tellraw @s {{"text":"- Trident: Prismarine Shards + 2 Diamond Swords + Heart of the Sea","color":"aqua"}}
+tellraw @s {{"text":"- Totem of Undying: Gold Blocks + Emerald Blocks + Nether Star","color":"yellow"}}
+tellraw @s {{"text":"- Enchanted Golden Apple: 8 Gold Blocks + Apple","color":"yellow"}}
+tellraw @s {{"text":"- Spawner: Iron Bars + Crying Obsidian + Nether Star","color":"light_purple"}}
+tellraw @s {{"text":"- Budding Amethyst, Reinforced Deepslate, Saddle, Name Tag, Bell, Cobweb, and 12 Music Discs!","color":"green"}}
+"""
+    fns["recipes"] = f"function {ns}:list"
+    write_fns(base, singular, ns, fns)
 
 
 # ============================================================================
-# 5. PACKAGE BUILDER (DATAPACK + README.TXT + README.MD + ICON + MOD JAR)
+# 5. PACKAGE BUILDER
 # ============================================================================
 
 PACK_DEFS = [
@@ -844,7 +975,7 @@ PACK_DEFS = [
      "Disables natural phantom spawning and blocks manual phantom spawns with an English chat warning.",
      build_nophantoms, True),
     ("ExtraAntiMobGrief", "extraantimobgrief", "pAntiMobGrief", "shield", (85, 220, 145),
-     "Prevents all mobs (Endermen, Creepers, Ghasts, Withers, Zombies) from griefing blocks.",
+     "Prevents all mobs from griefing blocks, with an optional Phantom toggle (disabled by default) in settings.",
      build_antimobgrief, True),
     ("ExtraMobHeads", "extramobheads", "pMobHeads", "head", (255, 195, 70),
      "Adds balanced head drop chances on mob kills, boosted by Looting while keeping all vanilla drops.",
@@ -862,31 +993,31 @@ PACK_DEFS = [
      "Unlocks stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books, Totems, and more.",
      build_stackunlocker, True),
     ("ExtraMobHealthBar", "extramobhealthbar", "pMobHealthBar", "heart", (255, 75, 110),
-     "Displays a clean health bar above mobs when hit and restores normal state after 5 seconds.",
+     "Displays heart emojis above mobs when hit and restores normal state after 5 seconds.",
      build_mobhealthbar, True),
     ("ExtraMultitool", "extramultitool", "pMultitool", "tool", (95, 225, 255),
-     "Adds Stone, Iron, Diamond, and Netherite Multitools that auto-switch to match the aimed block while keeping durability.",
+     "OmniTool in Stone, Iron, Diamond, and Netherite that auto-adapts to any block or mob while keeping enchants and durability.",
      build_multitool, True),
     ("ExtraEnderPocket", "extraenderpocket", "pEnderPocket", "ender", (215, 115, 255),
-     "Adds a portable Ender Pocket item that lets you open an Ender Chest anywhere.",
+     "Non-placeable Ender Pocket item that opens portable Ender storage anywhere (including Nether and End).",
      build_enderpocket, True),
     ("ExtraPlayerHeadDrop", "extraplayerheaddrop", "pPlayerHeadDrop", "player", (245, 165, 115),
      "Drops the killed player's head with their skin in PvP combat.",
      build_playerheaddrop, True),
     ("ExtraDeathBan", "extradeathban", "pDeathBan", "ban", (235, 65, 65),
-     "Temporarily locks out dead players for 30 minutes (configurable) based on elapsed time.",
+     "Locks out dead players at their exact death block in Spectator mode with a live countdown title (30 min default).",
      build_deathban, True),
     ("ExtraMineableSpawner", "extramineablespawner", "pMineableSpawner", "spawner", (145, 185, 225),
      "Allows mining Monster Spawners while keeping their mob type, with configurable pickaxe rules.",
      build_mineablespawner, True),
     ("ExtraSleepAnytime", "extrasleepanytime", "pSleepAnytime", "bed", (180, 145, 255),
-     "Allows sleeping in a bed at any time (even during the day) regardless of other players online.",
+     "Allows sleeping in a bed at any time, advancing a full day (+24000 ticks) even during daytime.",
      build_sleepanytime, True),
     ("ExtraNoLocateBar", "extranolocatebar", "pNoLocateBar", "locate", (180, 195, 215),
      "Disables the 1.21.6+ multiplayer Locator Bar by default.",
      build_nolocatebar, True),
     ("ExtraCraftRecipes", "extracraftrecipes", "pCraftRecipes", "craft", (255, 165, 60),
-     "Adds challenging endgame crafting recipes for Elytra, Music Discs, Trident, Totem, Spawner, and more.",
+     "Adds 23 challenging endgame recipes unlocked directly in the Crafting Table recipe book.",
      build_craftrecipes, True),
 ]
 
@@ -894,9 +1025,15 @@ PACK_DEFS = [
 def make_readme_txt(name: str, ns: str, desc: str) -> str:
     extra = ""
     if name == "ExtraMobHeads":
-        extra = "\nDrop Rates (Base -> Looting III):\n- Common Mobs (Zombie, Skeleton, Creeper, Cow, Pig, Sheep, Chicken, Spider, Squid, Slime): 10% -> 19%\n- Medium Mobs (Blaze, Enderman, Cave Spider, Magma Cube, Wither Skeleton, Piglin, Villager, Witch): 12-15% -> 21-27%\n- Rare Mobs (Ghast, Iron Golem, Guardian): 20% -> 35%\n- Bosses (Ender Dragon, Wither): 100%\n"
+        extra = "\nDrop Rates (Base -> Looting III):\n- Common Mobs: 10% -> 19%\n- Medium Mobs: 12-15% -> 21-27%\n- Rare Mobs: 20% -> 35%\n- Bosses: 100%\n"
     elif name == "ExtraMobEggDrops":
-        extra = "\nSpawn Egg Drop Rates (Base -> Looting III):\n- Classic Passive / Farm Mobs (Cow, Chicken, Pig, Sheep, Rabbit, Horse, Wolf, Fox, Bee, Villager, etc.): 12% -> 21%\n- Standard Hostile Mobs (Creeper, Zombie, Skeleton, Spider, Blaze, Enderman, Phantom, etc.): 6% -> 12%\n- Rare / Elite Mobs (Warden, Elder Guardian, Evoker, Ravager, Wither Skeleton, etc.): 3% -> 6%\n"
+        extra = "\nSpawn Egg Drop Rates (Base -> Looting III):\n- Classic Passive / Farm Mobs: 12% -> 21%\n- Standard Hostile Mobs: 6% -> 12%\n- Rare / Elite Mobs: 3% -> 6%\n"
+    elif name == "ExtraAntiMobGrief":
+        extra = "\nSettings:\n- /function extraantimobgrief:settings (opens interactive settings menu, including Phantom toggle)\n"
+    elif name == "ExtraCraftRecipes":
+        extra = "\nRecipes:\n- Automatically unlocked in the Crafting Table recipe book!\n- /function extracraftrecipes:list\n"
+    elif name == "ExtraMultitool":
+        extra = "\nGive Commands:\n- /function extramultitool:give_stone\n- /function extramultitool:give_iron\n- /function extramultitool:give_diamond\n- /function extramultitool:give_netherite\n"
     return f"""{name}
 {'=' * len(name)}
 
@@ -928,22 +1065,20 @@ def build_single_pack(name: str, ns: str, plugin_name: str, sym: str, accent: tu
 
     readme_txt = make_readme_txt(name, ns, desc)
 
-    # 1. 1.16 - 1.20.1
     v_old = dp_dir / "versions" / f"{name}-1.16-1.20.1"
     write_json(v_old / "pack.mcmeta", {"pack": {"pack_format": 15, "description": f"{name} (1.16 - 1.20.1)"}})
     icon.save(v_old / "pack.png", format="PNG")
     write_text(v_old / "readme.txt", readme_txt)
     if name == "ExtraMobHeads":
-        write_loot_overrides(v_old, JAR_1201, singular=False, modern_121=False, use_components=False, include_heads=True, include_eggs=False)
+        write_loot_overrides(v_old, JAR_1201, False, False, False, True, False)
     elif name == "ExtraMobEggDrops":
-        write_loot_overrides(v_old, JAR_1201, singular=False, modern_121=False, use_components=False, include_heads=False, include_eggs=True)
+        write_loot_overrides(v_old, JAR_1201, False, False, False, False, True)
     else:
         builder_fn(v_old, False, "1.16")
 
     zip_dir(v_old, dp_dir / "builds" / f"{name}-1.16-1.20.1.zip")
     make_mod_jar(v_old, ns, name, desc, "[1.16.5,1.20.2)", mod_dir / f"{name}-Mod-1.16.5-1.20.1.jar")
 
-    # 2. 1.20.2 - 26.2+ (Unified with overlays)
     v_mod = dp_dir / "versions" / f"{name}-Modern-1.20.2+"
     write_json(v_mod / "pack.mcmeta", {
         "pack": {
@@ -1025,7 +1160,6 @@ def build_allinone_pack():
         build_craftrecipes(target, singular, ver_mode)
         write_loot_overrides(target, jar, singular, modern_121, use_components, include_heads=True, include_eggs=True)
 
-        # Unified load & tick tags calling every module cleanly
         tag_fn = "tags/function" if singular else "tags/functions"
         write_json(target / "data" / "minecraft" / tag_fn / "load.json", {
             "values": [
@@ -1040,7 +1174,7 @@ def build_allinone_pack():
             "values": [
                 "extranophantoms:tick", "extraantimobgrief:tick", "extraoldpvp:tick",
                 "extrastackunlocker:tick", "extramobhealthbar:tick", "extramultitool:tick",
-                "extraenderpocket:tick", "extradeathban:tick",
+                "extraenderpocket:tick", "extradeathban:tick", "extracraftrecipes:tick",
             ]
         })
 
@@ -1085,16 +1219,8 @@ def build_allinone_pack():
 
 
 def main():
-    # Clean old unprefixed folders from earlier draft
-    for old in ("NoPhantoms", "AntiEndermanGrief", "AntiCreeperGrief", "MobHeads", "MobEggDrops", "HyperSurvivalAllInOne"):
-        for parent in (ROOT, MODS_ROOT):
-            p = parent / old
-            if p.exists():
-                shutil.rmtree(p)
-
     for name, ns, plugin_name, sym, accent, desc, fn, _ in PACK_DEFS:
         build_single_pack(name, ns, plugin_name, sym, accent, desc, fn)
-
     build_allinone_pack()
 
 

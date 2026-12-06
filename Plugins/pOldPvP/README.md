@@ -1,6 +1,6 @@
 # pOldPvP
 
-![pOldPvP pictogram icon](./icon.png)
+![pOldPvP icon](./icon.png)
 
 Restores 1.8-style spam-click PvP by removing the attack cooldown.
 
@@ -11,9 +11,6 @@ Restores 1.8-style spam-click PvP by removing the attack cooldown.
 ## Commands and Configuration
 
 - Command: /poldpvp (permission: poldpvp.admin)
-- Configuration file: plugins/pOldPvP/config.yml
+- Config: plugins/pOldPvP/config.yml
 
-## Installation
 
-1. Download uilds/pOldPvP.jar.
-2. Place it in your server plugins/ folder and restart the server.

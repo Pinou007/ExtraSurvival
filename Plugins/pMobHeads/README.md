@@ -1,6 +1,6 @@
 # pMobHeads
 
-![pMobHeads pictogram icon](./icon.png)
+![pMobHeads icon](./icon.png)
 
 Adds balanced head drop chances on mob kills, boosted by Looting while keeping all vanilla drops.
 
@@ -11,7 +11,7 @@ Adds balanced head drop chances on mob kills, boosted by Looting while keeping a
 ## Commands and Configuration
 
 - Command: /pmobheads (permission: pmobheads.admin)
-- Configuration file: plugins/pMobHeads/config.yml
+- Config: plugins/pMobHeads/config.yml
 
 ## Drop Probabilities
 
@@ -22,7 +22,4 @@ Adds balanced head drop chances on mob kills, boosted by Looting while keeping a
 | Rare Passive and Neutral Mobs (Mooshroom, Ocelot, Villager, Witch) | 15% | 19% | 23% | 27% |
 | Tough Mobs (Ghast, Iron Golem, Guardian) | 20% | 25% | 30% | 35% |
 | Bosses (Ender Dragon, Wither) | 100% | 100% | 100% | 100% |
-## Installation
 
-1. Download uilds/pMobHeads.jar.
-2. Place it in your server plugins/ folder and restart the server.

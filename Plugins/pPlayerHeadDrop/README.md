@@ -1,6 +1,6 @@
 # pPlayerHeadDrop
 
-![pPlayerHeadDrop pictogram icon](./icon.png)
+![pPlayerHeadDrop icon](./icon.png)
 
 Drops the killed player's head with their skin in PvP combat.
 
@@ -11,9 +11,6 @@ Drops the killed player's head with their skin in PvP combat.
 ## Commands and Configuration
 
 - Command: /pplayerheaddrop (permission: pplayerheaddrop.admin)
-- Configuration file: plugins/pPlayerHeadDrop/config.yml
+- Config: plugins/pPlayerHeadDrop/config.yml
 
-## Installation
 
-1. Download uilds/pPlayerHeadDrop.jar.
-2. Place it in your server plugins/ folder and restart the server.

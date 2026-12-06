@@ -1,8 +1,8 @@
 # pSleepAnytime
 
-![pSleepAnytime pictogram icon](./icon.png)
+![pSleepAnytime icon](./icon.png)
 
-Allows sleeping in a bed at any time (even during the day) regardless of other players online.
+Allows sleeping in a bed at any time, advancing a full day (+24000 ticks) even during daytime.
 
 ## Server Compatibility
 
@@ -11,9 +11,6 @@ Allows sleeping in a bed at any time (even during the day) regardless of other p
 ## Commands and Configuration
 
 - Command: /psleepanytime (permission: psleepanytime.admin)
-- Configuration file: plugins/pSleepAnytime/config.yml
+- Config: plugins/pSleepAnytime/config.yml
 
-## Installation
 
-1. Download uilds/pSleepAnytime.jar.
-2. Place it in your server plugins/ folder and restart the server.

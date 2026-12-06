@@ -154,6 +154,16 @@ public class pHyperSurvival extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onHit(EntityDamageByEntityEvent e) {
+        if (e.getDamager() instanceof Player p && getConfig().getBoolean("modules.multitool", true)) {
+            ItemStack hand = p.getInventory().getItemInMainHand();
+            if (hand.hasItemMeta()) {
+                String tier = hand.getItemMeta().getPersistentDataContainer().get(tierKey, PersistentDataType.STRING);
+                if (tier != null) {
+                    Material swMat = Material.matchMaterial(tier.toUpperCase() + "_SWORD");
+                    if (swMat != null && hand.getType() != swMat) { ItemStack sw = hand.clone(); sw.setType(swMat); p.getInventory().setItemInMainHand(sw); }
+                }
+            }
+        }
         if (!getConfig().getBoolean("modules.mob-health-bar", true) || !(e.getEntity() instanceof LivingEntity le) || le instanceof Player) return;
         if (le.getCustomName() != null && !hpExpire.containsKey(le.getUniqueId())) return;
         Bukkit.getScheduler().runTaskLater(this, () -> {
@@ -161,9 +171,12 @@ public class pHyperSurvival extends JavaPlugin implements Listener {
             Attribute a = Compat.resolveAttribute("max_health", "GENERIC_MAX_HEALTH");
             double maxHp = (a != null && le.getAttribute(a) != null) ? le.getAttribute(a).getValue() : 20.0;
             double hp = Math.max(0.0, le.getHealth());
-            int bars = (int) Math.round((hp / maxHp) * 10.0);
-            String bar = ChatColor.GREEN + "|".repeat(Math.max(0, bars)) + ChatColor.DARK_GRAY + "|".repeat(Math.max(0, 10 - bars));
-            le.setCustomName(ChatColor.DARK_GRAY + "[" + bar + ChatColor.DARK_GRAY + "] " + ChatColor.WHITE + String.format("%.1f/%.0f HP", hp, maxHp));
+            int curH = (int) Math.ceil(hp / 2.0);
+            int maxH = (int) Math.ceil(maxHp / 2.0);
+            String label = (maxH <= 10)
+                ? ChatColor.RED + "\u2764".repeat(Math.max(0, curH)) + ChatColor.DARK_GRAY + "\u2661".repeat(Math.max(0, maxH - curH))
+                : ChatColor.RED + "\u2764".repeat(Math.max(0, (int) Math.round((hp / maxHp) * 10.0))) + ChatColor.WHITE + " (" + curH + "/" + maxH + "\u2764)";
+            le.setCustomName(label);
             le.setCustomNameVisible(true);
             hpExpire.put(le.getUniqueId(), System.currentTimeMillis() + 5000L);
         }, 1L);
@@ -188,7 +201,7 @@ public class pHyperSurvival extends JavaPlugin implements Listener {
             e.setCancelled(true);
             p.sleep(e.getClickedBlock().getLocation(), true);
             World w = e.getClickedBlock().getWorld();
-            Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isSleeping()) { w.setTime(w.getTime() < 12541 ? 13000L : 1000L); w.setStorm(false); p.wakeup(false); } }, 25L);
+            Bukkit.getScheduler().runTaskLater(this, () -> { if (p.isSleeping()) { w.setFullTime(w.getFullTime() + 24000L); w.setStorm(false); p.wakeup(false); } }, 25L);
         }
         if (e.getAction() == Action.LEFT_CLICK_BLOCK && e.getClickedBlock() != null && getConfig().getBoolean("modules.multitool", true)) {
             ItemStack hand = p.getInventory().getItemInMainHand();
@@ -251,9 +264,15 @@ public class pHyperSurvival extends JavaPlugin implements Listener {
     @Override
     public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
         if (s instanceof Player p && a.length > 0 && a[0].equalsIgnoreCase("enderpocket")) {
-            ItemStack item = new ItemStack(Material.ENDER_CHEST);
+            ItemStack item = new ItemStack(Material.PAPER);
             ItemMeta m = item.getItemMeta();
-            if (m != null) { m.setDisplayName(ChatColor.LIGHT_PURPLE + "Ender Pocket"); m.getPersistentDataContainer().set(pocketKey, PersistentDataType.BYTE, (byte) 1); item.setItemMeta(m); }
+            if (m != null) {
+                m.setDisplayName(ChatColor.LIGHT_PURPLE + "" + ChatColor.BOLD + "Ender Pocket");
+                m.setLore(List.of(ChatColor.GRAY + "Right-click anywhere", ChatColor.GREEN + "Cannot be placed as a block"));
+                try { m.getClass().getMethod("setItemModel", NamespacedKey.class).invoke(m, NamespacedKey.minecraft("ender_chest")); } catch (Throwable ignored) {}
+                m.getPersistentDataContainer().set(pocketKey, PersistentDataType.BYTE, (byte) 1);
+                item.setItemMeta(m);
+            }
             p.getInventory().addItem(item);
             return true;
         }
@@ -261,9 +280,15 @@ public class pHyperSurvival extends JavaPlugin implements Listener {
             String tier = a.length > 1 ? a[1].toUpperCase() : "DIAMOND";
             Material mat = Material.matchMaterial(tier + "_PICKAXE");
             if (mat != null) {
+                String pretty = tier.substring(0, 1) + tier.substring(1).toLowerCase();
                 ItemStack item = new ItemStack(mat);
                 ItemMeta m = item.getItemMeta();
-                if (m != null) { m.setDisplayName(ChatColor.AQUA + tier + " Multitool"); m.getPersistentDataContainer().set(tierKey, PersistentDataType.STRING, tier); item.setItemMeta(m); }
+                if (m != null) {
+                    m.setDisplayName(ChatColor.AQUA + "" + ChatColor.BOLD + "\u2726 OmniTool [" + pretty + "] \u2726");
+                    m.setLore(List.of(ChatColor.GRAY + "Auto-adapts to blocks & mobs", ChatColor.GOLD + "Pickaxe | Axe | Shovel | Hoe | Sword"));
+                    m.getPersistentDataContainer().set(tierKey, PersistentDataType.STRING, tier);
+                    item.setItemMeta(m);
+                }
                 p.getInventory().addItem(item);
             }
             return true;

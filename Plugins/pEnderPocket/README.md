@@ -1,8 +1,8 @@
 # pEnderPocket
 
-![pEnderPocket pictogram icon](./icon.png)
+![pEnderPocket icon](./icon.png)
 
-Adds a portable Ender Pocket item that lets you open an Ender Chest anywhere.
+Non-placeable Ender Pocket item that opens portable Ender storage anywhere (including Nether and End).
 
 ## Server Compatibility
 
@@ -11,9 +11,6 @@ Adds a portable Ender Pocket item that lets you open an Ender Chest anywhere.
 ## Commands and Configuration
 
 - Command: /penderpocket (permission: penderpocket.admin)
-- Configuration file: plugins/pEnderPocket/config.yml
+- Config: plugins/pEnderPocket/config.yml
 
-## Installation
 
-1. Download uilds/pEnderPocket.jar.
-2. Place it in your server plugins/ folder and restart the server.

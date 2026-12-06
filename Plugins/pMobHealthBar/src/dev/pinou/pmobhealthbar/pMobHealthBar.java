@@ -53,9 +53,17 @@ public class pMobHealthBar extends JavaPlugin implements Listener {
             AttributeInstance inst = maxAttr != null ? le.getAttribute(maxAttr) : null;
             double maxHp = inst != null ? inst.getValue() : 20.0;
             double hp = Math.max(0.0, le.getHealth());
-            int bars = (int) Math.round((hp / maxHp) * 10.0);
-            String bar = ChatColor.GREEN + "|".repeat(Math.max(0, bars)) + ChatColor.DARK_GRAY + "|".repeat(Math.max(0, 10 - bars));
-            le.setCustomName(ChatColor.DARK_GRAY + "[" + bar + ChatColor.DARK_GRAY + "] " + ChatColor.WHITE + String.format("%.1f/%.0f HP", hp, maxHp));
+            int curHearts = (int) Math.ceil(hp / 2.0);
+            int maxHearts = (int) Math.ceil(maxHp / 2.0);
+            String label;
+            if (maxHearts <= 10) {
+                label = ChatColor.RED + "\u2764".repeat(Math.max(0, curHearts)) + ChatColor.DARK_GRAY + "\u2661".repeat(Math.max(0, maxHearts - curHearts));
+            } else {
+                int scaled = (int) Math.round((hp / maxHp) * 10.0);
+                label = ChatColor.RED + "\u2764".repeat(Math.max(0, scaled)) + ChatColor.DARK_GRAY + "\u2661".repeat(Math.max(0, 10 - scaled))
+                        + ChatColor.WHITE + " (" + curHearts + "/" + maxHearts + "\u2764)";
+            }
+            le.setCustomName(label);
             le.setCustomNameVisible(true);
             expireAt.put(le.getUniqueId(), System.currentTimeMillis() + getConfig().getLong("hide-after-ms", 5000L));
         }, 1L);

@@ -6,18 +6,33 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
-public class pCraftRecipes extends JavaPlugin {
+public class pCraftRecipes extends JavaPlugin implements Listener {
+    private final List<NamespacedKey> keys = new ArrayList<>();
+
     @Override
     public void onEnable() {
         saveDefaultConfig();
+        Bukkit.getPluginManager().registerEvents(this, this);
         registerAll();
+        for (Player p : Bukkit.getOnlinePlayers()) p.discoverRecipes(keys);
         getLogger().info("[pCraftRecipes] Loaded custom endgame recipes!");
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent e) {
+        e.getPlayer().discoverRecipes(keys);
     }
 
     private void add(String id, Material out, String r1, String r2, String r3, Object... ing) {
@@ -30,9 +45,11 @@ public class pCraftRecipes extends JavaPlugin {
             sr.setIngredient((Character) ing[i], (Material) ing[i + 1]);
         }
         Bukkit.addRecipe(sr);
+        keys.add(key);
     }
 
     private void registerAll() {
+        keys.clear();
         add("elytra", Material.ELYTRA, "PSP", "ENE", "MLM",
             'P', Material.PHANTOM_MEMBRANE, 'S', Material.SHULKER_SHELL, 'E', Material.END_ROD,
             'N', Material.NETHER_STAR, 'M', Material.DIAMOND_BLOCK, 'L', Material.LEATHER);
@@ -76,9 +93,16 @@ public class pCraftRecipes extends JavaPlugin {
 
     @Override
     public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
+        if (a.length > 0 && a[0].equalsIgnoreCase("list")) {
+            s.sendMessage(ChatColor.GOLD + "=== pCraftRecipes (Unlocked in Crafting Book) ===");
+            s.sendMessage(ChatColor.AQUA + "- Elytra, Trident, Totem of Undying, Enchanted Golden Apple");
+            s.sendMessage(ChatColor.AQUA + "- Spawner, Budding Amethyst, Reinforced Deepslate, Saddle, Name Tag, Bell, Cobweb, 12 Music Discs");
+            return true;
+        }
         reloadConfig();
         registerAll();
-        s.sendMessage(ChatColor.GREEN + "[pCraftRecipes] Recipes reloaded!");
+        for (Player p : Bukkit.getOnlinePlayers()) p.discoverRecipes(keys);
+        s.sendMessage(ChatColor.GREEN + "[pCraftRecipes] Recipes reloaded & unlocked!");
         return true;
     }
 }

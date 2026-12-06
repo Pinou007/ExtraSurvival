@@ -1,6 +1,6 @@
 # ExtraOldPvP
 
-![ExtraOldPvP pictogram icon](./icon.png)
+![ExtraOldPvP icon](./icon.png)
 
 Restores 1.8-style spam-click PvP by removing the attack cooldown.
 

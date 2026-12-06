@@ -1,8 +1,8 @@
 # ExtraDeathBan
 
-![ExtraDeathBan pictogram icon](./icon.png)
+![ExtraDeathBan icon](./icon.png)
 
-Temporarily locks out dead players for 30 minutes (configurable) based on elapsed time.
+Locks out dead players at their exact death block in Spectator mode with a live countdown title (30 min default).
 
 ## Commands
 

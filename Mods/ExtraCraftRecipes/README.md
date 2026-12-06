@@ -1,38 +1,64 @@
 # ExtraCraftRecipes Mod
 
-![ExtraCraftRecipes pictogram icon](./icon.png)
+![ExtraCraftRecipes icon](./icon.png)
 
-Adds challenging endgame crafting recipes for Elytra, Music Discs, Trident, Totem, Spawner, and more.
+![All custom crafting table recipes overview](./images/crafts_overview.png)
 
-## Supported Mod Loaders
+All recipes are **automatically unlocked in your Crafting Table Recipe Book** when joining the world or running /reload. You can also view the full list in-game using /function extracraftrecipes:list (or /pcraftrecipes list with the plugin).
 
-- **Fabric and Quilt** (1.16.5 through 26.2+, with Fabric API installed)
-- **Forge** (1.16.5 through 1.21+ via lowcodefml)
-- **NeoForge** (1.20.2 through 26.2+ via lowcodefml)
+## Crafting Recipes
 
-## Files
+### Elytra
 
-- ExtraCraftRecipes-Mod-1.20.2+.jar — For Minecraft 1.20.2 and newer
-- ExtraCraftRecipes-Mod-1.16.5-1.20.1.jar — For Minecraft 1.16.5 through 1.20.1
+![Elytra crafting recipe](./images/elytra.png)
 
-## Custom Endgame Recipes
+### Trident
 
-| Output Item | Required Ingredients |
+![Trident crafting recipe](./images/trident.png)
+
+### Totem of Undying
+
+![Totem of Undying crafting recipe](./images/totem_of_undying.png)
+
+### Enchanted Golden Apple
+
+![Enchanted Golden Apple crafting recipe](./images/enchanted_golden_apple.png)
+
+### Monster Spawner
+
+![Monster Spawner crafting recipe](./images/spawner.png)
+
+### Budding Amethyst
+
+![Budding Amethyst crafting recipe](./images/budding_amethyst.png)
+
+### Reinforced Deepslate
+
+![Reinforced Deepslate crafting recipe](./images/reinforced_deepslate.png)
+
+### Saddle, Name Tag, Bell, and Cobweb
+
+- **Saddle**: 3 Leather, 2 Iron Ingots, 2 String
+- **Name Tag**: 1 Iron Ingot, 1 String, 1 Paper
+- **Bell**: 3 Sticks, 4 Gold Ingots
+- **Cobweb**: 4 String, 1 Slime Ball
+
+### All 12 Music Discs
+
+![Music Disc crafting pattern](./images/music_disc_cat.png)
+
+| Music Disc | Center Catalyst |
 | :--- | :--- |
-| Elytra | 1 Nether Star, 4 Phantom Membranes, 2 Shulker Shells, 2 End Rods, 2 Diamond Blocks, 1 Leather |
-| Trident | 1 Heart of the Sea, 2 Diamond Swords, 4 Prismarine Shards |
-| Totem of Undying | 1 Nether Star, 3 Gold Blocks, 2 Emerald Blocks |
-| Enchanted Golden Apple | 8 Gold Blocks, 1 Apple |
-| Saddle | 3 Leather, 2 Iron Ingots, 2 String |
-| Name Tag | 1 Iron Ingot, 1 String, 1 Paper |
-| Bell | 3 Sticks, 4 Gold Ingots |
-| Budding Amethyst | 4 Diamonds, 4 Amethyst Blocks, 1 Amethyst Shard |
-| Monster Spawner | 4 Iron Bars, 4 Crying Obsidian, 1 Nether Star |
-| Cobweb | 4 String, 1 Slime Ball |
-| Reinforced Deepslate | 4 Deepslate, 4 Netherite Scrap, 1 Sculk Catalyst |
-| 12 Music Discs (13, cat, blocks, chirp, far, mall, mellohi, stal, strad, ward, 11, wait) | 4 Diamonds, 2 Gold Ingots, 2 Note Blocks, 1 unique catalyst per disc |
-## Commands
+| Disc 13 | Glowstone |
+| Disc Cat | Emerald |
+| Disc Blocks | Redstone Block |
+| Disc Chirp | Blaze Powder |
+| Disc Far | Ender Pearl |
+| Disc Mall | Slime Block |
+| Disc Mellohi | Ghast Tear |
+| Disc Stal | Obsidian |
+| Disc Strad | Quartz Block |
+| Disc Ward | Spider Eye |
+| Disc 11 | Charcoal |
+| Disc Wait | Lapis Lazuli Block |
 
-- /function extracraftrecipes:disable — Disable the module
-- /function extracraftrecipes:enable — Enable the module
-- /function extracraftrecipes:status — Check status

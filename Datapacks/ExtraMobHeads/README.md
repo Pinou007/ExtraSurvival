@@ -1,6 +1,6 @@
 # ExtraMobHeads
 
-![ExtraMobHeads pictogram icon](./icon.png)
+![ExtraMobHeads icon](./icon.png)
 
 Adds balanced head drop chances on mob kills, boosted by Looting while keeping all vanilla drops.
 

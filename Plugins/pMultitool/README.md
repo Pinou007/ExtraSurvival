@@ -1,8 +1,8 @@
 # pMultitool
 
-![pMultitool pictogram icon](./icon.png)
+![pMultitool icon](./icon.png)
 
-Adds Stone, Iron, Diamond, and Netherite Multitools that auto-switch to match the aimed block while keeping durability.
+OmniTool in Stone, Iron, Diamond, and Netherite that auto-adapts to any block or mob while keeping enchants and durability.
 
 ## Server Compatibility
 
@@ -11,9 +11,6 @@ Adds Stone, Iron, Diamond, and Netherite Multitools that auto-switch to match th
 ## Commands and Configuration
 
 - Command: /pmultitool (permission: pmultitool.admin)
-- Configuration file: plugins/pMultitool/config.yml
+- Config: plugins/pMultitool/config.yml
 
-## Installation
 
-1. Download uilds/pMultitool.jar.
-2. Place it in your server plugins/ folder and restart the server.

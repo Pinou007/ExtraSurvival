@@ -1,6 +1,6 @@
 # ExtraNoPhantoms
 
-![ExtraNoPhantoms pictogram icon](./icon.png)
+![ExtraNoPhantoms icon](./icon.png)
 
 Disables natural phantom spawning and blocks manual phantom spawns with an English chat warning.
 

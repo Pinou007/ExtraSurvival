@@ -1,8 +1,8 @@
 # ExtraEnderPocket
 
-![ExtraEnderPocket pictogram icon](./icon.png)
+![ExtraEnderPocket icon](./icon.png)
 
-Adds a portable Ender Pocket item that lets you open an Ender Chest anywhere.
+Non-placeable Ender Pocket item that opens portable Ender storage anywhere (including Nether and End).
 
 ## Commands
 

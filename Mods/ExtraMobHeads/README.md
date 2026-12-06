@@ -1,19 +1,12 @@
 # ExtraMobHeads Mod
 
-![ExtraMobHeads pictogram icon](./icon.png)
+![ExtraMobHeads icon](./icon.png)
 
 Adds balanced head drop chances on mob kills, boosted by Looting while keeping all vanilla drops.
 
 ## Supported Mod Loaders
 
-- **Fabric and Quilt** (1.16.5 through 26.2+, with Fabric API installed)
-- **Forge** (1.16.5 through 1.21+ via lowcodefml)
-- **NeoForge** (1.20.2 through 26.2+ via lowcodefml)
-
-## Files
-
-- ExtraMobHeads-Mod-1.20.2+.jar — For Minecraft 1.20.2 and newer
-- ExtraMobHeads-Mod-1.16.5-1.20.1.jar — For Minecraft 1.16.5 through 1.20.1
+- Fabric and Quilt (with Fabric API), Forge, and NeoForge (1.16.5 through 26.2+)
 
 ## Drop Probabilities
 
@@ -26,6 +19,6 @@ Adds balanced head drop chances on mob kills, boosted by Looting while keeping a
 | Bosses (Ender Dragon, Wither) | 100% | 100% | 100% | 100% |
 ## Commands
 
-- /function extramobheads:disable — Disable the module
-- /function extramobheads:enable — Enable the module
-- /function extramobheads:status — Check status
+- /function extramobheads:disable
+- /function extramobheads:enable
+- /function extramobheads:status

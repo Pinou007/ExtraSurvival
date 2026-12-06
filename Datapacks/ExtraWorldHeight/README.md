@@ -1,6 +1,6 @@
 # ExtraWorldHeight
 
-![ExtraWorldHeight pictogram icon](./icon.png)
+![ExtraWorldHeight icon](./icon.png)
 
 Expands Overworld build height from Y=-2032 to Y=+2031 and adds configurable block reach commands.
 
