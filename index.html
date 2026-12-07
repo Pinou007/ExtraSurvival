@@ -2,16 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=./site/index.html">
   <title>Redirecting to ExtraSurvival...</title>
+  <meta http-equiv="refresh" content="0; url=/site/index.html">
   <script>
     (function() {
-      var p = window.location.pathname;
+      var p = window.location.pathname || "/";
       if (window.location.protocol === "file:") {
         window.location.replace("./site/index.html");
-        return;
-      }
-      if (p.indexOf("/ExtraSurvival/") !== -1) {
+      } else if (p.indexOf("/ExtraSurvival/") !== -1) {
         window.location.replace("/ExtraSurvival/site/index.html");
       } else {
         window.location.replace("/site/index.html");
@@ -19,7 +17,7 @@
     })();
   </script>
 </head>
-<body style="background:#171615;color:#f4f2ee;font-family:sans-serif;padding:40px;text-align:center;">
+<body style="background:#141517;color:#f0f2f5;font-family:sans-serif;padding:40px;text-align:center;">
   <p>Redirecting to <a href="./site/index.html" style="color:#52a535;">ExtraSurvival</a>...</p>
 </body>
 </html>

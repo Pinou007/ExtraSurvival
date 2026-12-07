@@ -4,24 +4,417 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ExtraSurvival — Minecraft Datapacks &amp; Resource Packs</title>
-  <link rel="icon" type="image/png" href="./assets/icons/ExtraHyperSurvival.png">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="./index.html" class="brand">
-      <img src="./assets/icons/ExtraHyperSurvival.png" alt="ExtraSurvival logo">
-      <span>ExtraSurvival</span>
-    </a>
+    <a href="./index.html" class="brand">EXTRASURVIVAL</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="./index.html" data-i18n="nav_home">Home</a>
       <a href="./index.html#datapacks" data-i18n="nav_packs">Datapacks</a>
       <a href="./index.html#textures" data-i18n="nav_textures">Texture Packs</a>
     </nav>
+    <div class="header-tools">
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme"></button>
+      <a href="./packs/extrahypersurvival.html" class="mc-btn mc-btn-outline">ExtraHyperSurvival</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 data-i18n="hero_title">UPGRADE YOUR MINECRAFT SURVIVAL</h1>
+        <p data-i18n="hero_sub">17 modular datapacks and 3 visual packs, lightweight and server-ready.</p>
+        <div class="hero-actions">
+          <a href="#datapacks" class="mc-btn" data-i18n="hero_cta">Browse Datapacks</a>
+          <a href="#textures" class="mc-btn mc-btn-secondary" data-i18n="hero_textures">Texture Packs</a>
+        </div>
+      </div>
+      <div class="hero-showcase" aria-hidden="true">
+        <div class="showcase-frame">
+          <div class="showcase-top">
+            <img src="./assets/icons/ExtraHyperSurvival.png" alt="">
+            <div>
+              <div class="showcase-title">ExtraHyperSurvival</div>
+              <div class="showcase-sub">All-in-One Modular Suite</div>
+            </div>
+          </div>
+          <div class="showcase-bars">
+            <div class="showcase-bar"><span>17 Extra* Datapacks</span><span class="showcase-dot"></span></div>
+            <div class="showcase-bar"><span>3 Hyper* Texture Packs</span><span class="showcase-dot"></span></div>
+            <div class="showcase-bar"><span>Java 1.16 → 26.2+</span><span class="showcase-dot"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="datapacks" class="section container">
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input id="pack-search" class="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search a pack, feature, or keyword..." aria-label="Search packs">
+      </div>
+      <div class="filter-pills" role="group" aria-label="Category filters">
+        <button class="pill active" data-filter="all"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg><span data-i18n="filter_all">All</span></button>
+        <button class="pill" data-filter="survival"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5L2.5 3.8v4.1c0 3.3 2.3 5.9 5.5 6.6 3.2-.7 5.5-3.3 5.5-6.6V3.8L8 1.5z"/></svg><span data-i18n="filter_survival">Survival</span></button>
+        <button class="pill" data-filter="combat"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13L13 3M13 13L3 3M4 10l2 2M12 10l-2 2"/></svg><span data-i18n="filter_combat">Combat</span></button>
+        <button class="pill" data-filter="drops"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4" width="12" height="9.5" rx="1.2"/><path d="M2 8h12M6.8 7v2.5h2.4V7"/></svg><span data-i18n="filter_drops">Drops &amp; Loot</span></button>
+        <button class="pill" data-filter="utility"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 13l7-7M8.5 3.5c2 0 4 1.5 4.5 4M6 4l4 4"/></svg><span data-i18n="filter_utility">Utility</span></button>
+        <button class="pill" data-filter="world"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="8,1.5 14,4.8 14,11.2 8,14.5 2,11.2 2,4.8"/><path d="M8 8v6.5M8 8l6-3.2M8 8L2 4.8"/></svg><span data-i18n="filter_world">World &amp; Crafting</span></button>
+      </div>
+    </div>
+    <div class="grid">
+      
+        <article class="card dp-card" data-cat="survival" data-search="ExtraHyperSurvival survival Le pack tout-en-un combinant les 16 datapacks ExtraSurvival sans aucun conflit de loot tables. ExtraHyperSurvival rassemble l&#x27;intégralité des 16 datapacks ExtraSurvival en une seule archive prête pour les serveurs survie, SMP entre amis ou parties solo. Toutes les tables de butin (ExtraMobHeads et ExtraMobEggDrops) ont été fusionnées proprement dans un système unifié afin que les drops de têtes et d&#x27;œufs fonctionnent ensemble sans jamais s&#x27;écraser.
+
+Chaque module conserve son propre espace de noms (/function extranophantoms:..., /function extraantimobgrief:..., /function extradeathban:...) ce qui vous permet d&#x27;activer, configurer ou désactiver n&#x27;importe quelle fonctionnalité à chaud pendant la partie. Inclut les 16 modules Extra* en un seul zip Aucune collision entre MobHeads et MobEggDrops Chaque module activable/désactivable indépendamment Overlays automatiques pour Minecraft 1.16 jusqu&#x27;à 26.2+ The all-in-one bundle combining all 16 ExtraSurvival datapacks with zero loot table conflicts. ExtraHyperSurvival unifies all 16 ExtraSurvival datapacks into one clean archive ready for SMP servers and singleplayer worlds. Loot tables for both ExtraMobHeads and ExtraMobEggDrops are properly merged so head drops and spawn egg drops roll cleanly together without overwriting vanilla drops or each other.
+
+Every included system retains its own namespace commands, allowing server admins to configure DeathBan timers, Phantom protection, Stack Unlocker caps, and craft recipes independently. Includes all 16 Extra* modules in one archive Zero conflict between MobHeads and MobEggDrops Each module can be toggled independently Automatic overlays for Minecraft 1.16 through 26.2+ El paquete todo-en-uno que combina los 16 datapacks sin conflictos de tablas de botín. ExtraHyperSurvival combina los 16 datapacks ExtraSurvival en un único archivo sin conflictos de tablas de botín. ExtraMobHeads y ExtraMobEggDrops se ejecutan en paralelo conservando los drops vanilla y permitiendo configurar cada módulo de forma individual. Incluye los 16 módulos Extra* en un archivo Sin conflictos entre MobHeads y MobEggDrops Cada módulo se puede activar o desactivar por separado Compatible desde Minecraft 1.16 hasta 26.2+ Das Komplettpaket mit allen 16 Datapacks ohne Loot-Table-Konflikte. ExtraHyperSurvival vereint alle 16 ExtraSurvival-Datapacks in einem einzigen Archiv ohne Loot-Table-Konflikte. Kopf- und Spawn-Ei-Drops laufen parallel zu Vanilla-Drops und jedes Modul bleibt separat per Funktion steuerbar. Enthält alle 16 Extra*-Module in einer Datei Kein Konflikt zwischen MobHeads und MobEggDrops Jedes Modul einzeln umschaltbar Automatische Overlays für Minecraft 1.16 bis 26.2+">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraHyperSurvival.png" alt="ExtraHyperSurvival">
+            <div>
+              <h3><a href="./packs/extrahypersurvival.html">ExtraHyperSurvival</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraHyperSurvival">The all-in-one bundle combining all 16 ExtraSurvival datapacks with zero loot table conflicts.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extrahypersurvival.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="survival" data-search="ExtraNoPhantoms survival Désactive le spawn naturel et manuel des fantômes avec avertissement dans le chat. Marre de vous faire harceler par les fantômes dès que vous minez ou construisez plusieurs nuits sans dormir ? ExtraNoPhantoms règle automatiquement la gamerule doInsomnia à false dès le chargement du monde et intercepte également toute apparition manuelle.
+
+Si un joueur clique sur un bloc avec un œuf de Phantom (ou tente d&#x27;en faire apparaître un), le mob est bloqué et un message clair est affiché dans le chat. La membrane de Phantom reste accessible autrement (par exemple via les chats ou ExtraCraftRecipes) et vous pouvez réactiver les fantômes en une commande. Désactive doInsomnia / spawn_phantoms Bloque les œufs de spawn et /summon Message d&#x27;alerte lors d&#x27;un clic avec un œuf de fantôme Réactivation immédiate par commande Disables natural and manual phantom spawning with a clear chat warning on spawn egg use. ExtraNoPhantoms eliminates Phantom annoyance cleanly on servers and solo worlds. Upon loading, it disables phantom insomnia spawning and monitors manual spawn attempts via spawn eggs or commands.
+
+When a player tries to spawn a Phantom manually with a spawn egg, the spawn is cancelled and an informative English chat message notifies the player that Phantoms are disabled. Admins can toggle them back on anytime with one command. Disables doInsomnia / spawn_phantoms Blocks spawn eggs and /summon Chat warning when clicking a Phantom Spawn Egg Instant toggle via function commands Desactiva la aparición natural y manual de fantasmas con aviso en el chat. ExtraNoPhantoms elimina la aparición natural de fantasmas y bloquea los intentos manuales con huevos generadores enviando un aviso claro en el chat. Desactiva doInsomnia / spawn_phantoms Bloquea huevos generadores y /summon Aviso en el chat al usar un huevo de fantasma Reactivable con un comando Deaktiviert natürliches und manuelles Spawnen von Phantomen mit Chat-Hinweis. ExtraNoPhantoms deaktiviert sowohl natürliches Spawnen durch Schlaflosigkeit als auch manuelles Beschwören über Spawn-Eier inklusive klarem Chat-Hinweis. Deaktiviert doInsomnia / spawn_phantoms Blockiert Spawn-Eier und /summon Chat-Warnung bei Klick mit Phantom-Spawn-Ei Jederzeit per Befehl umschaltbar">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraNoPhantoms.png" alt="ExtraNoPhantoms">
+            <div>
+              <h3><a href="./packs/extranophantoms.html">ExtraNoPhantoms</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraNoPhantoms">Disables natural and manual phantom spawning with a clear chat warning on spawn egg use.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extranophantoms.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="survival" data-search="ExtraAntiMobGrief survival Empêche tous les mobs (Creepers, Endermen, Ghasts, Withers...) de casser vos blocs, avec option fantômes intégrée. Protégez vos constructions sans supprimer les fermes à villageois grâce à ExtraAntiMobGrief. Le pack empêche les Creepers d&#x27;exploser le décor, les Endermen de voler des blocs, et neutralise les dégâts de terrain des Ghasts, Withers et Zombies sur les portes.
+
+Un menu interactif directement accessible en jeu (/function extraantimobgrief:settings) vous permet aussi d&#x27;activer ou désactiver le blocage des fantômes intégré (désactivé par défaut). Bloque Endermen, Creepers, Ghasts, Withers et Zombies Menu interactif cliquable dans le chat Option fantômes intégrée (désactivée de base) Aucun lag côté serveur Prevents all mobs from griefing blocks, plus an optional Phantom toggle (OFF by default) in settings. Protect builds and redstone contraptions without disabling standard gameplay. ExtraAntiMobGrief stops Creepers, Endermen, Ghasts, Withers, and door-breaking Zombies from destroying blocks across every dimension.
+
+Running /function extraantimobgrief:settings opens a clickable chat settings panel including an optional Phantom spawn toggle (disabled by default). Blocks Endermen, Creepers, Ghasts, Withers, and Zombies Interactive clickable settings menu in chat Built-in optional Phantom toggle (disabled by default) Zero server lag Evita que todos los mobs destruyan bloques, con opción de fantasmas en ajustes. Protege tus construcciones frente a Creepers, Endermen, Ghasts y Withers. Incluye un menú interactivo en el chat (/function extraantimobgrief:settings) con control opcional de fantasmas. Bloquea Endermen, Creepers, Ghasts, Withers y Zombies Menú interactivo /function extraantimobgrief:settings Bloqueo opcional de fantasmas (desactivado por defecto) Sin impacto en el rendimiento Verhindert Block-Griefing durch alle Mobs, inkl. optionaler Phantom-Einstellung. Schützt Gebäude vor Creeper-Explosionen, Enderman-Blöcken, Ghasts und Withers. Enthält ein klickbares Einstellungsmenü (/function extraantimobgrief:settings) mit optionalem Phantom-Schalter. Blockiert Endermen, Creeper, Ghasts, Wither und Zombies Interaktives Menü via /function extraantimobgrief:settings Optionaler Phantom-Schutz (standardmäßig aus) Keine Server-Verzögerung">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraAntiMobGrief.png" alt="ExtraAntiMobGrief">
+            <div>
+              <h3><a href="./packs/extraantimobgrief.html">ExtraAntiMobGrief</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraAntiMobGrief">Prevents all mobs from griefing blocks, plus an optional Phantom toggle (OFF by default) in settings.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extraantimobgrief.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="drops" data-search="ExtraMobHeads drops Ajoute une chance équilibrée de drop de tête sur les mobs tués, augmentée par Butin (Looting). Collectionnez les trophées de chaque créature du jeu ! ExtraMobHeads injecte un jet de probabilité secondaire dans les tables de butin vanilla lorsqu&#x27;un mob est tué par un joueur : vous conservez toujours 100 % du loot normal (viande, os, perles...) tout en ayant entre 10 % et 35 % de chance d&#x27;obtenir la tête correspondante selon la rareté et l&#x27;enchantement Butin.
+
+Les boss majeurs (Ender Dragon, Wither) garantissent un drop de 100 % sur leur tête. 10 % à 20 % de base selon la rareté (100 % Bosses) Bonus Butin (Looting I–III) jusqu&#x27;à 35 % 100 % des loots vanilla conservés Compatible 1.16 – 26.2+ Adds balanced mob head drops on player kills, boosted by Looting while preserving all vanilla drops. Collect trophies from every mob across the Overworld, Nether, and End. ExtraMobHeads adds a clean bonus loot pool onto vanilla mob loot tables triggered only by player kills, meaning normal drops stay 100% intact.
+
+Drop rates scale cleanly from 10% for common mobs up to 35% with Looting III on tough mobs, and 100% on Bosses. 10% to 20% base chance by rarity (100% Bosses) Looting I–III bonus up to 35% Preserves 100% of vanilla drops Works across 1.16 – 26.2+ Añade probabilidad de obtener cabezas de mobs al matarlos, mejorada con Botín. Colecciona cabezas de todos los mobs conservando el 100 % de sus drops vanilla. Probabilidades equilibradas desde 10 % hasta 35 % con Botín III, y 100 % en jefes. 10 % a 20 % base según rareza (100 % Jefes) Bonus de Botín hasta 35 % Conserva el 100 % del botín vanilla Compatible 1.16 – 26.2+ Fügt ausgewogene Mob-Kopf-Drops bei Spielerkills hinzu, erhöht durch Plünderung. Sammle Trophäenköpfe aller Mobs bei vollem Erhalt aller Vanilla-Drops. Drop-Chancen skalieren sauber mit Plünderung bis 35 % (Bosse 100 %). 10 % bis 20 % Basischance (100 % Bosse) Plünderung-Bonus bis 35 % Alle Vanilla-Drops bleiben erhalten Kompatibel 1.16 – 26.2+">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraMobHeads.png" alt="ExtraMobHeads">
+            <div>
+              <h3><a href="./packs/extramobheads.html">ExtraMobHeads</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraMobHeads">Adds balanced mob head drops on player kills, boosted by Looting while preserving all vanilla drops.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extramobheads.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="drops" data-search="ExtraMobEggDrops drops Permet d&#x27;obtenir le véritable œuf de spawn officiel de n&#x27;importe quel mob du jeu avec un taux rare. Transportez facilement des villageois, créez des spawners personnalisés ou peuplez vos bases ! ExtraMobEggDrops couvre l&#x27;ensemble des 88 créatures disposant d&#x27;un œuf de spawn officiel dans Minecraft.
+
+Les animaux classiques de ferme (vache, poule, cochon, mouton...) offrent 12 % de chance de base (jusqu&#x27;à 21 % avec Butin III), tandis que les créatures hostiles et élites proposent des taux plus rares afin de préserver la difficulté survie. Couvre les 88 mobs ayant un œuf officiel 12 % sur les animaux classiques (vache, poule, cochon, mouton) Boosté par l&#x27;enchantement Butin (Looting I–III) Tableaux de probabilités clairs et équilibrés Grants a rare chance to drop the official spawn egg for every mob in Minecraft when killed by a player. Move villagers, stock custom spawners, or build survival zoos without tedious boat transport. ExtraMobEggDrops assigns the official Minecraft Spawn Egg drop to every supported mob entity killed by a player.
+
+Classic passive farm mobs drop eggs at 12% base chance (scaling to 21% with Looting III), while hostile and elite mobs keep rarer, balanced survival rates. Covers all 88 mobs with official spawn eggs 12% base chance on classic farm mobs (cow, chicken, pig, sheep) Boosted by Looting I–III enchantment Balanced survival drop probabilities Añade una probabilidad rara de soltar el huevo generador oficial de cualquier mob. Obtén el huevo generador oficial de los 88 mobs disponibles en el juego al derrotarlos. Tasa base de 12 % en animales de granja y 6 % / 3 % en hostiles y élites. Cubre los 88 mobs con huevo oficial 12 % base en animales clásicos (vaca, pollo, cerdo, oveja) Aumenta con el encantamiento Botín Probabilidades equilibradas para supervivencia Gibt eine seltene Chance auf das offizielle Spawn-Ei jedes Mobs bei Spielerkills. Erhalte offizielle Spawn-Eier aller 88 unterstützen Mobs bei Spielerkills — ideal für Farmen und Spawner. Deckt alle 88 Mobs mit offiziellem Spawn-Ei ab 12 % Basis bei Nutztieren (Kuh, Huhn, Schwein, Schaf) Erhöht durch Plünderung Ausgewogene Survival-Raten">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraMobEggDrops.png" alt="ExtraMobEggDrops">
+            <div>
+              <h3><a href="./packs/extramobeggdrops.html">ExtraMobEggDrops</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraMobEggDrops">Grants a rare chance to drop the official spawn egg for every mob in Minecraft when killed by a player.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extramobeggdrops.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="drops" data-search="ExtraPlayerHeadDrop drops Fait tomber la tête du joueur vaincu avec son skin exact lors d&#x27;un combat PvP. Récompensez chaque duel PvP sur votre serveur SMP ou faction : lorsqu&#x27;un joueur en élimine un autre, la victime laisse tomber sa propre tête portant automatiquement son skin à jour via la fonction native minecraft:fill_player_head.
+
+Parfait pour décorer des salles des trophées sans installer de plugin externe. Utilise minecraft:fill_player_head natif Déclenché uniquement sur kill par joueur Activable/désactivable à chaud Drops the defeated player&#x27;s head with their exact skin during PvP combat. Reward PvP victories cleanly in vanilla datapack form. Whenever one player defeats another, the victim drops a player head populated natively with their live Minecraft skin using minecraft:fill_player_head.
+
+Admins can turn head drops on or off at any time. Uses native minecraft:fill_player_head Triggers only on player kills Toggleable anytime Suelta la cabeza del jugador derrotado con su skin en combate PvP. Cuando un jugador derrota a otro en PvP, deja caer su propia cabeza con su skin exacto usando funciones nativas vanilla. Usa minecraft:fill_player_head nativo Solo al matar un jugador Activable/desactivable en cualquier momento Lässt den Kopf des besiegten Spielers mit seinem Skin im PvP fallen. Bei jedem PvP-Kill droppt der besiegte Spieler seinen eigenen Spielerkopf mit aktuellem Skin über natives minecraft:fill_player_head. Nutzt natives minecraft:fill_player_head Nur bei Spielerkills Jederzeit umschaltbar">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraPlayerHeadDrop.png" alt="ExtraPlayerHeadDrop">
+            <div>
+              <h3><a href="./packs/extraplayerheaddrop.html">ExtraPlayerHeadDrop</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraPlayerHeadDrop">Drops the defeated player&#x27;s head with their exact skin during PvP combat.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extraplayerheaddrop.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="combat" data-search="ExtraOldPvP combat Restaure le PvP spam-click façon Minecraft 1.8 en supprimant le cooldown d&#x27;attaque. Retrouvez la réactivité nerveuse du combat Minecraft 1.8 jusque sur les toutes dernières versions modernes (1.21+ et 26.2+). ExtraOldPvP règle l&#x27;attribut d&#x27;attack_speed de chaque joueur à 1024 afin de supprimer totalement l&#x27;attente entre deux coups.
+
+Lorsque vous désactivez le module avec /function extraoldpvp:disable, la vitesse d&#x27;attaque vanilla (4.0) est restaurée immédiatement et proprement pour tous les joueurs. Vitesse d&#x27;attaque réglée à 1024 Restaure 4.0 automatiquement à la désactivation Compatible 1.16 à 26.2+ Restores 1.8-style spam-click PvP by removing the attack cooldown. Bring back classic 1.8 spam-click combat on modern Minecraft versions without losing modern blocks or items. ExtraOldPvP removes weapon swing delay by raising players&#x27; attack speed attribute cleanly.
+
+Disabling the pack immediately restores standard vanilla 4.0 attack speed. Sets attack speed to 1024 Cleanly restores 4.0 when disabled Compatible with 1.16 to 26.2+ Restaura el PvP estilo 1.8 sin enfriamiento de ataque. Recupera la fluidez del combate PvP 1.8 en versiones modernas eliminando el cooldown del arma. Restaura 4.0 al instante si lo desactivas. Velocidad de ataque a 1024 Restaura 4.0 al desactivar Compatible 1.16 a 26.2+ Stellt das 1.8-Spam-Click-PvP ohne Angriffs-Cooldown wieder her. Bringt schnelles 1.8-PvP ohne Angriffspause in moderne Versionen zurück und stellt beim Deaktivieren sauber 4.0 wieder her. Angriffsgeschwindigkeit auf 1024 Setzt beim Deaktivieren auf 4.0 zurück Kompatibel mit 1.16 bis 26.2+">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraOldPvP.png" alt="ExtraOldPvP">
+            <div>
+              <h3><a href="./packs/extraoldpvp.html">ExtraOldPvP</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraOldPvP">Restores 1.8-style spam-click PvP by removing the attack cooldown.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extraoldpvp.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="combat" data-search="ExtraMobHealthBar combat Affiche des cœurs ❤ au-dessus des mobs frappés puis restaure leur nom normal après 5 secondes. Visualisez exactement la vie restante des créatures pendant le combat ! Dès qu&#x27;un joueur frappe un mob, une barre dynamique de cœurs ❤ colorés apparaît au-dessus de sa tête.
+
+Au bout de 5 secondes hors combat, l&#x27;étiquette disparaît proprement — et vos animaux ou villageois renommés avec une étiquette ne sont jamais modifiés. Affichage en cœurs ❤ selon la vie restante Ne modifie pas les animaux déjà renommés Disparition automatique après 5 secondes Displays heart emojis ❤ above damaged mobs and restores normal nametags after 5 seconds. Track enemy HP effortlessly during combat without HUD clutter. Whenever a mob takes damage, ExtraMobHealthBar renders colorful heart symbols ❤ directly above it.
+
+After 5 seconds without taking hits, the nametag disappears automatically. Player-named pets and mobs with custom tags are never overwritten. Heart emojis ❤ matching remaining HP Never overwrites player-named pets Auto-hides after 5 seconds out of combat Muestra corazones ❤ sobre los mobs golpeados y desaparece tras 5 segundos. Visualiza corazones ❤ sobre los enemigos al golpearlos; se ocultan tras 5 segundos sin combate y respetan mascotas con nombre. Corazones ❤ según la vida restante Respeta mascotas con etiqueta Se oculta tras 5 segundos Zeigt Herz-Emojis ❤ über getroffenen Mobs und blendet sie nach 5 Sekunden wieder aus. Zeigt farbige Herz-Symbole ❤ über getroffenen Gegnern und blendet sich nach 5 Sekunden automatisch wieder aus. Benannte Haustiere bleiben unberührt. Herz-Emojis ❤ passend zu den verbleibenden LP Überschreibt keine benannten Haustiere Verschwindet nach 5 Sekunden automatisch">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraMobHealthBar.png" alt="ExtraMobHealthBar">
+            <div>
+              <h3><a href="./packs/extramobhealthbar.html">ExtraMobHealthBar</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraMobHealthBar">Displays heart emojis ❤ above damaged mobs and restores normal nametags after 5 seconds.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extramobhealthbar.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="combat" data-search="ExtraDeathBan combat Verrouille les joueurs morts pendant 30 min (configurable) en Spectateur sur leur bloc de mort avec Title. Ajoutez un véritable enjeu hardcore temporaire sans déconnecter vos joueurs du serveur ! Lorsqu&#x27;un joueur meurt, ExtraDeathBan enregistre son bloc exact de mort, le passe en mode Spectateur et l&#x27;immobilise sur place avec un grand Title propre indiquant les minutes et secondes restantes.
+
+Par défaut réglé à 30 minutes, le temps peut être ajusté à 10 ou 5 minutes et un administrateur peut libérer tout le monde à tout moment via /function extradeathban:unban_all. Title propre avec minutes et secondes restantes Position verrouillée sur le bloc exact de la mort Durée configurable (5m, 10m, 30m) et déban rapide Locks dead players in Spectator on their death block for 30 min (configurable) with a live countdown title. Raise the survival stakes without kicking friends off the server. On death, ExtraDeathBan locks the player in Spectator mode right at their death block and displays a crisp countdown title (MM:SS).
+
+Default lockout is 30 minutes, with quick presets for 10m and 5m plus an instant admin unban command. Clean title showing remaining MM:SS Locked in Spectator on exact death block Configurable duration (5m, 10m, 30m) &amp; instant unban Bloquea a los jugadores muertos en Espectador en su bloque de muerte con cuenta regresiva. Añade tensión survival sin expulsar del servidor: al morir quedas en Espectador bloqueado en el punto exacto con contador en pantalla. Título limpio con tiempo restante Bloqueado en Espectador en el punto de muerte Duración configurable (5m, 10m, 30m) Sperrt gestorbene Spieler im Zuschauermodus am Todesblock mit Countdown-Title. Temporärer Hardcore-Modus ohne Server-Kick: Tote Spieler werden im Zuschauermodus am Todesblock mit MM:SS-Countdown fixiert. Sauberer Title mit Restzeit MM:SS Im Zuschauermodus am Todesblock fixiert Konfigurierbare Dauer (5m, 10m, 30m)">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraDeathBan.png" alt="ExtraDeathBan">
+            <div>
+              <h3><a href="./packs/extradeathban.html">ExtraDeathBan</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraDeathBan">Locks dead players in Spectator on their death block for 30 min (configurable) with a live countdown title.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extradeathban.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="utility" data-search="ExtraMultitool utility OmniTool coloré (Pierre à Netherite) qui s&#x27;adapte en Pioche, Hache, Pelle, Houe ou Épée avec enchants conservés. Libérez votre barre d&#x27;inventaire avec un véritable outil tout-en-un intelligent ! Disponible en Pierre, Fer, Diamant et Netherite avec un nom dégradé et un lore détaillé, l&#x27;ExtraMultitool analyse ce que vous visez : dès que vous attaquez du bois il devient Hache, de la terre/sable il devient Pelle, des feuilles/cultures il devient Houe, un mob il devient Épée, et sur la pierre ou tout bloc inconnu il reste Pioche.
+
+Chaque transformation conserve intégralement la durabilité actuelle et tous vos enchantements appliqués (Efficacité, Fortune, Toucher de Soie, Solidité, Raccommodage...). Passe en Hache sur bois, Pelle sur terre, Épée sur mobs Fallback automatique sur Pioche pour tous les autres blocs Conserve 100 % de la durabilité et des enchantements 4 tiers : Pierre, Fer, Diamant, Netherite Colored OmniTool (Stone to Netherite) that auto-switches to Pickaxe, Axe, Shovel, Hoe, or Sword keeping enchants. Replace five hotbar slots with one smart adaptive tool. Available in Stone, Iron, Diamond, and Netherite tiers, the ExtraMultitool inspects your target block or mob and transforms seamlessly into an Axe, Shovel, Hoe, Sword, or defaults back to Pickaxe.
+
+Every morph preserves 100% of remaining durability and all applied enchantments. Switches to Axe on wood, Shovel on dirt, Sword on mobs Pickaxe fallback on other blocks Preserves 100% durability and enchantments 4 tiers: Stone, Iron, Diamond, Netherite OmniTool que cambia automáticamente entre Pico, Hacha, Pala, Azada y Espada conservando encantamientos. Una sola herramienta inteligente en Piedra, Hierro, Diamante o Netherita que se adapta a cualquier bloque o enemigo manteniendo encantamientos y durabilidad. Cambia a Hacha en madera, Pala en tierra y Espada en mobs Vuelve a Pico en bloques desconocidos Conserva durabilidad y encantamientos 4 niveles disponibles OmniTool, das automatisch zwischen Spitzhacke, Axt, Schaufel, Hacke und Schwert wechselt. Ein intelligentes Werkzeug in Stein, Eisen, Diamant oder Netherit, das sich automatisch an Block oder Gegner anpasst und Haltbarkeit sowie Verzauberungen behält. Wechselt zu Axt, Schaufel, Hacke oder Schwert Spitzhacken-Fallback bei anderen Blöcken Behält Haltbarkeit und Verzauberungen 4 Stufen: Stein bis Netherit">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraMultitool.png" alt="ExtraMultitool">
+            <div>
+              <h3><a href="./packs/extramultitool.html">ExtraMultitool</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraMultitool">Colored OmniTool (Stone to Netherite) that auto-switches to Pickaxe, Axe, Shovel, Hoe, or Sword keeping enchants.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extramultitool.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="utility" data-search="ExtraEnderPocket utility Objet Ender Pocket non-posable pour ouvrir un stockage portable partout, y compris dans le Nether et l&#x27;End. Accédez à votre stockage portable sans jamais poser un bloc par accident ! Contrairement aux anciens datapacks qui posaient un vrai Ender Chest contre un mur (et pouvaient le dupliquer ou bloquer le joueur), ExtraEnderPocket utilise un objet non-posable dédié avec l&#x27;apparence d&#x27;un Ender Chest.
+
+Un clic droit dans l&#x27;Overworld, le Nether ou l&#x27;End ouvre instantanément l&#x27;interface portable sans placer aucun bloc dans le monde. Impossible à poser comme bloc par erreur Fonctionne dans l&#x27;Overworld, le Nether et l&#x27;End Donnable instantanément par commande Non-placeable Ender Pocket item to access portable storage anywhere, including the Nether and End. Access your portable storage anywhere with zero accidental block placement. Unlike block-based portable chests that bug near walls or place endless copies, ExtraEnderPocket gives you a non-placeable custom item.
+
+Right-click in the Overworld, Nether, or End to open portable storage cleanly. Cannot be placed as a block by accident Works across Overworld, Nether, and End Clean command distribution Objeto Ender Pocket no colocable para abrir almacenamiento portátil en cualquier dimensión. Item no colocable que abre tu almacenamiento portátil con clic derecho en cualquier dimensión sin poner bloques infinitos. No se puede colocar como bloque por error Funciona en Overworld, Nether y End Fácil de entregar por comando Nicht platzierbares Ender-Pocket-Item für mobilen Zugriff in Overworld, Nether und End. Nicht platzierbares Item für sofortiges tragbares Inventar per Rechtsklick in jeder Dimension. Kann nicht versehentlich platziert werden Funktioniert in Overworld, Nether und End Schnell per Befehl erhältlich">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraEnderPocket.png" alt="ExtraEnderPocket">
+            <div>
+              <h3><a href="./packs/extraenderpocket.html">ExtraEnderPocket</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraEnderPocket">Non-placeable Ender Pocket item to access portable storage anywhere, including the Nether and End.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extraenderpocket.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="utility" data-search="ExtraStackUnlocker utility Débloque la taille des stacks jusqu&#x27;à 64 ou 99 (perles d&#x27;ender, potions, livres enchantés, totems, etc.). Fini les inventaires saturés par des items artificiellement limités à 1 ou 16 ! ExtraStackUnlocker augmente automatiquement la capacité max_stack_size des perles de l&#x27;End, boules de neige, œufs, potions, livres enchantés, totems d&#x27;immortalité, seaux et bateaux à 64 (par défaut) ou 99.
+
+Changez de limite instantanément en jeu entre 16, 64 et 99 sans relancer le serveur. Presets rapides : 16, 64 ou 99 (max vanilla 1.20.5+) Appliqué automatiquement dans l&#x27;inventaire Fonctionne sur Ender Pearls, Potions, Totems, Seaux... Unlocks stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books, Totems, and more. Stop running out of inventory space from 1-stack or 16-stack vanilla limits. ExtraStackUnlocker automatically upgrades max stack capacity for Ender Pearls, Potions, Enchanted Books, Totems, Snowballs, Buckets, and Signs up to 64 (default) or 99.
+
+Switch presets live between 16, 64, and 99 anytime. Quick presets: 16, 64, or 99 (1.20.5+ vanilla cap) Automatically applied in hotbar &amp; offhand Works on Ender Pearls, Potions, Totems, Buckets... Desbloquea el tamaño de stack hasta 64 o 99 para perlas, pociones, libros encantados y tótems. Aumenta el tamaño máximo de stack a 64 o 99 para perlas, pociones, libros encantados y tótems con presets configurables. Modos rápidos: 16, 64 o 99 (límite vanilla) Se aplica automáticamente al inventario Funciona con perlas, pociones, tótems, cubos... Erhöht Stack-Größen auf bis zu 64 oder 99 für Enderperlen, Tränke, verzauberte Bücher und Totems. Hebt das Stack-Limit für Enderperlen, Tränke, verzauberte Bücher und Totems auf 64 oder 99 an. Presets: 16, 64 oder 99 (Vanilla-Limit) Automatisch im Inventar angewendet Für Enderperlen, Tränke, Totems, Eimer...">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraStackUnlocker.png" alt="ExtraStackUnlocker">
+            <div>
+              <h3><a href="./packs/extrastackunlocker.html">ExtraStackUnlocker</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraStackUnlocker">Unlocks stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books, Totems, and more.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extrastackunlocker.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="utility" data-search="ExtraMineableSpawner utility Permet de miner les spawners de monstres et de les récupérer tout en conservant le mob à l&#x27;intérieur. Déplacez les donjons trouvés sous terre jusque dans vos bases et usines à XP ! ExtraMineableSpawner vous permet de récupérer les spawners à la pioche tout en préservant les données internes de la créature générée afin qu&#x27;ils continuent de fonctionner une fois replacés. Conserve les données SpawnData du mob Fonctionne proprement à la pioche Compatible 1.16 à 26.2+ Allows mining Monster Spawners and keeping their mob type when placed back down. Relocate dungeon spawners safely to your base XP farms. ExtraMineableSpawner preserves the spawner&#x27;s SpawnData entity NBT when mined with a pickaxe so it keeps spawning the exact same mob when placed back down. Preserves mob SpawnData / block entity data Works cleanly with pickaxes Supports 1.16 through 26.2+ Permite picar spawners conservando el tipo de mob al volver a colocarlos. Recoge spawners con tu pico y colócalos en tu base conservando el mob exacto que generaban. Conserva los datos del mob del spawner Funciona con picos Compatible 1.16 a 26.2+ Ermöglicht das Abbauen von Spawnern unter Beibehaltung des Mob-Typs. Baue Monster-Spawner mit der Spitzhacke ab und platziere sie an einem beliebigen Ort samt Mob-Typ neu. Behält Mob-Daten beim Abbau bei Funktioniert mit Spitzhacken Unterstützt 1.16 bis 26.2+">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraMineableSpawner.png" alt="ExtraMineableSpawner">
+            <div>
+              <h3><a href="./packs/extramineablespawner.html">ExtraMineableSpawner</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraMineableSpawner">Allows mining Monster Spawners and keeping their mob type when placed back down.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extramineablespawner.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="survival" data-search="ExtraSleepAnytime survival Cliquez sur un lit à tout moment (même en plein jour) pour passer directement une journée complète. Plus besoin d&#x27;attendre la tombée de la nuit ou un orage pour avancer le temps, faire pousser vos cultures ou obtenir un nouveau cycle de villageois ! Un simple clic sur un lit à n&#x27;importe quelle heure — même à midi — fait instantanément avancer l&#x27;horloge d&#x27;une journée complète (+24 000 ticks) et dissipe la pluie. Passe +24000 ticks même en plein jour Dégage automatiquement la pluie et les orages Règle playersSleepingPercentage à 0 Click a bed at any time (even during the day) to skip a full Minecraft day (+24000 ticks) and clear weather. Skip ahead whenever you need without waiting for sunset. Clicking any bed—even in broad daylight—immediately advances the world clock by a full day (+24,000 ticks), clears rain and storms, and resets phantom insomnia. Advances +24000 ticks even during daytime Automatically clears rain and thunderstorms Sets playersSleepingPercentage to 0 Haz clic en una cama a cualquier hora (incluso de día) para avanzar un día completo. Avanza un día completo (+24000 ticks) y despeja el clima con solo hacer clic en una cama, incluso de día. Avanza +24000 ticks incluso de día Despeja lluvia y tormentas Configura playersSleepingPercentage en 0 Klicke jederzeit auf ein Bett (auch tagsüber), um einen ganzen Tag (+24000 Ticks) zu überspringen. Überspringe per Bettklick zu jeder Tageszeit einen ganzen Tag (+24.000 Ticks) inklusive Wetterklärung. Überspringt +24000 Ticks auch am Tag Klärt Regen und Gewitter automatisch Setzt playersSleepingPercentage auf 0">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraSleepAnytime.png" alt="ExtraSleepAnytime">
+            <div>
+              <h3><a href="./packs/extrasleepanytime.html">ExtraSleepAnytime</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraSleepAnytime">Click a bed at any time (even during the day) to skip a full Minecraft day (+24000 ticks) and clear weather.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extrasleepanytime.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="survival" data-search="ExtraNoLocateBar survival Désactive automatiquement la Locator Bar multijoueur ajoutée en Minecraft 1.21.6+. Préservez le secret de vos bases secrètes et l&#x27;équité des chasses à l&#x27;homme en multijoueur ! ExtraNoLocateBar désactive automatiquement la gamerule de Locator Bar ajoutée dans Minecraft 1.21.6+ (gérant à la fois locatorBar et locator_bar selon la version). Gère locatorBar et locator_bar automatiquement Idéal pour serveurs PvP / UHC / Survie secrète Réactivable à tout moment par commande Automatically disables the 1.21.6+ multiplayer Locator Bar by default. Keep hidden bases secret on survival SMPs and UHC servers. ExtraNoLocateBar automatically turns off the 1.21.6+ player Locator Bar gamerule on startup (supporting both locatorBar and locator_bar names). Handles both locatorBar and locator_bar gamerules Great for PvP, UHC, and hidden-base SMPs Re-enable anytime via command Desactiva automáticamente la barra localizadora multijugador de la 1.21.6+. Mantén ocultas tus bases en servidores multijugador desactivando automáticamente la Locator Bar desde 1.21.6+. Compatible con locatorBar y locator_bar Ideal para servidores PvP y survival Reversible en cualquier momento Deaktiviert standardmäßig die Multiplayer-Locator-Bar ab Version 1.21.6+. Schützt geheime Basen im Multiplayer durch automatisches Deaktivieren der Locator Bar ab 1.21.6+. Unterstützt locatorBar und locator_bar Ideal für PvP- und Survival-Server Jederzeit wieder aktivierbar">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraNoLocateBar.png" alt="ExtraNoLocateBar">
+            <div>
+              <h3><a href="./packs/extranolocatebar.html">ExtraNoLocateBar</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraNoLocateBar">Automatically disables the 1.21.6+ multiplayer Locator Bar by default.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extranolocatebar.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="world" data-search="ExtraWorldHeight world Étend la hauteur de construction de Y=-2032 à Y=+2031 (4064 blocs) avec portée de pose configurable. Repoussez les limites architecturales de Minecraft au maximum technique autorisé par les dimensions datapacks ! ExtraWorldHeight débloque une plage totale de 4 064 blocs en hauteur dans l&#x27;Overworld (de Y = -2032 jusqu&#x27;à Y = +2031) tout en ajoutant des commandes pratiques pour étendre la portée de construction des joueurs (8, 12 ou 20 blocs). Limites maximales vanilla : min_y = -2032, max = +2031 Portée de pose de blocs réglable (8, 12, 20 blocs) Conçu pour les mondes 1.18 – 26.2+ Expands Overworld build height from Y=-2032 to Y=+2031 (4064 blocks) with configurable block reach. Push vertical megabuilds to Minecraft&#x27;s maximum datapack dimension limits. ExtraWorldHeight unlocks Y=-2032 up to Y=+2031 (4,064 vertical blocks) and adds optional block-interaction reach presets (8, 12, or 20 blocks) for effortless towering builds. Maximum vanilla dimension bounds: Y=-2032 to +2031 Configurable block reach presets (8, 12, 20 blocks) Built for 1.18 – 26.2+ worlds Expande el límite de construcción de Y=-2032 a Y=+2031 (4064 bloques) y añade alcance configurable. Construye desde Y=-2032 hasta Y=+2031 (4064 bloques totales) e incluye comandos para ampliar el alcance de construcción. Límites máximos vanilla: Y=-2032 a +2031 Alcance de bloques configurable (8, 12, 20) Compatible con mundos 1.18 – 26.2+ Erweitert die Bauhöhe von Y=-2032 bis Y=+2031 (4064 Blöcke) mit einstellbarer Reichweite. Erweitert die Overworld-Bauhöhe auf maximal mögliche 4.064 Blöcke (Y=-2032 bis +2031) inklusive einstellbarer Baureichweite. Maximale Vanilla-Grenzen: Y=-2032 bis +2031 Einstellbare Blockreichweite (8, 12, 20) Für Welten von 1.18 – 26.2+">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraWorldHeight.png" alt="ExtraWorldHeight">
+            <div>
+              <h3><a href="./packs/extraworldheight.html">ExtraWorldHeight</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraWorldHeight">Expands Overworld build height from Y=-2032 to Y=+2031 (4064 blocks) with configurable block reach.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extraworldheight.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card dp-card" data-cat="world" data-search="ExtraCraftRecipes world Ajoute 23 recettes endgame exigeantes (Élytres, Trident, Totem, Spawner...) dans le livre de recettes. Rendez fabricables les objets rares non-craftables de Minecraft sans casser l&#x27;économie du jeu ! ExtraCraftRecipes ajoute 23 recettes complexes équilibrées (Élytres, Trident, Totem d&#x27;immortalité, Pomme dorée enchantée, Spawner, Deepslate renforcée, Améthyste bourgeonnante, Disques...) qui se débloquent automatiquement dans votre livre de recettes dès la connexion.
+
+Toutes les grilles 3×3 détaillées sont visibles directement ci-dessous ou via /function extracraftrecipes:list. Déblocage automatique dans le livre de recettes 23 recettes endgame exigeantes et équilibrées Visuels 3×3 complets et commande d&#x27;aide in-game Adds 23 challenging endgame recipes (Elytra, Trident, Totem, Spawner...) unlocked in the Crafting Table book. Make rare uncraftable treasures obtainable through true endgame progression without breaking server balance. ExtraCraftRecipes adds 23 high-tier recipes (Elytra, Trident, Totem of Undying, Enchanted Golden Apple, Spawner, Buds, Music Discs...) that auto-unlock in the Crafting Table recipe book for every player.
+
+Inspect all visual 3×3 crafting grids directly below or in-game. Auto-unlocked in the Crafting Table Recipe Book 23 balanced endgame recipes Visual 3×3 recipe grids &amp; in-game help command Añade 23 recetas endgame difíciles (Elytra, Tridente, Tótem, Spawner...) visibles en la mesa de crafteo. Añade 23 recetas endgame equilibradas (Elytra, Tridente, Tótem, Spawner, Discos...) desbloqueadas automáticamente en el libro de recetas. Desbloqueadas automáticamente en el libro de recetas 23 recetas endgame equilibradas Incluye comando /function extracraftrecipes:list Fügt 23 anspruchsvolle Endgame-Rezepte (Elytra, Dreizack, Totem, Spawner...) direkt im Rezeptbuch hinzu. 23 anspruchsvolle Endgame-Rezepte für seltene Items, automatisch im Werkbank-Rezeptbuch freigeschaltet. Automatisch im Rezeptbuch freigeschaltet 23 ausgewogene Endgame-Rezepte Inklusive /function extracraftrecipes:list Befehl">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraCraftRecipes.png" alt="ExtraCraftRecipes">
+            <div>
+              <h3><a href="./packs/extracraftrecipes.html">ExtraCraftRecipes</a></h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraCraftRecipes">Adds 23 challenging endgame recipes (Elytra, Trident, Totem, Spawner...) unlocked in the Crafting Table book.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./packs/extracraftrecipes.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+    </div>
+    <div id="dp-empty" class="empty-state" data-i18n="no_results">No packs match your search.</div>
+  </section>
+
+  <section id="textures" class="section container">
+    <div class="section-head">
+      <div>
+        <h2 data-i18n="textures_title">Hyper Texture Packs</h2>
+        <p data-i18n="textures_sub" style="color:var(--muted);margin:6px 0 0;">Companion visual resource packs for Minecraft Java Edition.</p>
+      </div>
+    </div>
+    <div class="grid">
+      
+        <article class="card tx-card" data-search="HyperXray utility X-Ray haute visibilité : minerais détourés en couleur, grottes en wireframe fin, fullbright natif et compatibilité Sodium. HyperXray offre une vision souterraine claire sans transformer votre jeu en bouillie illisible. Tous les minerais, débris antiques, améthystes et blocs de stockage conservent leurs textures officielles Minecraft agrémentées d&#x27;une bordure colorée nette d&#x27;un pixel.
+
+Les blocs de terrain classiques (stone, deepslate, dirt, netherrack, end stone) apparaissent en wireframe ultra-fin (0,35 px) au contact de l&#x27;air afin de toujours voir où vous marchez et de repérer les grottes naturelles. Compatible Vanilla 1.21.2+ (light_emission natif), Sodium et OptiFine sans shader conflictuel. Textures vanilla + bordures colorées par minerai Wireframe fin 0,35 px révélant les grottes et sols Fullbright natif light_emission (1.21.2+) + lightmaps OptiFine Eau translucide &amp; lave cerclée d&#x27;orange pour repérer les dangers 100 % compatible Sodium, Lunar Client, Vanilla et OptiFine High-visibility X-Ray with colored ore outlines, subtle cave wireframes, native fullbright, and Sodium compatibility. HyperXray delivers clean underground visibility without turning Minecraft into a messy wireframe blur. Ores, Ancient Debris, Amethyst, and storage blocks keep official textures highlighted with distinct 1px colored borders.
+
+Solid terrain touching air renders as a crisp 0.35px cave wireframe so you always know where you are walking and spot open caverns clearly. Works seamlessly on Vanilla, Sodium, and OptiFine across 1.8 – 26.2+. Vanilla ore textures with distinct 1px colored outlines 0.35px terrain &amp; cave wireframes for safe navigation Native light_emission fullbright (1.21.2+) + OptiFine lightmaps Clear water &amp; orange-rimmed translucent lava Zero core shader conflicts — works with Sodium &amp; OptiFine X-Ray limpio con contornos de minerales, cuevas wireframe, fullbright y compatibilidad con Sodium. HyperXray mantiene las texturas oficiales con bordes de color en minerales, cuevas en wireframe fino para ver por dónde caminas y soporte nativo para Sodium. Texturas vanilla con bordes de colores por mineral Wireframe de 0.35 px para cuevas y suelo Fullbright nativo + OptiFine Agua y lava translúcidas Compatible con Sodium y OptiFine Klares X-Ray mit Erzkonturen, Höhlen-Wireframes, Fullbright und Sodium-Kompatibilität. HyperXray kombiniert offizielle Erztexturen mit farbigen 1px-Umrissen, feinen Höhlen-Wireframes zur Orientierung und voller Sodium- sowie OptiFine-Kompatibilität. Vanilla-Texturen mit farbigen Erzrändern 0,35 px Höhlen- und Boden-Wireframes Natives Fullbright + OptiFine Lightmaps Klares Wasser &amp; orange umrandete Lava Voll kompatibel mit Sodium und OptiFine">
+          <div class="card-head">
+            <img src="./assets/icons/HyperXray.png" alt="HyperXray">
+            <div>
+              <h3><a href="./textures/hyperxray.html">HyperXray</a></h3>
+              <span class="ver-tag">1.8 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="HyperXray">High-visibility X-Ray with colored ore outlines, subtle cave wireframes, native fullbright, and Sodium compatibility.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./textures/hyperxray.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card tx-card" data-search="HyperFonts utility 8 polices lissées (MinecraftHD, PvP Cyberpunk, Roboto, Arial, Handwriting...) avec symboles serveurs 4x HD. Donnez un coup de neuf complet à votre chat, votre HUD et vos menus sans jamais casser les serveurs multijoueurs ! HyperFonts propose 8 styles soigneusement lissés : MinecraftHD, PvP Cyberpunk, CyberHUD, Roboto, Arial, Handwriting, Rounded et SpaceTech — ou l&#x27;archive AllInOne réunissant les 8.
+
+Tous les symboles vanilla essentiels utilisés par les serveurs (❤ ★ ⚔ ☠ ⛏ ✔ ✘ ⚡ ☀ ❄ ♫ ░ ▒ ▓) ont été agrandis en 4× Scale2x en blanc pur colorable afin que les codes couleurs (§c, §a, §e) et grades s&#x27;affichent sans aucun bug ni carré manquant. 8 styles inclus (MinecraftHD, PvP Cyberpunk, Roboto, Arial, Handwriting, Rounded, CyberHUD, SpaceTech) Symboles et émojis vanilla en 4× Scale2x blanc pur Sélecteurs invisibles (U+FE0E/FE0F) gérés sans bugs Versions Modernes (1.20–26.2+) &amp; Legacy (1.8–1.12.2) 8 smoothed custom fonts (MinecraftHD, Cyberpunk PvP, Roboto, Arial, Handwriting...) with 4x HD server symbols. Upgrade Minecraft typography across chat, scoreboards, and menus without breaking server formatting. HyperFonts ships 8 smoothed font styles—MinecraftHD, PvP Cyberpunk, CyberHUD, Roboto, Arial, Handwriting, Rounded, and SpaceTech—plus an AllInOne pack.
+
+All essential vanilla BMP symbols used by servers are preserved in 4x Scale2x tintable pure white, with zero-width variation selectors so pasted emojis never leave ugly missing-glyph boxes. 8 distinct styles (MinecraftHD, PvP Cyberpunk, Roboto, Arial, Handwriting, Rounded, CyberHUD, SpaceTech) 4x Scale2x pure-white tintable vanilla server symbols Unicode emojis &amp; zero-width variation selectors supported Modern (1.20–26.2+) &amp; Legacy (1.8–1.12.2) builds 8 fuentes suavizadas (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) y símbolos de servidor 4x HD. 8 tipografías suavizadas para chat, menús y PvP conservando todos los símbolos y emojis usados en servidores multijugador. 8 estilos incluidos en AllInOne o por separado Símbolos vanilla 4x HD compatibles con colores de servidor Soporte para emojis Unicode Versiones 1.8 hasta 26.2+ 8 geglättete Schriftarten (MinecraftHD, PvP, Roboto, Arial...) mit 4x HD Server-Symbolen. 8 geglättete Schriftstile für Chat und HUD inklusive 4x-Scale2x-Symbolen für volle Multiplayer-Kompatibilität. 8 Stile enthalten (einzeln oder AllInOne) 4x Scale2x Server-Symbole mit Farbcode-Support Unicode-Emoji-Unterstützung Für 1.8 bis 26.2+">
+          <div class="card-head">
+            <img src="./assets/icons/HyperFonts.png" alt="HyperFonts">
+            <div>
+              <h3><a href="./textures/hyperfonts.html">HyperFonts</a></h3>
+              <span class="ver-tag">1.8 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="HyperFonts">8 smoothed custom fonts (MinecraftHD, Cyberpunk PvP, Roboto, Arial, Handwriting...) with 4x HD server symbols.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./textures/hyperfonts.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+        <article class="card tx-card" data-search="HyperBetterGrass world Style Fast Better Grass étendu à l&#x27;Overworld et au Nether (Nylium Crimson/Warped) avec textures 100 % vanilla. Obtenez l&#x27;herbe continue style Fast Better Grass sans mod lourd ni OptiFine ! HyperBetterGrass utilise uniquement des modèles de blocs JSON optimisés et les propres textures de votre jeu (ou de votre texture pack principal), étendant les faces supérieures vers les côtés.
+
+Couvre la Grass Block (teinte selon le biome), Neige, Podzol, Mycélium, Dirt Path, Farmland sèche/humide ainsi que le Crimson Nylium et le Warped Nylium du Nether. 100 % textures vanilla héritées — compatible tout pack en dessous Overworld : Grass, Neige, Podzol, Mycélium, Path &amp; Farmland Nether : Crimson Nylium &amp; Warped Nylium Zero impact FPS sur Vanilla, Sodium, OptiFine et Forge Fast Better Grass style extended across Overworld blocks and Nether Nylium using pure vanilla textures. Enjoy seamless Better Grass visuals in pure Vanilla and Sodium with zero performance loss. HyperBetterGrass applies clean single-element JSON block models using vanilla textures so it automatically inherits whatever resource pack sits underneath it.
+
+Covers Overworld terrain (Grass, Snowy Grass, Podzol, Mycelium, Dirt Path, Farmland) plus Nether Crimson and Warped Nylium. Pure vanilla textures — inherits underlying resource packs Overworld: Grass, Snow, Podzol, Mycelium, Dirt Path &amp; Farmland Nether: Crimson Nylium &amp; Warped Nylium High FPS on Vanilla, Sodium, OptiFine &amp; Forge Estilo Fast Better Grass extendido al Overworld y Nether usando texturas 100 % vanilla. Disfruta del efecto Fast Better Grass en Vanilla y Sodium usando modelos JSON ligeros en Overworld y Nether. Compatible con cualquier pack debajo Cubre Overworld y Nylium del Nether Máximo rendimiento en Vanilla y Sodium Fast-Better-Grass-Stil für Overworld und Nether-Nylium mit reinen Vanilla-Texturen. Nahtloses Better Grass in Vanilla und Sodium ohne Performanceverlust — für Overworld-Gras, Pfade, Felder und Nether-Nylium. Reine Vanilla-Texturen, kombinierbar mit jedem Pack Overworld + Nether Nylium abgedeckt Volle FPS unter Vanilla und Sodium">
+          <div class="card-head">
+            <img src="./assets/icons/HyperBetterGrass.png" alt="HyperBetterGrass">
+            <div>
+              <h3><a href="./textures/hyperbettergrass.html">HyperBetterGrass</a></h3>
+              <span class="ver-tag">1.8 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="HyperBetterGrass">Fast Better Grass style extended across Overworld blocks and Nether Nylium using pure vanilla textures.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="./textures/hyperbettergrass.html" data-i18n="btn_card_download">Download</a>
+          </div>
+        </article>
+    </div>
+    <div id="tx-empty" class="empty-state" data-i18n="no_results" style="margin-top:16px;">No packs match your search.</div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Built for Minecraft Java Edition. Not affiliated with Mojang or Microsoft.</p>
     <div class="lang-wrap">
-      <label for="lang-select" data-i18n="lang_label" style="font-size:0.85rem;color:var(--muted);">Language</label>
+      <label for="lang-select" data-i18n="lang_label" style="font-weight:700;">Language</label>
       <select id="lang-select" class="lang-select" aria-label="Select language">
         <option value="fr">Français</option>
         <option value="en">English</option>
@@ -29,324 +422,6 @@
         <option value="de">Deutsch</option>
       </select>
     </div>
-  </div>
-</header>
-<main>
-  <section class="hero">
-    <div class="container">
-      <span class="hero-badge" data-i18n="hero_badge">MINECRAFT JAVA EDITION • 1.16 TO 26.2+</span>
-      <h1 data-i18n="hero_title">UPGRADE YOUR MINECRAFT SURVIVAL</h1>
-      <p data-i18n="hero_sub">17 modular, clean, and lightweight datapacks crafted for survival, PvP, and multiplayer servers while keeping the vanilla feel.</p>
-      <div class="hero-actions">
-        <a href="#datapacks" class="mc-btn" data-i18n="hero_cta">Browse Datapacks</a>
-        <a href="https://www.curseforge.com/minecraft/data-packs/ExtraHyperSurvival" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-secondary" data-i18n="hero_bundle">Download ExtraHyperSurvival</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="datapacks" class="section container">
-    <div class="controls-bar">
-      <input id="pack-search" class="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search a datapack..." aria-label="Search datapacks">
-      <div class="filter-pills" role="group" aria-label="Category filters">
-        <button class="pill active" data-filter="all" data-i18n="filter_all">All</button>
-        <button class="pill" data-filter="survival" data-i18n="filter_survival">Survival</button>
-        <button class="pill" data-filter="combat" data-i18n="filter_combat">Combat</button>
-        <button class="pill" data-filter="drops" data-i18n="filter_drops">Drops &amp; Loot</button>
-        <button class="pill" data-filter="utility" data-i18n="filter_utility">Utility</button>
-        <button class="pill" data-filter="world" data-i18n="filter_world">World &amp; Crafting</button>
-      </div>
-    </div>
-    <div class="grid">
-      
-        <article class="card pack-card" data-cat="survival">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraHyperSurvival.png" alt="ExtraHyperSurvival icon">
-            <div>
-              <h3>ExtraHyperSurvival</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraHyperSurvival">The all-in-one bundle combining all 16 ExtraSurvival datapacks with zero loot table conflicts.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extrahypersurvival.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraHyperSurvival" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="survival">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraNoPhantoms.png" alt="ExtraNoPhantoms icon">
-            <div>
-              <h3>ExtraNoPhantoms</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraNoPhantoms">Disables natural and manual phantom spawning with an English chat warning on spawn egg use.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extranophantoms.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraNoPhantoms" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="survival">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraAntiMobGrief.png" alt="ExtraAntiMobGrief icon">
-            <div>
-              <h3>ExtraAntiMobGrief</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraAntiMobGrief">Prevents all mobs from griefing blocks, plus an optional Phantom toggle (OFF by default) in settings.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extraantimobgrief.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraAntiMobGrief" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="drops">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraMobHeads.png" alt="ExtraMobHeads icon">
-            <div>
-              <h3>ExtraMobHeads</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraMobHeads">Adds balanced mob head drops on player kills, boosted by Looting while preserving all vanilla drops.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extramobheads.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMobHeads" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="drops">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraMobEggDrops.png" alt="ExtraMobEggDrops icon">
-            <div>
-              <h3>ExtraMobEggDrops</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraMobEggDrops">Grants a rare chance to drop the official spawn egg for every mob in Minecraft when killed by a player.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extramobeggdrops.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMobEggDrops" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="drops">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraPlayerHeadDrop.png" alt="ExtraPlayerHeadDrop icon">
-            <div>
-              <h3>ExtraPlayerHeadDrop</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraPlayerHeadDrop">Drops the defeated player&#x27;s head with their skin during PvP combat.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extraplayerheaddrop.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraPlayerHeadDrop" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="combat">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraOldPvP.png" alt="ExtraOldPvP icon">
-            <div>
-              <h3>ExtraOldPvP</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraOldPvP">Restores 1.8-style spam-click PvP by removing the attack cooldown.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extraoldpvp.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraOldPvP" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="combat">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraMobHealthBar.png" alt="ExtraMobHealthBar icon">
-            <div>
-              <h3>ExtraMobHealthBar</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraMobHealthBar">Displays heart emojis ❤ above damaged mobs and restores normal nametags after 5 seconds.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extramobhealthbar.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMobHealthBar" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="combat">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraDeathBan.png" alt="ExtraDeathBan icon">
-            <div>
-              <h3>ExtraDeathBan</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraDeathBan">Locks dead players in Spectator mode on their exact death block for 30 minutes (configurable) with a live countdown title.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extradeathban.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraDeathBan" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="utility">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraMultitool.png" alt="ExtraMultitool icon">
-            <div>
-              <h3>ExtraMultitool</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraMultitool">Colored OmniTool (Stone, Iron, Diamond, Netherite) that auto-switches between Pickaxe, Axe, Shovel, Hoe, and Sword while keeping durability and enchants.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extramultitool.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMultitool" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="utility">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraEnderPocket.png" alt="ExtraEnderPocket icon">
-            <div>
-              <h3>ExtraEnderPocket</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraEnderPocket">Non-placeable Ender Pocket item (styled as an Ender Chest) to access portable storage anywhere, including the Nether and End.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extraenderpocket.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraEnderPocket" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="utility">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraStackUnlocker.png" alt="ExtraStackUnlocker icon">
-            <div>
-              <h3>ExtraStackUnlocker</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraStackUnlocker">Unlocks stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books, Totems, and more.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extrastackunlocker.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraStackUnlocker" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="utility">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraMineableSpawner.png" alt="ExtraMineableSpawner icon">
-            <div>
-              <h3>ExtraMineableSpawner</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraMineableSpawner">Allows mining Monster Spawners and keeping their mob type when placed back down.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extramineablespawner.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMineableSpawner" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="survival">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraSleepAnytime.png" alt="ExtraSleepAnytime icon">
-            <div>
-              <h3>ExtraSleepAnytime</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraSleepAnytime">Click a bed at any time (even during the day) to skip a full Minecraft day (+24000 ticks) and clear weather.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extrasleepanytime.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraSleepAnytime" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="survival">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraNoLocateBar.png" alt="ExtraNoLocateBar icon">
-            <div>
-              <h3>ExtraNoLocateBar</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraNoLocateBar">Automatically disables the 1.21.6+ multiplayer Locator Bar by default.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extranolocatebar.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraNoLocateBar" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="world">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraWorldHeight.png" alt="ExtraWorldHeight icon">
-            <div>
-              <h3>ExtraWorldHeight</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraWorldHeight">Expands Overworld build height from Y=-2032 to Y=+2031 (4064 blocks) with configurable block reach.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extraworldheight.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraWorldHeight" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card pack-card" data-cat="world">
-          <div class="card-head">
-            <img src="./assets/icons/ExtraCraftRecipes.png" alt="ExtraCraftRecipes icon">
-            <div>
-              <h3>ExtraCraftRecipes</h3>
-              <span class="ver-tag">1.16 – 26.2+</span>
-            </div>
-          </div>
-          <p data-pack-desc="ExtraCraftRecipes">Adds 23 challenging endgame recipes (Elytra, Trident, Totem, Spawner, Music Discs...) unlocked directly in the Crafting Table recipe book.</p>
-          <div class="card-actions">
-            <a class="mc-btn mc-btn-secondary" href="./packs/extracraftrecipes.html" data-i18n="btn_details">View Details</a>
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraCraftRecipes" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-    </div>
-  </section>
-
-  <section id="textures" class="section container">
-    <h2 data-i18n="textures_title" style="font-size:1.8rem;margin-bottom:6px;">Hyper Texture Packs</h2>
-    <p data-i18n="textures_sub" style="color:var(--muted);margin-bottom:24px;">Companion visual resource packs for Minecraft Java Edition.</p>
-    <div class="grid">
-      
-        <article class="card">
-          <div class="card-head">
-            <div>
-              <h3>HyperXray</h3>
-              <span class="ver-tag">1.8 – 26.2+</span>
-            </div>
-          </div>
-          <p data-tex-desc="HyperXray">Clean X-Ray with outlined ores, cave wireframes, clear water, and Sodium compatibility.</p>
-          <div class="card-actions">
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/texture-packs/hyperxray" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-head">
-            <div>
-              <h3>HyperFonts</h3>
-              <span class="ver-tag">1.8 – 26.2+</span>
-            </div>
-          </div>
-          <p data-tex-desc="HyperFonts">8 smoothed custom fonts (MinecraftHD, Cyberpunk PvP, Roboto, Arial, Handwriting...) with 4x HD server symbols.</p>
-          <div class="card-actions">
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/texture-packs/hyperfonts" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-        <article class="card">
-          <div class="card-head">
-            <div>
-              <h3>HyperBetterGrass</h3>
-              <span class="ver-tag">1.8 – 26.2+</span>
-            </div>
-          </div>
-          <p data-tex-desc="HyperBetterGrass">Fast Better Grass style using pure vanilla textures for Overworld and Nether.</p>
-          <div class="card-actions">
-            <a class="mc-btn" href="https://www.curseforge.com/minecraft/texture-packs/hyperbettergrass" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
-          </div>
-        </article>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="container">
-    <p data-i18n="footer_note">ExtraSurvival • Built for Minecraft Java Edition. Not affiliated with Mojang or Microsoft.</p>
   </div>
 </footer>
 <script src="./data.js"></script>

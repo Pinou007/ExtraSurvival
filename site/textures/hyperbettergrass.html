@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HyperBetterGrass — ExtraSurvival</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">EXTRASURVIVAL</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html#datapacks" data-i18n="nav_packs">Datapacks</a>
+      <a href="../index.html#textures" data-i18n="nav_textures">Texture Packs</a>
+    </nav>
+    <div class="header-tools">
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme"></button>
+      <a href="../packs/extrahypersurvival.html" class="mc-btn mc-btn-outline">ExtraHyperSurvival</a>
+    </div>
+  </div>
+</header>
+<div id="pack-detail-root" data-pack-id="HyperBetterGrass" data-pack-kind="texture">
+  <section class="pack-hero">
+    <div class="container">
+      <a href="../index.html" data-i18n="back_home" style="color:var(--mc-green-hi);font-weight:700;display:inline-block;margin-bottom:14px;">← Back to catalog</a>
+      <div class="pack-hero-inner">
+        <div class="pack-title-row">
+          <img src="../assets/icons/HyperBetterGrass.png" alt="HyperBetterGrass">
+          <div>
+            <h1>HyperBetterGrass</h1>
+            <p id="detail-desc" class="pack-tagline">Fast Better Grass style extended across Overworld blocks and Nether Nylium using pure vanilla textures.</p>
+          </div>
+        </div>
+        <div class="pack-cta-right">
+          <a href="https://www.curseforge.com/minecraft/texture-packs/hyperbettergrass" target="_blank" rel="noopener noreferrer" class="mc-btn" data-i18n="btn_download_cf">Download on CurseForge</a>
+          <span class="ver-tag">Resource Pack (.zip) • 1.8 – 26.2+</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container detail-grid">
+    <div>
+      <section class="panel">
+        <h2 data-i18n="overview_h">Detailed Overview</h2>
+        <div id="detail-long-desc" class="long-desc"><p>Enjoy seamless Better Grass visuals in pure Vanilla and Sodium with zero performance loss. HyperBetterGrass applies clean single-element JSON block models using vanilla textures so it automatically inherits whatever resource pack sits underneath it.</p><p>Covers Overworld terrain (Grass, Snowy Grass, Podzol, Mycelium, Dirt Path, Farmland) plus Nether Crimson and Warped Nylium.</p></div>
+        
+        
+        
+        <table class="mc-table">
+          <thead><tr><th>Block</th><th>Top &amp; Sides</th><th>Bottom</th></tr></thead>
+          <tbody>
+            <tr><td>Grass Block</td><td>grass_block_top (biome tinted)</td><td>Dirt</td></tr>
+            <tr><td>Snowy Grass / Podzol / Mycelium</td><td>Top texture extended to sides</td><td>Dirt</td></tr>
+            <tr><td>Dirt Path &amp; Farmland (Dry / Moist)</td><td>Top texture extended (15 px height preserved)</td><td>Dirt</td></tr>
+            <tr><td>Crimson Nylium &amp; Warped Nylium</td><td>Crimson / Warped top texture on sides</td><td>Netherrack</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="features_h">Key Features</h2>
+        <ul id="detail-features" style="margin:0;padding-left:20px;line-height:1.8;"><li>Pure vanilla textures — inherits underlying resource packs</li><li>Overworld: Grass, Snow, Podzol, Mycelium, Dirt Path &amp; Farmland</li><li>Nether: Crimson Nylium &amp; Warped Nylium</li><li>High FPS on Vanilla, Sodium, OptiFine &amp; Forge</li></ul>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="commands_h">Commands &amp; Settings</h2>
+        <div class="cmd-list"><code class="cmd-code">Place HyperBetterGrass ABOVE other resource packs to inherit custom grass textures.</code></div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="panel">
+        <h2 data-i18n="info_h">Package Info</h2>
+        <div class="info-kv"><span class="info-k" data-i18n="platform_label">Format</span><span class="info-v">Resource Pack (.zip)</span></div>
+        <div class="info-kv"><span class="info-k" data-i18n="compat_label">Java Versions</span><span class="info-v" data-i18n="compat_tex_text">1.8 – 26.2+</span></div>
+        <div class="info-kv"><span class="info-k" data-i18n="category_label">Category</span><span class="info-v">World</span></div>
+        <div style="margin-top:16px;">
+          <a href="https://www.curseforge.com/minecraft/texture-packs/hyperbettergrass" target="_blank" rel="noopener noreferrer" class="mc-btn" style="width:100%;" data-i18n="btn_download_cf">Download on CurseForge</a>
+        </div>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="tex_install_h">Quick Installation</h2>
+        <ol id="detail-install" style="margin:0;padding-left:20px;color:var(--muted);line-height:1.75;"></ol>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Built for Minecraft Java Edition. Not affiliated with Mojang or Microsoft.</p>
+    <div class="lang-wrap">
+      <label for="lang-select" data-i18n="lang_label" style="font-weight:700;">Language</label>
+      <select id="lang-select" class="lang-select" aria-label="Select language">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </div>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

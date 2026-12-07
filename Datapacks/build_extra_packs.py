@@ -3,7 +3,7 @@ import os
 import shutil
 import zipfile
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent
 MODS_ROOT = ROOT.parent / "Mods"
@@ -33,127 +33,393 @@ def zip_dir(src_dir: Path, out_file: Path):
 
 
 # ============================================================================
-# 1. MINIMALIST SOBER PICTOGRAM ICONS (128x128)
+# 1. MINECRAFT-INSPIRED ROUNDED PICTOGRAM ICONS (128x128)
 # ============================================================================
 
-def make_pictogram(symbol: str, accent: tuple[int, int, int], size: int = 128) -> Image.Image:
-    """Create a sleek Lithium/Sodium-style rounded dark-black icon with a crisp white pictogram."""
-    # Render at 512x512 then downsample with LANCZOS for silky-smooth vector-like curves
+def _smooth_mc_mask(mask_l: Image.Image, blur_r: float = 3.5) -> Image.Image:
+    """Turn a crisp pixelated mask into slightly-rounded, anti-aliased chunky silhouette."""
+    blurred = mask_l.filter(ImageFilter.GaussianBlur(radius=blur_r))
+    return blurred.point(lambda a: max(0, min(255, int((a - 92) * 3.8))))
+
+
+def _jar_sprite_mask(jar_path: Path, inner_path: str, box: int = 330, dark_cutout_thresh: int | None = None,
+                     invert_thresh: bool = False, rotate_deg: float = 0.0) -> tuple[Image.Image, Image.Image | None]:
+    """Load a vanilla Minecraft PNG from JAR, crop opaque region, scale chunky, softly round corners."""
+    with zipfile.ZipFile(jar_path) as zf:
+        im = Image.open(zf.open(inner_path)).convert("RGBA")
+    if rotate_deg:
+        im = im.rotate(rotate_deg, resample=Image.Resampling.NEAREST, expand=True)
+    bbox = im.getbbox()
+    if bbox:
+        im = im.crop(bbox)
+    w, h = im.size
+    scale = min(box / max(1, w), box / max(1, h))
+    nw, nh = max(1, int(round(w * scale))), max(1, int(round(h * scale)))
+    im_up = im.resize((nw, nh), Image.Resampling.NEAREST)
+
+    alpha = im_up.getchannel("A").point(lambda a: 255 if a > 120 else 0)
+    # Pad slightly so Gaussian blur never clips borders
+    canvas_a = Image.new("L", (box + 40, box + 40), 0)
+    ox = (canvas_a.width - nw) // 2
+    oy = (canvas_a.height - nh) // 2
+    canvas_a.paste(alpha, (ox, oy))
+    sil = _smooth_mc_mask(canvas_a, blur_r=4.2)
+
+    cut = None
+    if dark_cutout_thresh is not None:
+        r, g, b, a = im_up.split()
+        lum = Image.new("L", (nw, nh), 0)
+        lpx = lum.load()
+        apx, rpx, gpx, bpx = a.load(), r.load(), g.load(), b.load()
+        for y in range(nh):
+            for x in range(nw):
+                if apx[x, y] > 120:
+                    br = (rpx[x, y] + gpx[x, y] + bpx[x, y]) // 3
+                    hit = (br > dark_cutout_thresh) if invert_thresh else (br < dark_cutout_thresh)
+                    if hit:
+                        lpx[x, y] = 255
+        canvas_c = Image.new("L", (box + 40, box + 40), 0)
+        canvas_c.paste(lum, (ox, oy))
+        cut = _smooth_mc_mask(canvas_c, blur_r=2.8)
+    return sil, cut
+
+
+def _paste_mask(base: Image.Image, mask: Image.Image, color: tuple[int, int, int, int], center: tuple[int, int]):
+    patch = Image.new("RGBA", mask.size, color)
+    patch.putalpha(mask)
+    x = center[0] - mask.width // 2
+    y = center[1] - mask.height // 2
+    base.alpha_composite(patch, (x, y))
+
+
+def _draw_pixel_grid(d: ImageDraw.ImageDraw, grid: list[str], x0: int, y0: int, cell: int,
+                     fg=(255, 255, 255, 255), bg=(11, 12, 16, 255), radius: int = 5):
+    for row_i, row in enumerate(grid):
+        for col_i, ch in enumerate(row):
+            if ch == "#":
+                px = x0 + col_i * cell
+                py = y0 + row_i * cell
+                d.rounded_rectangle([px, py, px + cell, py + cell], radius=radius, fill=fg)
+            elif ch == ".":
+                px = x0 + col_i * cell
+                py = y0 + row_i * cell
+                d.rounded_rectangle([px, py, px + cell, py + cell], radius=radius, fill=bg)
+
+
+def make_pictogram(symbol: str, accent: tuple[int, int, int] = (255, 255, 255), size: int = 128) -> Image.Image:
+    """Create sleek Modrinth/Sodium-style slightly-rounded dark icons with bold Minecraft white pictograms."""
     S = 512
     img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
 
-    # Rounded square solid black background (#0B0C10) with subtle thin dark-gray edge
-    pad = 16
-    rad = 96
-    d.rounded_rectangle([pad, pad, S - pad, S - pad], radius=rad, fill=(11, 12, 16, 255), outline=(36, 40, 48, 255), width=6)
+    # Subtle Modrinth/Lithium rounded black square (#0B0C10)
+    pad = 12
+    rad = 72
+    d.rounded_rectangle([pad, pad, S - pad, S - pad], radius=rad,
+                        fill=(11, 12, 16, 255), outline=(34, 38, 46, 255), width=5)
 
     cx, cy = S // 2, S // 2
     wht = (255, 255, 255, 255)
     blk = (11, 12, 16, 255)
+    jar = JAR_1214 if JAR_1214.exists() else JAR_262
 
     if symbol == "phantom":
-        # Stylized wings + slash
-        d.polygon([(cx, 168), (392, 232), (324, 278), (288, 260), (cx, 320), (224, 260), (188, 278), (120, 232)], fill=wht)
-        d.polygon([(cx - 32, 310), (cx + 32, 310), (cx + 18, 366), (cx - 18, 366)], fill=wht)
-        d.line([(132, 380), (380, 132)], fill=blk, width=42)
-        d.line([(132, 380), (380, 132)], fill=wht, width=22)
+        # Classic top-down Minecraft Phantom silhouette + bold slash
+        d.polygon([
+            (cx, 134), (cx + 42, 174), (cx + 36, 206),
+            (418, 224), (370, 294), (330, 278), (288, 304), (cx + 28, 270),
+            (cx + 20, 342), (cx + 12, 396), (cx - 12, 396), (cx - 20, 342),
+            (cx - 28, 270), (224, 304), (182, 278), (142, 294), (94, 224),
+            (cx - 36, 206), (cx - 42, 174),
+        ], fill=wht)
+        # Wing ribs / phantom head & glowing-cutout eyes
+        d.rounded_rectangle([cx - 34, 152, cx - 10, 174], radius=4, fill=blk)
+        d.rounded_rectangle([cx + 10, 152, cx + 34, 174], radius=4, fill=blk)
+        d.line([(128, 388), (384, 132)], fill=blk, width=48)
+        d.line([(128, 388), (384, 132)], fill=wht, width=26)
+        d.ellipse([115, 375, 141, 401], fill=wht)
+        d.ellipse([371, 119, 397, 145], fill=wht)
+
     elif symbol == "shield":
-        # Clean minimalist shield
-        d.polygon([(144, 124), (368, 124), (368, 264), (cx, 396), (144, 264)], fill=wht)
-        d.polygon([(176, 156), (336, 156), (336, 252), (cx, 354), (176, 252)], fill=blk)
-        d.polygon([(cx, 174), (314, 174), (314, 244), (cx, 326)], fill=wht)
+        # ExtraAntiMobGrief: Creeper exploding (Creeper head + crisp blast rays)
+        # Bold explosion blast rays around the creeper
+        rays = [
+            [(256, 74), (274, 132), (238, 132)],
+            [(256, 438), (274, 380), (238, 380)],
+            [(74, 256), (132, 238), (132, 274)],
+            [(438, 256), (380, 238), (380, 274)],
+            [(108, 108), (168, 144), (144, 168)],
+            [(404, 108), (368, 168), (344, 144)],
+            [(108, 404), (144, 344), (168, 368)],
+            [(404, 404), (344, 368), (368, 344)],
+        ]
+        for poly in rays:
+            d.polygon(poly, fill=wht)
+        # Boxy rounded Creeper head in center
+        d.rounded_rectangle([146, 146, 366, 366], radius=24, fill=wht, outline=blk, width=10)
+        # Creeper eyes
+        d.rounded_rectangle([178, 186, 232, 240], radius=6, fill=blk)
+        d.rounded_rectangle([280, 186, 334, 240], radius=6, fill=blk)
+        # Classic Creeper frown mouth
+        d.rectangle([232, 238, 280, 294], fill=blk)
+        d.rectangle([204, 266, 308, 320], fill=blk)
+        d.rectangle([204, 314, 234, 342], fill=blk)
+        d.rectangle([278, 314, 308, 342], fill=blk)
+
     elif symbol == "head":
-        # Minimalist skull / mob head
-        d.rounded_rectangle([140, 128, 372, 340], radius=48, fill=wht)
-        d.rounded_rectangle([192, 316, 320, 380], radius=18, fill=wht)
-        d.ellipse([178, 200, 232, 254], fill=blk)
-        d.ellipse([280, 200, 334, 254], fill=blk)
-        d.polygon([(cx, 262), (cx - 18, 298), (cx + 18, 298)], fill=blk)
-        for tx in (224, 256, 288):
-            d.line([(tx, 344), (tx, 382)], fill=blk, width=10)
+        # Classic Minecraft skull / mob head
+        d.rounded_rectangle([136, 122, 376, 338], radius=42, fill=wht)
+        d.rounded_rectangle([188, 312, 324, 386], radius=16, fill=wht)
+        d.rounded_rectangle([172, 196, 232, 256], radius=12, fill=blk)
+        d.rounded_rectangle([280, 196, 340, 256], radius=12, fill=blk)
+        d.polygon([(cx, 264), (cx - 20, 304), (cx + 20, 304)], fill=blk)
+        for tx in (222, 256, 290):
+            d.line([(tx, 344), (tx, 388)], fill=blk, width=12)
+
     elif symbol == "egg":
-        # Smooth egg silhouette with classic spots
-        d.ellipse([156, 108, 356, 396], fill=wht)
-        d.ellipse([204, 184, 250, 230], fill=blk)
-        d.ellipse([272, 258, 312, 298], fill=blk)
-        d.ellipse([206, 296, 236, 326], fill=blk)
+        # ExtraMobEggDrops: Minecraft Turtle Egg silhouette with crisp speckles
+        if jar.exists():
+            sil, _ = _jar_sprite_mask(jar, "assets/minecraft/textures/item/turtle_egg.png", box=330)
+            _paste_mask(img, sil, wht, (cx, cy))
+        else:
+            d.ellipse([156, 114, 356, 398], fill=wht)
+        # Clean Minecraft turtle egg pixel speckles cut cleanly inside
+        for sx, sy, sw, sh in [(216, 190, 34, 34), (274, 236, 38, 34), (206, 286, 30, 30), (264, 324, 34, 28)]:
+            d.rounded_rectangle([sx, sy, sx + sw, sy + sh], radius=7, fill=blk)
+
     elif symbol == "sword":
-        # Clean crossed swords (1.8 PvP)
-        d.line([(144, 368), (360, 152)], fill=wht, width=30)
-        d.polygon([(368, 144), (324, 152), (360, 188)], fill=wht)
-        d.line([(152, 292), (220, 360)], fill=wht, width=26)
-        d.line([(368, 368), (152, 152)], fill=wht, width=30)
-        d.polygon([(144, 144), (188, 152), (152, 188)], fill=wht)
-        d.line([(360, 292), (292, 360)], fill=wht, width=26)
+        # ExtraOldPvP: Official Minecraft sword silhouette in crisp rounded white
+        if jar.exists():
+            sil, _ = _jar_sprite_mask(jar, "assets/minecraft/textures/item/diamond_sword.png", box=348)
+            _paste_mask(img, sil, wht, (cx, cy))
+            # Clean fuller groove along blade + crossguard notch for extra readability
+            d.line([(236, 276), (344, 168)], fill=blk, width=14)
+        else:
+            d.line([(136, 376), (376, 136)], fill=wht, width=36)
+
     elif symbol == "height":
-        # Vertical double arrow + boundary bars
-        d.rounded_rectangle([136, 104, 376, 128], radius=10, fill=wht)
-        d.rounded_rectangle([136, 384, 376, 408], radius=10, fill=wht)
-        d.line([(cx, 174), (cx, 338)], fill=wht, width=28)
-        d.polygon([(cx, 142), (192, 212), (320, 212)], fill=wht)
-        d.polygon([(cx, 370), (192, 300), (320, 300)], fill=wht)
+        # Build height vertical limits
+        d.rounded_rectangle([128, 102, 384, 130], radius=12, fill=wht)
+        d.rounded_rectangle([128, 382, 384, 410], radius=12, fill=wht)
+        d.line([(cx, 174), (cx, 338)], fill=wht, width=32)
+        d.polygon([(cx, 140), (188, 214), (324, 214)], fill=wht)
+        d.polygon([(cx, 372), (188, 298), (324, 298)], fill=wht)
+
     elif symbol == "stack":
-        # Three stacked isometric layers
-        for dy in (-68, 0, 68):
-            y0 = cy + dy
-            d.polygon([(cx, y0 - 44), (376, y0), (cx, y0 + 44), (136, y0)], fill=wht if dy == -68 else blk, outline=wht, width=16)
+        # ExtraStackUnlocker: Vanilla Ender Pearl with bold chunky "64" badge
+        if jar.exists():
+            sil, _ = _jar_sprite_mask(jar, "assets/minecraft/textures/item/ender_pearl.png", box=286)
+            _paste_mask(img, sil, wht, (206, 206))
+            # Iconic pearl gleam arcs in black inside pearl
+            d.arc([124, 124, 288, 288], 200, 265, fill=blk, width=14)
+            d.ellipse([212, 162, 248, 198], fill=blk)
+        else:
+            d.ellipse([90, 90, 322, 322], fill=wht)
+        # Bold rounded pill + large crisp "64"
+        d.rounded_rectangle([206, 250, 444, 430], radius=34, fill=blk, outline=wht, width=14)
+        # Draw chunky pixel-geometric "6" and "4" for guaranteed thick legibility at 128px
+        g6 = [
+            " #### ",
+            "##    ",
+            "##### ",
+            "##  ##",
+            "##  ##",
+            " #### ",
+        ]
+        g4 = [
+            "##  ##",
+            "##  ##",
+            "######",
+            "    ##",
+            "    ##",
+            "    ##",
+        ]
+        _draw_pixel_grid(d, g6, 232, 286, 15, fg=wht, radius=3)
+        _draw_pixel_grid(d, g4, 332, 286, 15, fg=wht, radius=3)
+
     elif symbol == "heart":
-        # Crisp bold heart
-        d.ellipse([116, 134, 262, 280], fill=wht)
-        d.ellipse([250, 134, 396, 280], fill=wht)
-        d.polygon([(126, 232), (386, 232), (cx, 392)], fill=wht)
+        # ExtraMobHealthBar: Classic Minecraft HUD pixel heart softly rounded
+        if jar.exists():
+            sil, _ = _jar_sprite_mask(jar, "assets/minecraft/textures/gui/sprites/hud/heart/full.png", box=336)
+            _paste_mask(img, sil, wht, (cx, cy))
+        else:
+            d.ellipse([116, 134, 262, 280], fill=wht)
+            d.ellipse([250, 134, 396, 280], fill=wht)
+            d.polygon([(126, 232), (386, 232), (cx, 392)], fill=wht)
+        # Classic Minecraft upper-left shine cutout inside heart
+        d.rounded_rectangle([162, 174, 192, 204], radius=6, fill=blk)
+
     elif symbol == "tool":
-        # Sleek pickaxe/multitool
-        d.line([(144, 368), (332, 180)], fill=wht, width=28)
-        d.arc([168, 92, 412, 336], 295, 65, fill=wht, width=34)
-        d.ellipse([130, 354, 164, 388], fill=wht)
+        # ExtraMultitool: Crisp crossed Minecraft Pickaxe + Axe in X formation
+        if jar.exists():
+            s_pick, _ = _jar_sprite_mask(jar, "assets/minecraft/textures/item/diamond_pickaxe.png", box=310)
+            s_axe, _ = _jar_sprite_mask(jar, "assets/minecraft/textures/item/diamond_axe.png", box=310)
+            s_axe_f = s_axe.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            _paste_mask(img, s_pick, wht, (cx, cy))
+            _paste_mask(img, s_axe_f.filter(ImageFilter.MaxFilter(21)), blk, (cx, cy))
+            _paste_mask(img, s_axe_f, wht, (cx, cy))
+        else:
+            d.line([(136, 376), (344, 168)], fill=wht, width=32)
+
     elif symbol == "ender":
-        # Minimalist Eye of Ender inside chest frame
-        d.rounded_rectangle([124, 124, 388, 388], radius=40, outline=wht, width=24)
-        d.ellipse([180, 200, 332, 312], fill=wht)
-        d.rounded_rectangle([240, 216, 272, 296], radius=12, fill=blk)
+        # ExtraEnderPocket: Isometric Ender Chest + pocket/Eye emblem hovering above
+        # Top lid diamond
+        d.polygon([(cx, 176), (384, 232), (cx, 288), (128, 232)], fill=wht)
+        # Left & right front faces of chest body
+        d.polygon([(128, 250), (cx - 6, 306), (cx - 6, 404), (128, 348)], fill=wht)
+        d.polygon([(384, 250), (cx + 6, 306), (cx + 6, 404), (384, 348)], fill=wht)
+        # Chest latch on left front edge
+        d.rounded_rectangle([cx - 32, 276, cx - 10, 316], radius=4, fill=blk)
+        # Floating Ender Eye above chest
+        d.ellipse([cx - 62, 96, cx + 62, 170], fill=blk, outline=wht, width=12)
+        d.rounded_rectangle([cx - 14, 114, cx + 14, 152], radius=8, fill=wht)
+
     elif symbol == "player":
-        # Minimalist player bust
-        d.ellipse([190, 114, 322, 246], fill=wht)
-        d.pieslice([128, 256, 384, 464], 180, 360, fill=wht)
+        # ExtraPlayerHeadDrop: Detailed Steve-style Minecraft player head with stepped hair fringe
+        d.rounded_rectangle([128, 124, 384, 380], radius=32, fill=wht)
+        # Classic Steve stepped hairline cutout (keeps hair attached on sides!)
+        d.rectangle([160, 176, 352, 196], fill=blk)
+        d.rectangle([160, 196, 184, 214], fill=blk)
+        d.rectangle([328, 196, 352, 214], fill=blk)
+        # Detailed Minecraft eyes (outer iris + bright sclera)
+        d.rounded_rectangle([162, 236, 226, 268], radius=4, fill=blk)
+        d.rounded_rectangle([286, 236, 350, 268], radius=4, fill=blk)
+        d.rectangle([164, 240, 194, 264], fill=wht)
+        d.rectangle([318, 240, 348, 264], fill=wht)
+        # Nose + classic Steve beard / mouth frame
+        d.rectangle([238, 278, 274, 304], fill=blk)
+        d.rectangle([206, 304, 238, 356], fill=blk)
+        d.rectangle([274, 304, 306, 356], fill=blk)
+        d.rectangle([238, 332, 274, 356], fill=blk)
+
     elif symbol == "ban":
-        # Minimalist hourglass / ban symbol
-        d.ellipse([122, 122, 390, 390], outline=wht, width=30)
-        d.line([(164, 164), (348, 348)], fill=wht, width=30)
+        # ExtraDeathBan: Clear Death Skull with X-eyes + prohibition ban ring
+        d.rounded_rectangle([166, 146, 346, 318], radius=38, fill=wht)
+        d.rounded_rectangle([204, 294, 308, 354], radius=14, fill=wht)
+        # X-eyes for death
+        for ex in (212, 300):
+            d.line([(ex - 20, 202), (ex + 20, 242)], fill=blk, width=12)
+            d.line([(ex + 20, 202), (ex - 20, 242)], fill=blk, width=12)
+        d.polygon([(cx, 256), (cx - 14, 284), (cx + 14, 284)], fill=blk)
+        for tx in (232, 256, 280):
+            d.line([(tx, 322), (tx, 354)], fill=blk, width=10)
+        # Outer prohibition ring + slash cleanly framing skull
+        d.ellipse([96, 96, 416, 416], outline=wht, width=26)
+        d.line([(144, 368), (368, 144)], fill=blk, width=42)
+        d.line([(144, 368), (368, 144)], fill=wht, width=22)
+
     elif symbol == "spawner":
-        # Clean spawner cage + core
-        d.rounded_rectangle([126, 126, 386, 386], radius=28, outline=wht, width=22)
-        d.line([(126, 212), (386, 212)], fill=wht, width=14)
-        d.line([(126, 300), (386, 300)], fill=wht, width=14)
-        d.line([(212, 126), (212, 386)], fill=wht, width=14)
-        d.line([(300, 126), (300, 386)], fill=wht, width=14)
-        d.ellipse([214, 214, 298, 298], fill=wht)
+        # ExtraMineableSpawner: Spawner cage on lower-left + Minecraft Pickaxe beside it
+        d.rounded_rectangle([104, 174, 316, 386], radius=24, outline=wht, width=20)
+        d.line([(104, 244), (316, 244)], fill=wht, width=12)
+        d.line([(104, 316), (316, 316)], fill=wht, width=12)
+        d.line([(174, 174), (174, 386)], fill=wht, width=12)
+        d.line([(246, 174), (246, 386)], fill=wht, width=12)
+        d.ellipse([174, 244, 246, 316], fill=wht)
+        # Pickaxe superimposed cleanly at upper-right
+        if jar.exists():
+            s_pick, _ = _jar_sprite_mask(jar, "assets/minecraft/textures/item/diamond_pickaxe.png", box=220)
+            halo = s_pick.filter(ImageFilter.MaxFilter(15))
+            _paste_mask(img, halo, blk, (342, 174))
+            _paste_mask(img, s_pick, wht, (342, 174))
+
     elif symbol == "bed":
-        # Clean minimalist bed + crescent moon
-        d.rounded_rectangle([112, 260, 400, 326], radius=16, fill=wht)
-        d.rounded_rectangle([122, 206, 204, 252], radius=16, fill=wht)
-        d.rounded_rectangle([112, 326, 144, 382], radius=8, fill=wht)
-        d.rounded_rectangle([368, 326, 400, 382], radius=8, fill=wht)
+        d.rounded_rectangle([110, 260, 402, 326], radius=16, fill=wht)
+        d.rounded_rectangle([120, 206, 204, 252], radius=16, fill=wht)
+        d.rounded_rectangle([110, 326, 144, 384], radius=8, fill=wht)
+        d.rounded_rectangle([368, 326, 402, 384], radius=8, fill=wht)
         d.ellipse([296, 112, 388, 204], fill=wht)
         d.ellipse([322, 104, 404, 186], fill=blk)
+
     elif symbol == "locate":
-        # Crossed compass / bar disabled
         d.rounded_rectangle([108, 232, 404, 280], radius=20, outline=wht, width=18)
         d.polygon([(cx, 194), (cx - 26, 232), (cx + 26, 232)], fill=wht)
         d.line([(144, 368), (368, 144)], fill=blk, width=42)
         d.line([(144, 368), (368, 144)], fill=wht, width=24)
+
     elif symbol == "craft":
-        # Clean 3x3 crafting grid
-        d.rounded_rectangle([124, 124, 388, 388], radius=24, outline=wht, width=22)
-        for p in (212, 300):
-            d.line([(p, 134), (p, 378)], fill=wht, width=14)
-            d.line([(134, p), (378, p)], fill=wht, width=14)
+        # ExtraCraftRecipes: Iconic isometric Minecraft Crafting Table
+        # Top diamond 3x3 crafting grid
+        d.polygon([(cx, 106), (392, 182), (cx, 258), (120, 182)], fill=wht)
+        for t in (1 / 3, 2 / 3):
+            # Grid lines on isometric top
+            p1x, p1y = 120 + t * (cx - 120), 182 - t * (182 - 106)
+            p2x, p2y = cx + t * (392 - cx), 258 - t * (258 - 182)
+            d.line([(p1x, p1y), (p2x, p2y)], fill=blk, width=10)
+            q1x, q1y = cx + t * (392 - cx), 106 + t * (182 - 106)
+            q2x, q2y = 120 + t * (cx - 120), 182 + t * (258 - 182)
+            d.line([(q1x, q1y), (q2x, q2y)], fill=blk, width=10)
+        # Left face with plank & hanging tool silhouette cutouts
+        d.polygon([(120, 202), (cx - 6, 276), (cx - 6, 404), (120, 330)], fill=wht)
+        d.polygon([(148, 250), (192, 276), (192, 334), (148, 308)], fill=blk)
+        # Right face with saw/hammer stripes
+        d.polygon([(392, 202), (cx + 6, 276), (cx + 6, 404), (392, 330)], fill=wht)
+        d.line([(290, 286), (290, 358)], fill=blk, width=14)
+        d.line([(338, 258), (338, 338)], fill=blk, width=14)
+
+    elif symbol == "xray":
+        # Texture Pack: HyperXray - glowing diamond revealed inside wireframe block cube
+        pts = {
+            "t": (cx, 114), "r": (384, 184), "c": (cx, 254), "l": (128, 184),
+            "br": (384, 332), "bc": (cx, 402), "bl": (128, 332),
+        }
+        edges = [("t", "r"), ("r", "c"), ("c", "l"), ("l", "t"),
+                 ("l", "bl"), ("c", "bc"), ("r", "br"),
+                 ("bl", "bc"), ("bc", "br")]
+        for a, b in edges:
+            d.line([pts[a], pts[b]], fill=wht, width=18)
+        for k in pts:
+            px, py = pts[k]
+            d.ellipse([px - 9, py - 9, px + 9, py + 9], fill=wht)
+        # Inner bright gem
+        d.polygon([(cx, 204), (308, 260), (cx, 316), (204, 260)], fill=wht, outline=blk, width=8)
+
+    elif symbol == "fonts":
+        # Texture Pack: HyperFonts - Bold Minecraft-styled "Aa"
+        gA = [
+            " ### ",
+            "#   #",
+            "#####",
+            "#   #",
+            "#   #",
+        ]
+        ga = [
+            "     ",
+            " ### ",
+            "   ##",
+            " ####",
+            "#   #",
+            " ####",
+        ]
+        _draw_pixel_grid(d, gA, 112, 162, 32, fg=wht, radius=6)
+        _draw_pixel_grid(d, ga, 284, 162, 24, fg=wht, radius=5)
+
+    elif symbol == "grass":
+        # Texture Pack: HyperBetterGrass - Isometric block wrapped cleanly with grass overhang
+        # Solid top & upper rim
+        d.polygon([(cx, 112), (388, 188), (cx, 264), (124, 188)], fill=wht)
+        # Grass drape overhang along left and right sides
+        d.polygon([
+            (124, 202), (cx - 6, 278), (cx - 6, 354), (214, 334), (170, 344), (124, 294)
+        ], fill=wht)
+        d.polygon([
+            (388, 202), (cx + 6, 278), (cx + 6, 354), (298, 328), (344, 342), (388, 294)
+        ], fill=wht)
+        # Subtle outline for bottom dirt block base
+        d.line([(124, 202), (124, 340), (cx, 408), (388, 340), (388, 202)], fill=wht, width=16)
+
     else:
-        # ExtraHyperSurvival bold diamond/star emblem
-        d.polygon([(cx, 110), (398, cy), (cx, 402), (114, cy)], fill=wht)
-        d.polygon([(cx, 186), (322, cy), (cx, 326), (190, cy)], fill=blk)
-        d.polygon([(cx, 224), (284, cy), (cx, 288), (228, cy)], fill=wht)
+        # ExtraHyperSurvival: Crisp bold faceted Minecraft Diamond crystal
+        d.polygon([
+            (186, 124), (326, 124), (408, 214), (cx, 396), (104, 214)
+        ], fill=wht)
+        # Clean black crown & facet rib lines
+        d.line([(104, 214), (408, 214)], fill=blk, width=14)
+        d.line([(186, 124), (168, 214)], fill=blk, width=12)
+        d.line([(326, 124), (344, 214)], fill=blk, width=12)
+        d.line([(168, 214), (cx, 396)], fill=blk, width=12)
+        d.line([(344, 214), (cx, 396)], fill=blk, width=12)
+        d.polygon([(cx, 128), (296, 214), (cx, 354), (216, 214)], fill=None, outline=blk, width=10)
 
     return img.resize((size, size), Image.Resampling.LANCZOS)
 

@@ -4,57 +4,51 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ExtraMobEggDrops — ExtraSurvival</title>
-  <link rel="icon" type="image/png" href="../assets/icons/ExtraMobEggDrops.png">
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="../index.html" class="brand">
-      <img src="../assets/icons/ExtraHyperSurvival.png" alt="ExtraSurvival logo">
-      <span>ExtraSurvival</span>
-    </a>
+    <a href="../index.html" class="brand">EXTRASURVIVAL</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="../index.html" data-i18n="nav_home">Home</a>
       <a href="../index.html#datapacks" data-i18n="nav_packs">Datapacks</a>
       <a href="../index.html#textures" data-i18n="nav_textures">Texture Packs</a>
     </nav>
-    <div class="lang-wrap">
-      <label for="lang-select" data-i18n="lang_label" style="font-size:0.85rem;color:var(--muted);">Language</label>
-      <select id="lang-select" class="lang-select" aria-label="Select language">
-        <option value="fr">Français</option>
-        <option value="en">English</option>
-        <option value="es">Español</option>
-        <option value="de">Deutsch</option>
-      </select>
+    <div class="header-tools">
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle theme"></button>
+      <a href="../packs/extrahypersurvival.html" class="mc-btn mc-btn-outline">ExtraHyperSurvival</a>
     </div>
   </div>
 </header>
-<main id="pack-detail-root" data-pack-id="ExtraMobEggDrops">
+<div id="pack-detail-root" data-pack-id="ExtraMobEggDrops" data-pack-kind="datapack">
   <section class="pack-hero">
-    <div class="container pack-hero-inner">
-      <div>
-        <a href="../index.html" data-i18n="back_home" style="color:#9be87e;font-weight:700;display:inline-block;margin-bottom:14px;">← Back to Datapacks</a>
+    <div class="container">
+      <a href="../index.html" data-i18n="back_home" style="color:var(--mc-green-hi);font-weight:700;display:inline-block;margin-bottom:14px;">← Back to catalog</a>
+      <div class="pack-hero-inner">
         <div class="pack-title-row">
-          <img src="../assets/icons/ExtraMobEggDrops.png" alt="ExtraMobEggDrops icon">
+          <img src="../assets/icons/ExtraMobEggDrops.png" alt="ExtraMobEggDrops">
           <div>
             <h1>ExtraMobEggDrops</h1>
-            <p id="detail-desc" style="color:var(--muted);margin:6px 0 0;max-width:650px;">Grants a rare chance to drop the official spawn egg for every mob in Minecraft when killed by a player.</p>
+            <p id="detail-desc" class="pack-tagline">Grants a rare chance to drop the official spawn egg for every mob in Minecraft when killed by a player.</p>
           </div>
         </div>
+        <div class="pack-cta-right">
+          <a href="https://www.curseforge.com/minecraft/data-packs/ExtraMobEggDrops" target="_blank" rel="noopener noreferrer" class="mc-btn" data-i18n="btn_download_cf">Download on CurseForge</a>
+          <span class="ver-tag">Datapack (.zip) • 1.16 – 26.2+</span>
+        </div>
       </div>
-      <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMobEggDrops" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
     </div>
   </section>
 
-  <section class="container detail-grid">
+  <main class="container detail-grid">
     <div>
-      <article class="panel">
-        <h2 data-i18n="features_h">Key Features</h2>
-        <ul id="detail-features"><li>Covers all 88 mobs with official spawn eggs</li><li>12% base chance on classic farm mobs (cow, chicken, pig, sheep)</li><li>Boosted by Looting enchantment</li></ul>
-      </article>
-      <section class="panel"><h2>Drop Probabilities</h2>
+      <section class="panel">
+        <h2 data-i18n="overview_h">Detailed Overview</h2>
+        <div id="detail-long-desc" class="long-desc"><p>Move villagers, stock custom spawners, or build survival zoos without tedious boat transport. ExtraMobEggDrops assigns the official Minecraft Spawn Egg drop to every supported mob entity killed by a player.</p><p>Classic passive farm mobs drop eggs at 12% base chance (scaling to 21% with Looting III), while hostile and elite mobs keep rarer, balanced survival rates.</p></div>
+        
+        
+        
         <table class="mc-table">
           <thead><tr><th>Mob Tier</th><th>Base</th><th>Looting I</th><th>Looting II</th><th>Looting III</th></tr></thead>
           <tbody>
@@ -62,28 +56,48 @@
             <tr><td>Standard Hostile Mobs (Creeper, Zombie, Skeleton, Spider, Blaze, Enderman, Phantom...)</td><td>6%</td><td>8%</td><td>10%</td><td>12%</td></tr>
             <tr><td>Rare & Elite Mobs (Warden, Elder Guardian, Evoker, Ravager, Wither Skeleton...)</td><td>3%</td><td>4%</td><td>5%</td><td>6%</td></tr>
           </tbody>
-        </table></section>
-      <article class="panel">
-        <h2 data-i18n="commands_h">In-Game Commands</h2>
+        </table>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="features_h">Key Features</h2>
+        <ul id="detail-features" style="margin:0;padding-left:20px;line-height:1.8;"><li>Covers all 88 mobs with official spawn eggs</li><li>12% base chance on classic farm mobs (cow, chicken, pig, sheep)</li><li>Boosted by Looting I–III enchantment</li><li>Balanced survival drop probabilities</li></ul>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="commands_h">Commands &amp; Settings</h2>
         <div class="cmd-list"><code class="cmd-code">Automatic on player kill (see probability table below)</code></div>
-      </article>
+      </section>
     </div>
+
     <aside>
-      <article class="panel">
-        <h2 data-i18n="compat_h">Compatibility</h2>
-        <p data-i18n="compat_text">Supports Minecraft Java Edition 1.16 – 1.20.1 and 1.20.2 – 26.2+ (automatic version overlays included).</p>
-      </article>
-      <article class="panel">
+      <section class="panel">
+        <h2 data-i18n="info_h">Package Info</h2>
+        <div class="info-kv"><span class="info-k" data-i18n="platform_label">Format</span><span class="info-v">Datapack (.zip)</span></div>
+        <div class="info-kv"><span class="info-k" data-i18n="compat_label">Java Versions</span><span class="info-v" data-i18n="compat_text">1.16 – 26.2+</span></div>
+        <div class="info-kv"><span class="info-k" data-i18n="category_label">Category</span><span class="info-v">Drops</span></div>
+        <div style="margin-top:16px;">
+          <a href="https://www.curseforge.com/minecraft/data-packs/ExtraMobEggDrops" target="_blank" rel="noopener noreferrer" class="mc-btn" style="width:100%;" data-i18n="btn_download_cf">Download on CurseForge</a>
+        </div>
+      </section>
+      <section class="panel">
         <h2 data-i18n="install_h">Quick Installation</h2>
-        <ol id="detail-install" style="padding-left:20px;color:var(--muted);"></ol>
-      </article>
+        <ol id="detail-install" style="margin:0;padding-left:20px;color:var(--muted);line-height:1.75;"></ol>
+      </section>
     </aside>
-  </section>
-</main>
+  </main>
+</div>
 
 <footer class="site-footer">
-  <div class="container">
-    <p data-i18n="footer_note">ExtraSurvival • Built for Minecraft Java Edition. Not affiliated with Mojang or Microsoft.</p>
+  <div class="container footer-inner">
+    <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Built for Minecraft Java Edition. Not affiliated with Mojang or Microsoft.</p>
+    <div class="lang-wrap">
+      <label for="lang-select" data-i18n="lang_label" style="font-weight:700;">Language</label>
+      <select id="lang-select" class="lang-select" aria-label="Select language">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </div>
   </div>
 </footer>
 <script src="../data.js"></script>
