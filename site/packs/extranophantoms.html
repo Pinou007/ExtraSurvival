@@ -11,15 +11,16 @@
 <header class="site-header">
   <div class="container header-inner">
     <a href="../index.html" class="brand">EXTRASURVIVAL</a>
-    <form class="header-search" action="../search.html" method="get" role="search">
-      <div class="search-input-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input class="search-input" type="search" name="q" data-i18n-placeholder="nav_search_placeholder" placeholder="Search ExtraSurvival..." aria-label="Search">
-      </div>
-      <a href="../search.html" class="btn-filter-toggle">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3h12l-4.5 5.2v4.3l-3-1.5V8.2L2 3z"/></svg><span data-i18n="nav_filters">Filters</span>
-      </a>
-    </form>
+    <nav class="nav-links" aria-label="Categories">
+      <a class="nav-link" href="../search.html?type=datapack"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M6 6h4v4H6z"/></svg><span data-i18n="nav_datapacks">Datapacks</span></a>
+      <a class="nav-link" href="../search.html?type=texture"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5"/><circle cx="6" cy="6" r="1.2"/><path d="M2.5 12l3.5-3.5 2.5 2 3-3.5 2 2.5"/></svg><span data-i18n="nav_textures">Texture Packs</span></a>
+      <a class="nav-link" href="../search.html?type=plugin"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 01-8 0V5zM8 12v2.5"/></svg><span data-i18n="nav_plugins">Plugins</span></a>
+      <a class="nav-link" href="../search.html?type=mod"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg><span data-i18n="nav_mods">Mods</span></a>
+      <a class="nav-link" href="../search.html?type=addon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v3H2zm1 4h10v6H3zm2 1.5v3h6v-3z"/></svg><span data-i18n="nav_addons">Addons</span></a>
+    </nav>
+    <a href="../search.html" class="header-search-btn" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span data-i18n="nav_search">Search</span>
+    </a>
   </div>
 </header>
 <div id="pack-detail-root" data-pack-id="ExtraNoPhantoms" data-pack-kind="datapack">
@@ -38,12 +39,11 @@
           
     <div class="split-dl" data-split-dl>
       <a href="https://www.curseforge.com/minecraft/data-packs/extranophantoms" target="_blank" rel="noopener noreferrer" class="mc-btn split-main" data-i18n="btn_download_cf">Download on CurseForge</a>
-      <button type="button" class="mc-btn split-arrow" aria-haspopup="true" aria-expanded="false" aria-label="More download mirrors">▾</button>
+      <button type="button" class="mc-btn split-arrow" aria-haspopup="true" aria-expanded="false" aria-label="More platforms"><span>▾</span></button>
       <div class="split-menu" role="menu">
-        <a href="https://www.curseforge.com/minecraft/data-packs/extranophantoms" target="_blank" rel="noopener noreferrer" role="menuitem"><span data-i18n="opt_curseforge">Download on CurseForge</span></a>
-        <a href="https://modrinth.com/datapack/extranophantoms" target="_blank" rel="noopener noreferrer" role="menuitem"><span data-i18n="opt_modrinth">Download on Modrinth</span></a>
-        <a href="https://github.com/Pinou007/ExtraSurvival/releases/latest" target="_blank" rel="noopener noreferrer" role="menuitem"><span data-i18n="opt_github">Download on GitHub</span></a>
-        <span class="soon-item" data-i18n="opt_bedrock">Bedrock Addon (.mcaddon) — Coming Soon</span>
+        <a href="https://www.curseforge.com/minecraft/data-packs/extranophantoms" target="_blank" rel="noopener noreferrer" role="menuitem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 6.2H14V4H5.2l1.6 3.7C4.8 8.7 3.7 10.6 3.7 12.8c0 2.7 1.8 4.8 4.3 5.5L6.5 21h11l-1.5-2.7c2.2-.7 3.8-2.6 4.1-5-.8.7-2.1 1-3.3.5 1.1-.8 2.1-2.5 1.5-7.6z"/></svg><span data-i18n="opt_curseforge">Download on CurseForge</span></a>
+        <a href="https://modrinth.com/datapack/extranophantoms" target="_blank" rel="noopener noreferrer" role="menuitem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.1 14.8l-3.4-3.4 1.6-1.6 1.8 1.8 4.9-4.9 1.6 1.6-6.5 6.5z"/></svg><span data-i18n="opt_modrinth">Download on Modrinth</span></a>
+        <a href="https://github.com/Pinou007/ExtraSurvival/releases/latest" target="_blank" rel="noopener noreferrer" role="menuitem"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg><span data-i18n="opt_github">Download on GitHub</span></a>
       </div>
     </div>
           <span class="tag-chip">Datapack (.zip) • 1.16 – 26.2+</span>
@@ -56,34 +56,28 @@
     <div>
       <section class="panel">
         <h2 data-i18n="overview_h">Documentation &amp; README</h2>
-        <div class="readme-body">
-          <p>ExtraNoPhantoms eliminates Phantom annoyance cleanly on servers and solo worlds. Upon loading, it disables phantom insomnia spawning and monitors manual spawn attempts via spawn eggs or commands.</p>
-<p>When a player tries to spawn a Phantom manually with a spawn egg, the spawn is cancelled and an informative English chat message notifies the player that Phantoms are disabled. Admins can toggle them back on anytime with one command.</p>
-<h2>Key Features</h2>
-<ul>
-<li>Disables doInsomnia / spawn_phantoms</li>
-<li>Blocks spawn eggs and /summon</li>
-<li>Chat warning when clicking a Phantom Spawn Egg</li>
-<li>Instant toggle via function commands</li>
-</ul>
-<h2>Commands</h2>
-<ul>
-<li><code class="inline-code">/function extranophantoms:disable</code></li>
-<li><code class="inline-code">/function extranophantoms:enable</code></li>
-<li><code class="inline-code">/function extranophantoms:status</code></li>
-</ul>
-<h2>Compatibility</h2>
-<div class="table-scroll"><table class="mc-table"><thead><tr><th>Archive</th><th>Supported Minecraft Versions</th></tr></thead><tbody><tr><td><code class="inline-code">builds/ExtraNoPhantoms-Modern-1.20.2+.zip</code></td><td>1.20.2 through 26.2+ (automatic overlays)</td></tr><tr><td><code class="inline-code">builds/ExtraNoPhantoms-1.16-1.20.1.zip</code></td><td>1.16 through 1.20.1</td></tr></tbody></table></div>
-<h2>Installation</h2>
-<ol>
-<li>Download the <code class="inline-code">.zip</code> archive matching your Minecraft version.</li>
-<li>Open <code class="inline-code">.minecraft/saves/&lt;YourWorld&gt;/datapacks</code>.</li>
-<li>Drop the <code class="inline-code">.zip</code> file inside without extracting it.</li>
-<li>Load your world or run <code class="inline-code">/reload</code>.</li>
-</ol>
+        <div id="detail-readme" class="readme-body">
+          
+    <p>Eliminates Phantom annoyance cleanly on solo worlds and servers by disabling doInsomnia spawning and cancelling manual spawn eggs with an informative chat notice.</p>
+    <h2>Key Features</h2>
+    <ul><li>Disables doInsomnia / spawn_phantoms</li><li>Blocks spawn eggs and /summon</li><li>Chat warning on manual spawn attempt</li></ul>
+    
+    
+    <h2>In-Game Commands</h2>
+    <ul><li><code class='inline-code'>/function extranophantoms:disable</code></li><li><code class='inline-code'>/function extranophantoms:enable</code></li><li><code class='inline-code'>/function extranophantoms:status</code></li></ul>
+    <h2>Compatibility &amp; Archives</h2>
+    
+        <div class="table-scroll"><table class="mc-table">
+          <thead><tr><th>Archive</th><th>Minecraft Java</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline-code">ExtraNoPhantoms-Modern-1.20.2+.zip</code></td><td>1.20.2 – 26.2+</td></tr>
+            <tr><td><code class="inline-code">ExtraNoPhantoms-1.16-1.20.1.zip</code></td><td>1.16 – 1.20.1</td></tr>
+          </tbody>
+        </table></div>
+    <h2>Quick Installation</h2>
+    <ol><li>Download the .zip archive matching your Minecraft version.</li><li>Open .minecraft/saves/YourWorld/datapacks.</li><li>Drop the .zip archive inside without extracting.</li><li>Join your world or run /reload in-game.</li></ol>
+    
         </div>
-        
-        
       </section>
       <section class="panel">
         <h2 data-i18n="commands_h">Commands &amp; Settings</h2>
@@ -95,12 +89,12 @@
       <section class="panel">
         <h2 data-i18n="info_h">Package Info</h2>
         <div class="info-kv"><span class="info-k" data-i18n="platform_label">Format</span><span class="info-v">Datapack (.zip)</span></div>
-        <div class="info-kv"><span class="info-k" data-i18n="compat_label">Compatibility</span><span class="info-v" data-i18n="compat_text">1.16 – 26.2+</span></div>
+        <div class="info-kv"><span class="info-k" data-i18n="compat_label">Versions</span><span class="info-v" data-i18n="compat_text">1.16 – 26.2+</span></div>
         <div class="info-kv"><span class="info-k" data-i18n="category_label">Category</span><span class="info-v">Survival</span></div>
       </section>
       <section class="panel">
         <h2 data-i18n="features_h">Highlights</h2>
-        <ul id="detail-features" style="margin:0;padding-left:20px;line-height:1.8;"><li>Disables doInsomnia / spawn_phantoms</li><li>Blocks spawn eggs and /summon</li><li>Chat warning when clicking a Phantom Spawn Egg</li></ul>
+        <ul id="detail-features" style="margin:0;padding-left:20px;line-height:1.8;"><li>Disables doInsomnia / spawn_phantoms</li><li>Blocks spawn eggs and /summon</li><li>Chat warning on manual spawn attempt</li></ul>
       </section>
       <section class="panel">
         <h2 data-i18n="install_h">Installation</h2>
@@ -115,33 +109,24 @@
     <div class="footer-top">
       <div class="footer-author">
         <h3>Pinou007</h3>
-        <p data-i18n="author_bio">Indie developer &amp; Minecraft creator behind ExtraSurvival datapacks, Hyper resource packs, and upcoming Bedrock addons.</p>
+        <p data-i18n="author_bio">Creator of Minecraft datapacks, resource packs, and custom survival tools.</p>
       </div>
       <div class="social-links">
-        <a class="social-chip" href="https://www.instagram.com/pinou007/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg><span>Instagram</span></a><a class="social-chip" href="https://www.tiktok.com/@pinou007yt" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.8a8.26 8.26 0 004.76 1.52V6.86a4.85 4.85 0 01-1-.17z"/></svg><span>TikTok</span></a><a class="social-chip" href="https://discord.gg/Y3w3tBsqE6" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0015.44 2.8a.08.08 0 00-.08.04c-.21.38-.45.88-.61 1.27a18.27 18.27 0 00-5.5 0c-.16-.4-.4-.89-.61-1.27a.08.08 0 00-.08-.04A19.74 19.74 0 003.68 4.37a.07.07 0 00-.03.03C.54 9.05-.32 13.58.1 18.06a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.08.08 0 00.09-.03c.46-.63.87-1.3 1.23-2a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 01.08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 01.08.01c.12.1.24.2.37.29a.08.08 0 01-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 00-.04.11c.36.7.77 1.37 1.23 2a.08.08 0 00.09.03 19.84 19.84 0 006-3.03.08.08 0 00.03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg><span>Discord (@pinou007)</span></a><a class="social-chip" href="https://pinou007.itch.io/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.13 1.34C2.08 1.96 1.02 3.36 1 4.18v1.1c0 1.39 1.3 2.61 2.48 2.61 1.42 0 2.6-1.17 2.6-2.57 0 1.4 1.14 2.57 2.56 2.57 1.41 0 2.52-1.17 2.52-2.57 0 1.4 1.19 2.57 2.61 2.57h.05c1.41 0 2.55-1.17 2.55-2.57 0 1.4 1.18 2.57 2.6 2.57 1.18 0 2.48-1.22 2.48-2.61v-1.1c-.02-.82-1.08-2.22-2.13-2.84H3.13zM6.04 9.54c-.83.75-2.19.86-3.04.22v10.17c0 1.38.71 2.27 2.09 2.27h13.82c1.38 0 2.09-.89 2.09-2.27V9.76c-.85.64-2.21.53-3.04-.22-.86.75-2.27.79-3.17.07-.89.73-2.31.73-3.2 0-.89.72-2.31.68-3.17-.07zm3.33 2.44h5.26l1.75 3.63h-1.8v2.93H9.42v-2.93h-1.8l1.75-3.63z"/></svg><span>Itch.io</span></a><a class="social-chip" href="https://open.spotify.com/user/lapinou2007" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.59 14.42a.62.62 0 01-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 01-.28-1.22c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.86zm1.22-2.72a.78.78 0 01-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.16a.78.78 0 11-.46-1.49c3.63-1.1 8.15-.57 11.24 1.33.37.23.48.71.26 1.06zm.11-2.83C14.7 8.95 9.37 8.77 6.3 9.7a.93.93 0 11-.54-1.78c3.52-1.07 9.4-.86 13.11 1.34a.93.93 0 01-.95 1.61z"/></svg><span>Spotify</span></a><a class="social-chip" href="https://github.com/Pinou007" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg><span>GitHub</span></a><a class="social-chip" href="mailto:contact@pinou007.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>contact@pinou007.fr</span></a>
+        <a class="social-icon-btn" href="https://www.instagram.com/pinou007/" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a><a class="social-icon-btn" href="https://www.tiktok.com/@pinou007yt" target="_blank" rel="noopener noreferrer" title="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.8a8.26 8.26 0 004.76 1.52V6.86a4.85 4.85 0 01-1-.17z"/></svg></a><a class="social-icon-btn" href="https://discord.gg/Y3w3tBsqE6" target="_blank" rel="noopener noreferrer" title="Discord (@pinou007)" aria-label="Discord (@pinou007)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0015.44 2.8a.08.08 0 00-.08.04c-.21.38-.45.88-.61 1.27a18.27 18.27 0 00-5.5 0c-.16-.4-.4-.89-.61-1.27a.08.08 0 00-.08-.04A19.74 19.74 0 003.68 4.37a.07.07 0 00-.03.03C.54 9.05-.32 13.58.1 18.06a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.08.08 0 00.09-.03c.46-.63.87-1.3 1.23-2a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 01.08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 01.08.01c.12.1.24.2.37.29a.08.08 0 01-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 00-.04.11c.36.7.77 1.37 1.23 2a.08.08 0 00.09.03 19.84 19.84 0 006-3.03.08.08 0 00.03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></a><a class="social-icon-btn" href="https://www.youtube.com/@pinou007" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg></a><a class="social-icon-btn" href="https://github.com/Pinou007" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg></a><a class="social-icon-btn" href="mailto:contact@pinou007.fr" target="_blank" rel="noopener noreferrer" title="contact@pinou007.fr" aria-label="contact@pinou007.fr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Built by Pinou007 for Minecraft Java &amp; Bedrock Edition. Not affiliated with Mojang or Microsoft.</p>
+      <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.</p>
       <div class="footer-controls">
-        <label class="ctrl-group">
-          <span data-i18n="theme_label" style="font-weight:700;">Theme</span>
-          <select id="theme-select" class="ctrl-select" aria-label="Theme preference">
-            <option value="system" data-i18n="theme_auto">Auto (System)</option>
-            <option value="light" data-i18n="theme_light">Light</option>
-            <option value="dark" data-i18n="theme_dark">Dark</option>
-          </select>
-        </label>
-        <label class="ctrl-group">
-          <span data-i18n="lang_label" style="font-weight:700;">Language</span>
-          <select id="lang-select" class="ctrl-select" aria-label="Language">
-            <option value="auto" data-i18n="lang_auto">Auto (Browser)</option>
-            <option value="fr">Français</option>
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="de">Deutsch</option>
-          </select>
-        </label>
+        <button id="theme-cycle" type="button" class="theme-cycle-btn" aria-label="Theme"></button>
+        <select id="lang-select" class="ctrl-select" aria-label="Language">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="it">Italiano</option>
+        </select>
       </div>
     </div>
   </div>

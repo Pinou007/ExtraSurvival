@@ -8,30 +8,39 @@ ROOT = Path(__file__).resolve().parent
 WS_ROOT = ROOT.parent
 
 # ============================================================================
-# 1. MULTILINGUAL TRANSLATIONS (FR / EN / ES / DE)
+# 1. 6-LANGUAGE TRANSLATIONS (FR / EN / ES / DE / PT / IT)
 # ============================================================================
+
+VERSION_STOPS = ["1.8", "1.12", "1.16", "1.18", "1.20", "1.20.2", "1.21", "26.2+"]
 
 UI_I18N = {
     "fr": {
-        "nav_search_placeholder": "Rechercher sur ExtraSurvival...",
-        "nav_filters": "Filtres",
+        "nav_search": "Rechercher",
+        "nav_datapacks": "Datapacks",
+        "nav_textures": "Packs de textures",
+        "nav_plugins": "Plugins",
+        "nav_mods": "Mods",
+        "nav_addons": "Addons",
         "hero_title": "AMÉLIOREZ VOTRE SURVIE MINECRAFT",
-        "hero_sub": "17 datapacks modulaires et 3 packs graphiques, légers et prêts pour le multijoueur.",
+        "hero_sub": "Des datapacks modulaires, packs de textures et extensions légers pour enrichir votre survie Minecraft.",
         "hero_cta": "Explorer les Datapacks",
         "hero_textures": "Packs de textures",
-        "hero_bedrock": "Bedrock (Bientôt)",
-        "search_placeholder": "Rechercher un pack, un objet, une version...",
+        "hero_all": "Tout explorer",
+        "search_placeholder": "Rechercher un pack, un bloc, une fonctionnalité...",
         "filter_btn": "Filtres",
-        "filter_type_label": "Type de contenu",
-        "filter_ver_label": "Version Minecraft",
+        "filter_type_label": "Type",
+        "filter_ed_label": "Édition",
+        "filter_ver_label": "Plage de versions",
         "filter_cat_label": "Catégorie",
+        "ed_all": "Toutes",
+        "ed_java": "Java Edition",
+        "ed_bedrock": "Bedrock Edition",
         "type_all": "Tous",
         "type_datapack": "Datapacks",
         "type_texture": "Packs de textures",
-        "type_bedrock": "Addons Bedrock",
         "type_plugin": "Plugins",
         "type_mod": "Mods",
-        "ver_all": "Toutes versions",
+        "type_addon": "Addons",
         "filter_all": "Toutes",
         "filter_survival": "Survie",
         "filter_combat": "Combat",
@@ -44,70 +53,75 @@ UI_I18N = {
         "opt_curseforge": "Télécharger sur CurseForge",
         "opt_modrinth": "Télécharger sur Modrinth",
         "opt_github": "Télécharger sur GitHub",
-        "opt_bedrock": "Addon Bedrock (.mcaddon) — Bientôt",
-        "dp_title": "Datapacks Java Edition",
-        "dp_sub": "17 packs modulaires sans conflit, avec overlays automatiques de 1.16 à 26.2+.",
+        "dp_title": "Datapacks Minecraft",
+        "dp_sub": "Modules survie propres et configurables, avec prise en charge automatique de la 1.16 à la 26.2+.",
         "textures_title": "Packs de Textures Hyper",
-        "textures_sub": "Packs graphiques haute visibilité pour Minecraft Java Edition.",
-        "bedrock_title": "Minecraft Bedrock & Addons",
-        "bedrock_sub": "Section prête pour les futurs addons .mcaddon et packs .mcpack Bedrock Edition.",
+        "textures_sub": "Packs graphiques optimisés haute visibilité et typographies HD.",
         "search_title": "Recherche & Filtres",
-        "search_sub": "Filtrez par type (Datapack, Pack de textures, Plugin, Mod, Addon Bedrock), version ou catégorie.",
+        "search_sub": "Filtrez par type, édition (Java / Bedrock), plage de versions et catégorie.",
         "results_count": "résultats",
         "back_home": "← Retour à l'accueil",
         "overview_h": "Documentation & README",
         "features_h": "Points clés",
         "commands_h": "Commandes & Paramètres",
         "info_h": "Informations",
-        "compat_label": "Compatibilité",
-        "compat_text": "Java 1.16 – 1.20.1 & 1.20.2 – 26.2+",
-        "compat_tex_text": "Java 1.8 – 26.2+ (Vanilla, Sodium, OptiFine)",
+        "compat_label": "Versions",
+        "compat_text": "Java 1.16 – 26.2+",
+        "compat_tex_text": "Java 1.8 – 26.2+",
         "category_label": "Catégorie",
-        "platform_label": "Type",
+        "platform_label": "Format",
         "install_h": "Installation (Datapack)",
         "install_steps": [
             "Téléchargez l'archive .zip correspondant à votre version Minecraft.",
             "Ouvrez .minecraft/saves/VotreMonde/datapacks.",
             "Glissez-y le .zip sans le décompresser.",
-            "Lancez votre monde ou tapez /reload en jeu."
+            "Lancez votre monde ou exécutez /reload en jeu."
         ],
         "tex_install_h": "Installation (Pack de textures)",
         "tex_install_steps": [
-            "Téléchargez l'archive .zip sur CurseForge, Modrinth ou GitHub.",
-            "Dans Minecraft : Options → Packs de ressources → Ouvrir le dossier.",
+            "Téléchargez le .zip sur CurseForge, Modrinth ou GitHub.",
+            "Ouvrez Options → Packs de ressources → Ouvrir le dossier.",
             "Déplacez le .zip dans resourcepacks.",
-            "Activez le pack dans la colonne de droite puis cliquez sur Terminé."
+            "Activez le pack dans la colonne de droite et validez."
         ],
-        "author_bio": "Créateur de jeux, outils Minecraft et contenus gaming. Retrouvez mes datapacks ExtraSurvival, mes packs graphiques Hyper et mes projets sur mes réseaux.",
-        "footer_note": "ExtraSurvival • Créé par Pinou007 pour Minecraft Java & Bedrock Edition. Non affilié à Mojang ou Microsoft.",
-        "lang_label": "Langue",
-        "lang_auto": "Auto (Navigateur)",
-        "theme_label": "Thème",
-        "theme_auto": "Auto (Système)",
-        "theme_light": "Clair",
-        "theme_dark": "Sombre",
-        "no_results": "Aucun résultat trouvé pour ces filtres.",
+        "author_bio": "Créateur de jeux, datapacks et packs de textures Minecraft.",
+        "footer_note": "ExtraSurvival • Créé par Pinou007 pour Minecraft. Non affilié à Mojang ou Microsoft.",
+        "theme_sys_title": "Thème : Système (cliquer pour changer)",
+        "theme_dark_title": "Thème : Sombre (cliquer pour changer)",
+        "theme_light_title": "Thème : Clair (cliquer pour changer)",
+        "no_results": "Aucun contenu trouvé pour ces filtres.",
+        "md_features": "Fonctionnalités principales",
+        "md_commands": "Commandes en jeu",
+        "md_compat": "Compatibilité & Archives",
+        "md_install": "Installation rapide",
     },
     "en": {
-        "nav_search_placeholder": "Search ExtraSurvival...",
-        "nav_filters": "Filters",
+        "nav_search": "Search",
+        "nav_datapacks": "Datapacks",
+        "nav_textures": "Texture Packs",
+        "nav_plugins": "Plugins",
+        "nav_mods": "Mods",
+        "nav_addons": "Addons",
         "hero_title": "UPGRADE YOUR MINECRAFT SURVIVAL",
-        "hero_sub": "17 modular datapacks and 3 visual packs, lightweight and multiplayer-ready.",
+        "hero_sub": "Modular datapacks, crisp resource packs, and lightweight utilities crafted for solo and multiplayer survival.",
         "hero_cta": "Browse Datapacks",
         "hero_textures": "Texture Packs",
-        "hero_bedrock": "Bedrock (Soon)",
-        "search_placeholder": "Search a pack, item, or version...",
+        "hero_all": "Explore All",
+        "search_placeholder": "Search a pack, block, feature, or keyword...",
         "filter_btn": "Filters",
-        "filter_type_label": "Content Type",
-        "filter_ver_label": "Minecraft Version",
+        "filter_type_label": "Type",
+        "filter_ed_label": "Edition",
+        "filter_ver_label": "Version Range",
         "filter_cat_label": "Category",
+        "ed_all": "All",
+        "ed_java": "Java Edition",
+        "ed_bedrock": "Bedrock Edition",
         "type_all": "All",
         "type_datapack": "Datapacks",
         "type_texture": "Texture Packs",
-        "type_bedrock": "Bedrock Addons",
         "type_plugin": "Plugins",
         "type_mod": "Mods",
-        "ver_all": "All Versions",
+        "type_addon": "Addons",
         "filter_all": "All",
         "filter_survival": "Survival",
         "filter_combat": "Combat",
@@ -120,70 +134,75 @@ UI_I18N = {
         "opt_curseforge": "Download on CurseForge",
         "opt_modrinth": "Download on Modrinth",
         "opt_github": "Download on GitHub",
-        "opt_bedrock": "Bedrock Addon (.mcaddon) — Coming Soon",
-        "dp_title": "Java Edition Datapacks",
-        "dp_sub": "17 conflict-free modular packs with automatic overlays from 1.16 to 26.2+.",
+        "dp_title": "Minecraft Datapacks",
+        "dp_sub": "Clean, configurable survival packs with automatic overlays supporting 1.16 to 26.2+.",
         "textures_title": "Hyper Texture Packs",
-        "textures_sub": "High-visibility companion resource packs for Minecraft Java Edition.",
-        "bedrock_title": "Minecraft Bedrock & Addons",
-        "bedrock_sub": "Dedicated hub ready for upcoming Bedrock .mcaddon and .mcpack releases.",
+        "textures_sub": "High-visibility resource packs and crisp HD custom fonts.",
         "search_title": "Search & Filters",
-        "search_sub": "Filter by format (Datapack, Texture Pack, Plugin, Mod, Bedrock Addon), version, or category.",
+        "search_sub": "Filter by format, edition (Java / Bedrock), version range, and category.",
         "results_count": "results",
         "back_home": "← Back to home",
         "overview_h": "Documentation & README",
         "features_h": "Highlights",
         "commands_h": "Commands & Settings",
         "info_h": "Package Info",
-        "compat_label": "Compatibility",
-        "compat_text": "Java 1.16 – 1.20.1 & 1.20.2 – 26.2+",
-        "compat_tex_text": "Java 1.8 – 26.2+ (Vanilla, Sodium, OptiFine)",
+        "compat_label": "Versions",
+        "compat_text": "Java 1.16 – 26.2+",
+        "compat_tex_text": "Java 1.8 – 26.2+",
         "category_label": "Category",
         "platform_label": "Format",
         "install_h": "Installation (Datapack)",
         "install_steps": [
-            "Download the .zip matching your Minecraft version.",
+            "Download the .zip archive matching your Minecraft version.",
             "Open .minecraft/saves/YourWorld/datapacks.",
             "Drop the .zip archive inside without extracting.",
-            "Join the world or run /reload in-game."
+            "Join your world or run /reload in-game."
         ],
         "tex_install_h": "Installation (Resource Pack)",
         "tex_install_steps": [
             "Download the .zip from CurseForge, Modrinth, or GitHub.",
-            "In Minecraft: Options → Resource Packs → Open Pack Folder.",
-            "Move the .zip archive into resourcepacks.",
+            "Go to Options → Resource Packs → Open Pack Folder.",
+            "Place the .zip archive inside resourcepacks.",
             "Enable the pack in Selected and click Done."
         ],
-        "author_bio": "Indie developer & Minecraft creator behind ExtraSurvival datapacks, Hyper resource packs, and upcoming Bedrock addons.",
-        "footer_note": "ExtraSurvival • Built by Pinou007 for Minecraft Java & Bedrock Edition. Not affiliated with Mojang or Microsoft.",
-        "lang_label": "Language",
-        "lang_auto": "Auto (Browser)",
-        "theme_label": "Theme",
-        "theme_auto": "Auto (System)",
-        "theme_light": "Light",
-        "theme_dark": "Dark",
-        "no_results": "No packs match the active filters.",
+        "author_bio": "Creator of Minecraft datapacks, resource packs, and custom survival tools.",
+        "footer_note": "ExtraSurvival • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.",
+        "theme_sys_title": "Theme: System (click to cycle)",
+        "theme_dark_title": "Theme: Dark (click to cycle)",
+        "theme_light_title": "Theme: Light (click to cycle)",
+        "no_results": "No content found matching these filters.",
+        "md_features": "Key Features",
+        "md_commands": "In-Game Commands",
+        "md_compat": "Compatibility & Archives",
+        "md_install": "Quick Installation",
     },
     "es": {
-        "nav_search_placeholder": "Buscar en ExtraSurvival...",
-        "nav_filters": "Filtros",
+        "nav_search": "Buscar",
+        "nav_datapacks": "Datapacks",
+        "nav_textures": "Packs de Texturas",
+        "nav_plugins": "Plugins",
+        "nav_mods": "Mods",
+        "nav_addons": "Addons",
         "hero_title": "MEJORA TU SUPERVIVENCIA MINECRAFT",
-        "hero_sub": "17 datapacks modulares y 3 packs visuales, ligeros y listos para servidores.",
-        "hero_cta": "Ver Datapacks",
+        "hero_sub": "Datapacks modulares, packs de texturas nítidos y utilidades ligeras para supervivencia y servidores.",
+        "hero_cta": "Explorar Datapacks",
         "hero_textures": "Packs de Texturas",
-        "hero_bedrock": "Bedrock (Pronto)",
-        "search_placeholder": "Buscar pack, función o versión...",
+        "hero_all": "Ver Todo",
+        "search_placeholder": "Buscar pack, bloque o función...",
         "filter_btn": "Filtros",
         "filter_type_label": "Tipo",
-        "filter_ver_label": "Versión",
+        "filter_ed_label": "Edición",
+        "filter_ver_label": "Rango de versiones",
         "filter_cat_label": "Categoría",
+        "ed_all": "Todas",
+        "ed_java": "Java Edition",
+        "ed_bedrock": "Bedrock Edition",
         "type_all": "Todos",
         "type_datapack": "Datapacks",
         "type_texture": "Packs de Texturas",
-        "type_bedrock": "Addons Bedrock",
         "type_plugin": "Plugins",
         "type_mod": "Mods",
-        "ver_all": "Todas",
+        "type_addon": "Addons",
         "filter_all": "Todas",
         "filter_survival": "Supervivencia",
         "filter_combat": "Combate",
@@ -196,70 +215,75 @@ UI_I18N = {
         "opt_curseforge": "Descargar en CurseForge",
         "opt_modrinth": "Descargar en Modrinth",
         "opt_github": "Descargar en GitHub",
-        "opt_bedrock": "Addon Bedrock (.mcaddon) — Próximamente",
-        "dp_title": "Datapacks Java Edition",
-        "dp_sub": "17 packs modulares sin conflictos desde la 1.16 hasta la 26.2+.",
+        "dp_title": "Datapacks Minecraft",
+        "dp_sub": "Módulos de supervivencia limpios y configurables de 1.16 a 26.2+.",
         "textures_title": "Packs de Texturas Hyper",
-        "textures_sub": "Packs visuales complementarios para Minecraft Java Edition.",
-        "bedrock_title": "Minecraft Bedrock y Addons",
-        "bedrock_sub": "Espacio preparado para los futuros addons .mcaddon y packs .mcpack.",
+        "textures_sub": "Packs visuales de alta visibilidad y tipografías HD.",
         "search_title": "Búsqueda y Filtros",
-        "search_sub": "Filtra por tipo, versión de Minecraft o categoría.",
+        "search_sub": "Filtra por tipo, edición (Java / Bedrock), rango de versiones y categoría.",
         "results_count": "resultados",
         "back_home": "← Volver al inicio",
         "overview_h": "Documentación y README",
         "features_h": "Puntos clave",
         "commands_h": "Comandos y Ajustes",
         "info_h": "Información",
-        "compat_label": "Compatibilidad",
-        "compat_text": "Java 1.16 – 1.20.1 y 1.20.2 – 26.2+",
-        "compat_tex_text": "Java 1.8 – 26.2+ (Vanilla, Sodium, OptiFine)",
+        "compat_label": "Versiones",
+        "compat_text": "Java 1.16 – 26.2+",
+        "compat_tex_text": "Java 1.8 – 26.2+",
         "category_label": "Categoría",
         "platform_label": "Formato",
         "install_h": "Instalación (Datapack)",
         "install_steps": [
-            "Descarga el .zip para tu versión de Minecraft.",
+            "Descarga el archivo .zip de tu versión de Minecraft.",
             "Abre .minecraft/saves/TuMundo/datapacks.",
-            "Coloca el .zip dentro sin extraer.",
-            "Carga el mundo o ejecuta /reload."
+            "Coloca el .zip sin descomprimir.",
+            "Entra al mundo o ejecuta /reload."
         ],
         "tex_install_h": "Instalación (Texturas)",
         "tex_install_steps": [
-            "Descarga el .zip en CurseForge, Modrinth o GitHub.",
-            "En Minecraft: Opciones → Paquetes de recursos → Abrir carpeta.",
+            "Descarga el .zip desde CurseForge, Modrinth o GitHub.",
+            "Ve a Opciones → Paquetes de recursos → Abrir carpeta.",
             "Mueve el .zip a resourcepacks.",
             "Actívalo y pulsa Aceptar."
         ],
-        "author_bio": "Creador de herramientas y packs para Minecraft: datapacks ExtraSurvival, packs visuales Hyper y futuros addons Bedrock.",
-        "footer_note": "ExtraSurvival • Creado por Pinou007 para Minecraft Java & Bedrock Edition. No afiliado a Mojang ni Microsoft.",
-        "lang_label": "Idioma",
-        "lang_auto": "Auto (Navegador)",
-        "theme_label": "Tema",
-        "theme_auto": "Auto (Sistema)",
-        "theme_light": "Claro",
-        "theme_dark": "Oscuro",
-        "no_results": "No hay resultados con esos filtros.",
+        "author_bio": "Creador de datapacks, packs de texturas y herramientas para Minecraft.",
+        "footer_note": "ExtraSurvival • Creado por Pinou007 para Minecraft. No afiliado a Mojang ni Microsoft.",
+        "theme_sys_title": "Tema: Sistema (clic para cambiar)",
+        "theme_dark_title": "Tema: Oscuro (clic para cambiar)",
+        "theme_light_title": "Tema: Claro (clic para cambiar)",
+        "no_results": "No se encontraron resultados con estos filtros.",
+        "md_features": "Características principales",
+        "md_commands": "Comandos en el juego",
+        "md_compat": "Compatibilidad y Archivos",
+        "md_install": "Instalación rápida",
     },
     "de": {
-        "nav_search_placeholder": "ExtraSurvival durchsuchen...",
-        "nav_filters": "Filter",
+        "nav_search": "Suchen",
+        "nav_datapacks": "Datapacks",
+        "nav_textures": "Texturpakete",
+        "nav_plugins": "Plugins",
+        "nav_mods": "Mods",
+        "nav_addons": "Addons",
         "hero_title": "VERBESSERE DEIN MINECRAFT SURVIVAL",
-        "hero_sub": "17 modulare Datapacks und 3 Grafikpakete — leichtgewichtig und bereit für Server.",
+        "hero_sub": "Modulare Datapacks, scharfe Texturpakete und schlanke Werkzeuge für Survival und Multiplayer.",
         "hero_cta": "Datapacks ansehen",
         "hero_textures": "Texturpakete",
-        "hero_bedrock": "Bedrock (Bald)",
-        "search_placeholder": "Pack, Funktion oder Version suchen...",
+        "hero_all": "Alles entdecken",
+        "search_placeholder": "Pack, Block oder Funktion suchen...",
         "filter_btn": "Filter",
-        "filter_type_label": "Inhaltstyp",
-        "filter_ver_label": "Minecraft-Version",
+        "filter_type_label": "Typ",
+        "filter_ed_label": "Edition",
+        "filter_ver_label": "Versionsbereich",
         "filter_cat_label": "Kategorie",
+        "ed_all": "Alle",
+        "ed_java": "Java Edition",
+        "ed_bedrock": "Bedrock Edition",
         "type_all": "Alle",
         "type_datapack": "Datapacks",
         "type_texture": "Texturpakete",
-        "type_bedrock": "Bedrock-Addons",
         "type_plugin": "Plugins",
         "type_mod": "Mods",
-        "ver_all": "Alle Versionen",
+        "type_addon": "Addons",
         "filter_all": "Alle",
         "filter_survival": "Survival",
         "filter_combat": "Kampf",
@@ -272,29 +296,26 @@ UI_I18N = {
         "opt_curseforge": "Auf CurseForge laden",
         "opt_modrinth": "Auf Modrinth laden",
         "opt_github": "Auf GitHub laden",
-        "opt_bedrock": "Bedrock-Addon (.mcaddon) — Demnächst",
-        "dp_title": "Java Edition Datapacks",
-        "dp_sub": "17 konfliktfreie modulare Pakete für 1.16 bis 26.2+.",
+        "dp_title": "Minecraft Datapacks",
+        "dp_sub": "Saubere, konfigurierbare Survival-Pakete für 1.16 bis 26.2+.",
         "textures_title": "Hyper Texturpakete",
-        "textures_sub": "Hochkontrast-Ressourcenpakete für Minecraft Java Edition.",
-        "bedrock_title": "Minecraft Bedrock & Addons",
-        "bedrock_sub": "Vorbereitet für kommende Bedrock .mcaddon- und .mcpack-Pakete.",
+        "textures_sub": "Hochkontrast-Ressourcenpakete und geglättete HD-Schriftarten.",
         "search_title": "Suche & Filter",
-        "search_sub": "Nach Typ, Minecraft-Version oder Kategorie filtern.",
+        "search_sub": "Nach Typ, Edition (Java / Bedrock), Versionsbereich und Kategorie filtern.",
         "results_count": "Ergebnisse",
         "back_home": "← Zurück zur Startseite",
         "overview_h": "Dokumentation & README",
         "features_h": "Highlights",
         "commands_h": "Befehle & Einstellungen",
         "info_h": "Paket-Info",
-        "compat_label": "Kompatibilität",
-        "compat_text": "Java 1.16 – 1.20.1 & 1.20.2 – 26.2+",
-        "compat_tex_text": "Java 1.8 – 26.2+ (Vanilla, Sodium, OptiFine)",
+        "compat_label": "Versionen",
+        "compat_text": "Java 1.16 – 26.2+",
+        "compat_tex_text": "Java 1.8 – 26.2+",
         "category_label": "Kategorie",
         "platform_label": "Format",
         "install_h": "Installation (Datapack)",
         "install_steps": [
-            "Lade die .zip-Datei passend zu deiner Version herunter.",
+            "Lade die passende .zip-Datei herunter.",
             "Öffne .minecraft/saves/DeineWelt/datapacks.",
             "Lege die .zip-Datei unentpackt hinein.",
             "Starte die Welt oder führe /reload aus."
@@ -302,23 +323,189 @@ UI_I18N = {
         "tex_install_h": "Installation (Texturpaket)",
         "tex_install_steps": [
             "Lade die .zip-Datei über CurseForge, Modrinth oder GitHub.",
-            "In Minecraft: Optionen → Ressourcenpakete → Ordner öffnen.",
-            "Lege die .zip-Datei in resourcepacks ab.",
+            "Gehe zu Optionen → Ressourcenpakete → Ordner öffnen.",
+            "Verschiebe die .zip-Datei nach resourcepacks.",
             "Aktiviere das Paket und klicke auf Fertig."
         ],
-        "author_bio": "Entwickler und Creator der ExtraSurvival-Datapacks, Hyper-Texturpakete und kommender Bedrock-Addons.",
-        "footer_note": "ExtraSurvival • Erstellt von Pinou007 für Minecraft Java & Bedrock Edition. Nicht mit Mojang oder Microsoft verbunden.",
-        "lang_label": "Sprache",
-        "lang_auto": "Auto (Browser)",
-        "theme_label": "Design",
-        "theme_auto": "Auto (System)",
-        "theme_light": "Hell",
-        "theme_dark": "Dunkel",
-        "no_results": "Keine passenden Pakete gefunden.",
+        "author_bio": "Entwickler von Minecraft-Datapacks, Ressourcenpaketen und Survival-Tools.",
+        "footer_note": "ExtraSurvival • Erstellt von Pinou007 für Minecraft. Nicht mit Mojang oder Microsoft verbunden.",
+        "theme_sys_title": "Design: System (klicken zum Wechseln)",
+        "theme_dark_title": "Design: Dunkel (klicken zum Wechseln)",
+        "theme_light_title": "Design: Hell (klicken zum Wechseln)",
+        "no_results": "Keine passenden Inhalte gefunden.",
+        "md_features": "Hauptfunktionen",
+        "md_commands": "Befehle im Spiel",
+        "md_compat": "Kompatibilität & Archive",
+        "md_install": "Schnelle Installation",
+    },
+    "pt": {
+        "nav_search": "Pesquisar",
+        "nav_datapacks": "Datapacks",
+        "nav_textures": "Texturas",
+        "nav_plugins": "Plugins",
+        "nav_mods": "Mods",
+        "nav_addons": "Addons",
+        "hero_title": "MELHORE SEU MINECRAFT SURVIVAL",
+        "hero_sub": "Datapacks modulares, pacotes de texturas leves e utilidades otimizadas para sobrevivência e servidores.",
+        "hero_cta": "Explorar Datapacks",
+        "hero_textures": "Texturas",
+        "hero_all": "Ver Tudo",
+        "search_placeholder": "Pesquisar pacote, bloco ou função...",
+        "filter_btn": "Filtros",
+        "filter_type_label": "Tipo",
+        "filter_ed_label": "Edição",
+        "filter_ver_label": "Faixa de versões",
+        "filter_cat_label": "Categoria",
+        "ed_all": "Todas",
+        "ed_java": "Java Edition",
+        "ed_bedrock": "Bedrock Edition",
+        "type_all": "Todos",
+        "type_datapack": "Datapacks",
+        "type_texture": "Texturas",
+        "type_plugin": "Plugins",
+        "type_mod": "Mods",
+        "type_addon": "Addons",
+        "filter_all": "Todas",
+        "filter_survival": "Sobrevivência",
+        "filter_combat": "Combate",
+        "filter_drops": "Drops & Saques",
+        "filter_utility": "Utilidades",
+        "filter_world": "Mundo & Crafts",
+        "btn_card_download": "Baixar",
+        "btn_coming_soon": "Em breve",
+        "btn_download_cf": "Baixar no CurseForge",
+        "opt_curseforge": "Baixar no CurseForge",
+        "opt_modrinth": "Baixar no Modrinth",
+        "opt_github": "Baixar no GitHub",
+        "dp_title": "Datapacks Minecraft",
+        "dp_sub": "Pacotes modulares configuráveis compatíveis da 1.16 à 26.2+.",
+        "textures_title": "Pacotes de Texturas Hyper",
+        "textures_sub": "Pacotes visuais de alta visibilidade e fontes HD.",
+        "search_title": "Pesquisa & Filtros",
+        "search_sub": "Filtre por tipo, edição (Java / Bedrock), faixa de versões e categoria.",
+        "results_count": "resultados",
+        "back_home": "← Voltar ao início",
+        "overview_h": "Documentação & README",
+        "features_h": "Destaques",
+        "commands_h": "Comandos & Ajustes",
+        "info_h": "Informações",
+        "compat_label": "Versões",
+        "compat_text": "Java 1.16 – 26.2+",
+        "compat_tex_text": "Java 1.8 – 26.2+",
+        "category_label": "Categoria",
+        "platform_label": "Formato",
+        "install_h": "Instalação (Datapack)",
+        "install_steps": [
+            "Baixe o arquivo .zip compatível com sua versão.",
+            "Abra .minecraft/saves/SeuMundo/datapacks.",
+            "Coloque o .zip dentro sem extrair.",
+            "Entre no mundo ou execute /reload."
+        ],
+        "tex_install_h": "Instalação (Textura)",
+        "tex_install_steps": [
+            "Baixe o .zip no CurseForge, Modrinth ou GitHub.",
+            "Vá em Opções → Pacotes de Recursos → Abrir Pasta.",
+            "Coloque o .zip dentro de resourcepacks.",
+            "Ative o pacote e clique em Concluído."
+        ],
+        "author_bio": "Criador de datapacks, pacotes de texturas e ferramentas para Minecraft.",
+        "footer_note": "ExtraSurvival • Criado por Pinou007 para Minecraft. Não afiliado à Mojang ou Microsoft.",
+        "theme_sys_title": "Tema: Sistema (clique para alterar)",
+        "theme_dark_title": "Tema: Escuro (clique para alterar)",
+        "theme_light_title": "Tema: Claro (clique para alterar)",
+        "no_results": "Nenhum conteúdo encontrado com estes filtros.",
+        "md_features": "Recursos Principais",
+        "md_commands": "Comandos no Jogo",
+        "md_compat": "Compatibilidade & Arquivos",
+        "md_install": "Instalação Rápida",
+    },
+    "it": {
+        "nav_search": "Cerca",
+        "nav_datapacks": "Datapack",
+        "nav_textures": "Texture Pack",
+        "nav_plugins": "Plugin",
+        "nav_mods": "Mod",
+        "nav_addons": "Addon",
+        "hero_title": "POTENZIA LA TUA SURVIVAL MINECRAFT",
+        "hero_sub": "Datapack modulari, texture pack nitidi e utility leggere per sopravvivenza e server multiplayer.",
+        "hero_cta": "Esplora i Datapack",
+        "hero_textures": "Texture Pack",
+        "hero_all": "Esplora Tutto",
+        "search_placeholder": "Cerca un pack, oggetto o funzione...",
+        "filter_btn": "Filtri",
+        "filter_type_label": "Tipo",
+        "filter_ed_label": "Edizione",
+        "filter_ver_label": "Intervallo versioni",
+        "filter_cat_label": "Categoria",
+        "ed_all": "Tutte",
+        "ed_java": "Java Edition",
+        "ed_bedrock": "Bedrock Edition",
+        "type_all": "Tutti",
+        "type_datapack": "Datapack",
+        "type_texture": "Texture Pack",
+        "type_plugin": "Plugin",
+        "type_mod": "Mod",
+        "type_addon": "Addon",
+        "filter_all": "Tutte",
+        "filter_survival": "Sopravvivenza",
+        "filter_combat": "Combattimento",
+        "filter_drops": "Drop & Bottino",
+        "filter_utility": "Utilità",
+        "filter_world": "Mondo & Crafting",
+        "btn_card_download": "Scarica",
+        "btn_coming_soon": "In arrivo",
+        "btn_download_cf": "Scarica su CurseForge",
+        "opt_curseforge": "Scarica su CurseForge",
+        "opt_modrinth": "Scarica su Modrinth",
+        "opt_github": "Scarica su GitHub",
+        "dp_title": "Datapack Minecraft",
+        "dp_sub": "Moduli survival configurabili compatibili dalla 1.16 alla 26.2+.",
+        "textures_title": "Hyper Texture Pack",
+        "textures_sub": "Pacchetti grafici ad alta visibilità e font HD personalizzati.",
+        "search_title": "Ricerca e Filtri",
+        "search_sub": "Filtra per tipo, edizione (Java / Bedrock), versioni e categoria.",
+        "results_count": "risultati",
+        "back_home": "← Torna alla home",
+        "overview_h": "Documentazione & README",
+        "features_h": "Caratteristiche",
+        "commands_h": "Comandi e Impostazioni",
+        "info_h": "Informazioni",
+        "compat_label": "Versioni",
+        "compat_text": "Java 1.16 – 26.2+",
+        "compat_tex_text": "Java 1.8 – 26.2+",
+        "category_label": "Categoria",
+        "platform_label": "Formato",
+        "install_h": "Installazione (Datapack)",
+        "install_steps": [
+            "Scarica l'archivio .zip adatto alla tua versione.",
+            "Apri .minecraft/saves/TuoMondo/datapacks.",
+            "Copia il file .zip senza estrarlo.",
+            "Carica il mondo o esegui /reload."
+        ],
+        "tex_install_h": "Installazione (Texture Pack)",
+        "tex_install_steps": [
+            "Scarica lo .zip da CurseForge, Modrinth o GitHub.",
+            "Vai su Opzioni → Pacchetti di risorse → Apri cartella.",
+            "Inserisci lo .zip in resourcepacks.",
+            "Attiva il pacchetto e clicca Fatto."
+        ],
+        "author_bio": "Creatore di datapack, texture pack e strumenti per Minecraft.",
+        "footer_note": "ExtraSurvival • Creato da Pinou007 per Minecraft. Non affiliato a Mojang o Microsoft.",
+        "theme_sys_title": "Tema: Sistema (clicca per cambiare)",
+        "theme_dark_title": "Tema: Scuro (clicca per cambiare)",
+        "theme_light_title": "Tema: Chiaro (clicca per cambiare)",
+        "no_results": "Nessun risultato trovato per questi filtri.",
+        "md_features": "Funzionalità principali",
+        "md_commands": "Comandi in gioco",
+        "md_compat": "Compatibilità e Archivi",
+        "md_install": "Installazione rapida",
     },
 }
 
+LANGS = ("fr", "en", "es", "de", "pt", "it")
+
 SVGS = {
+    "search": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>',
     "all": '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg>',
     "survival": '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5L2.5 3.8v4.1c0 3.3 2.3 5.9 5.5 6.6 3.2-.7 5.5-3.3 5.5-6.6V3.8L8 1.5z"/></svg>',
     "combat": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13L13 3M13 13L3 3M4 10l2 2M12 10l-2 2"/></svg>',
@@ -328,727 +515,643 @@ SVGS = {
     "filter": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 3h12l-4.5 5.2v4.3l-3-1.5V8.2L2 3z"/></svg>',
     "datapack": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M6 6h4v4H6z"/></svg>',
     "texture": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5"/><circle cx="6" cy="6" r="1.2"/><path d="M2.5 12l3.5-3.5 2.5 2 3-3.5 2 2.5"/></svg>',
-    "bedrock": '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v3H2zm1 4h10v6H3zm2 1.5v3h6v-3z"/></svg>',
+    "addon": '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v3H2zm1 4h10v6H3zm2 1.5v3h6v-3z"/></svg>',
     "plugin": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 01-8 0V5zM8 12v2.5"/></svg>',
     "mod": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg>',
+    "curseforge": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 6.2H14V4H5.2l1.6 3.7C4.8 8.7 3.7 10.6 3.7 12.8c0 2.7 1.8 4.8 4.3 5.5L6.5 21h11l-1.5-2.7c2.2-.7 3.8-2.6 4.1-5-.8.7-2.1 1-3.3.5 1.1-.8 2.1-2.5 1.5-7.6z"/></svg>',
+    "modrinth": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.1 14.8l-3.4-3.4 1.6-1.6 1.8 1.8 4.9-4.9 1.6 1.6-6.5 6.5z"/></svg>',
+    "github": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>',
     "instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
     "tiktok": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.8a8.26 8.26 0 004.76 1.52V6.86a4.85 4.85 0 01-1-.17z"/></svg>',
     "discord": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0015.44 2.8a.08.08 0 00-.08.04c-.21.38-.45.88-.61 1.27a18.27 18.27 0 00-5.5 0c-.16-.4-.4-.89-.61-1.27a.08.08 0 00-.08-.04A19.74 19.74 0 003.68 4.37a.07.07 0 00-.03.03C.54 9.05-.32 13.58.1 18.06a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.08.08 0 00.09-.03c.46-.63.87-1.3 1.23-2a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 01.08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 01.08.01c.12.1.24.2.37.29a.08.08 0 01-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 00-.04.11c.36.7.77 1.37 1.23 2a.08.08 0 00.09.03 19.84 19.84 0 006-3.03.08.08 0 00.03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>',
-    "itch": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.13 1.34C2.08 1.96 1.02 3.36 1 4.18v1.1c0 1.39 1.3 2.61 2.48 2.61 1.42 0 2.6-1.17 2.6-2.57 0 1.4 1.14 2.57 2.56 2.57 1.41 0 2.52-1.17 2.52-2.57 0 1.4 1.19 2.57 2.61 2.57h.05c1.41 0 2.55-1.17 2.55-2.57 0 1.4 1.18 2.57 2.6 2.57 1.18 0 2.48-1.22 2.48-2.61v-1.1c-.02-.82-1.08-2.22-2.13-2.84H3.13zM6.04 9.54c-.83.75-2.19.86-3.04.22v10.17c0 1.38.71 2.27 2.09 2.27h13.82c1.38 0 2.09-.89 2.09-2.27V9.76c-.85.64-2.21.53-3.04-.22-.86.75-2.27.79-3.17.07-.89.73-2.31.73-3.2 0-.89.72-2.31.68-3.17-.07zm3.33 2.44h5.26l1.75 3.63h-1.8v2.93H9.42v-2.93h-1.8l1.75-3.63z"/></svg>',
-    "spotify": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.59 14.42a.62.62 0 01-.86.21c-2.35-1.44-5.31-1.76-8.8-.96a.62.62 0 01-.28-1.22c3.82-.87 7.1-.5 9.73 1.11.3.18.39.57.21.86zm1.22-2.72a.78.78 0 01-1.07.26c-2.69-1.65-6.79-2.13-9.97-1.16a.78.78 0 11-.46-1.49c3.63-1.1 8.15-.57 11.24 1.33.37.23.48.71.26 1.06zm.11-2.83C14.7 8.95 9.37 8.77 6.3 9.7a.93.93 0 11-.54-1.78c3.52-1.07 9.4-.86 13.11 1.34a.93.93 0 01-.95 1.61z"/></svg>',
-    "github": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>',
+    "youtube": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
     "email": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
 }
 
+
+def _d(fr: str, en: str, es: str, de: str, pt: str, it: str) -> dict:
+    return {"fr": fr, "en": en, "es": es, "de": de, "pt": pt, "it": it}
+
+
 PACKS = [
     {
-        "id": "ExtraHyperSurvival",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "survival",
-        "ns": "extrahypersurvival",
-        "desc": {
-            "fr": "Le pack tout-en-un combinant les 16 datapacks ExtraSurvival sans aucun conflit de loot tables.",
-            "en": "The all-in-one bundle combining all 16 ExtraSurvival datapacks with zero loot table conflicts.",
-            "es": "El paquete todo-en-uno que combina los 16 datapacks sin conflictos de tablas de botín.",
-            "de": "Das Komplettpaket mit allen 16 Datapacks ohne Loot-Table-Konflikte.",
-        },
-        "long_desc": {
-            "fr": "ExtraHyperSurvival rassemble les 16 datapacks ExtraSurvival en une seule archive prête pour la survie et le multijoueur, sans conflit de loot tables.",
-            "en": "ExtraHyperSurvival unifies all 16 ExtraSurvival datapacks into one conflict-free archive ready for solo and SMP servers.",
-            "es": "ExtraHyperSurvival combina los 16 datapacks ExtraSurvival en un único archivo sin conflictos.",
-            "de": "ExtraHyperSurvival vereint alle 16 ExtraSurvival-Datapacks konfliktfrei in einer Datei.",
-        },
-        "features": {
-            "fr": ["Inclut les 16 modules Extra* en un seul zip", "Aucune collision entre MobHeads et MobEggDrops", "Chaque module activable/désactivable indépendamment", "Overlays 1.16 à 26.2+"],
-            "en": ["Includes all 16 Extra* modules in one archive", "Zero conflict between MobHeads and MobEggDrops", "Each module can be toggled independently", "Automatic overlays for 1.16 through 26.2+"],
-            "es": ["Incluye los 16 módulos Extra* en un archivo", "Sin conflictos entre MobHeads y MobEggDrops", "Cada módulo se puede activar o desactivar por separado", "Compatible 1.16 – 26.2+"],
-            "de": ["Enthält alle 16 Extra*-Module in einer Datei", "Kein Konflikt zwischen MobHeads und MobEggDrops", "Jedes Modul einzeln umschaltbar", "Kompatibel 1.16 – 26.2+"],
-        },
+        "id": "ExtraHyperSurvival", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "survival",
+        "desc": _d(
+            "Le pack tout-en-un combinant les modules ExtraSurvival sans aucun conflit de loot tables.",
+            "All-in-one bundle combining all ExtraSurvival modules with zero loot table conflicts.",
+            "Paquete todo-en-uno con todos los módulos ExtraSurvival sin conflictos de botín.",
+            "Das Komplettpaket mit allen ExtraSurvival-Modulen ohne Loot-Table-Konflikte.",
+            "Pacote completo unindo todos os módulos ExtraSurvival sem conflitos de loot.",
+            "Il pacchetto completo che unisce tutti i moduli ExtraSurvival senza conflitti.",
+        ),
+        "long_desc": _d(
+            "ExtraHyperSurvival rassemble l'ensemble des modules Extra* en une seule archive prête pour la survie et le multijoueur. ExtraMobHeads et ExtraMobEggDrops sont fusionnés proprement et chaque module reste activable ou désactivable par commande.",
+            "ExtraHyperSurvival combines every Extra* survival module into one conflict-free archive. ExtraMobHeads and ExtraMobEggDrops are merged cleanly alongside all utility, PvP, and world mechanics.",
+            "ExtraHyperSurvival combina todos los módulos Extra* en un archivo limpio y sin conflictos de botín, permitiendo activar o desactivar cada función por comando.",
+            "ExtraHyperSurvival vereint alle Extra*-Module konfliktfrei in einem Archiv; jedes Modul lässt sich weiterhin einzeln per Befehl steuern.",
+            "ExtraHyperSurvival combina todos os módulos Extra* em um arquivo único sem conflitos de loot, mantendo cada módulo controlável por comando.",
+            "ExtraHyperSurvival riunisce tutti i moduli Extra* in un unico archivio privo di conflitti, mantenendo ogni funzione regolabile via comando.",
+        ),
+        "features": _d(
+            ["Inclut tous les modules Extra* en un seul zip", "Aucune collision entre MobHeads et MobEggDrops", "Chaque module activable indépendamment", "Overlays automatiques 1.16 à 26.2+"],
+            ["Includes every Extra* module in one archive", "Zero collision between MobHeads and MobEggDrops", "Every module toggled independently", "Automatic overlays for 1.16 to 26.2+"],
+            ["Todos los módulos Extra* en un archivo", "Sin conflicto entre MobHeads y MobEggDrops", "Cada módulo configurable por separado", "Compatible 1.16 – 26.2+"],
+            ["Alle Extra*-Module in einer Datei", "Kein Konflikt zwischen MobHeads und MobEggDrops", "Jedes Modul einzeln steuerbar", "Overlays für 1.16 bis 26.2+"],
+            ["Todos os módulos Extra* em um arquivo", "Sem conflito entre MobHeads e MobEggDrops", "Módulos alternáveis individualmente", "Compatível 1.16 a 26.2+"],
+            ["Tutti i moduli Extra* in un unico zip", "Nessun conflitto tra MobHeads e MobEggDrops", "Moduli attivabili singolarmente", "Compatibile 1.16 – 26.2+"],
+        ),
         "cmds": ["/function extranophantoms:enable", "/function extraantimobgrief:settings", "/function extracraftrecipes:list", "/function extramultitool:give_diamond"],
     },
     {
-        "id": "ExtraNoPhantoms",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "survival",
-        "ns": "extranophantoms",
-        "desc": {
-            "fr": "Désactive le spawn naturel et manuel des fantômes avec avertissement dans le chat.",
-            "en": "Disables natural and manual phantom spawning with a clear chat warning on spawn egg use.",
-            "es": "Desactiva la aparición natural y manual de fantasmas con aviso en el chat.",
-            "de": "Deaktiviert natürliches und manuelles Spawnen von Phantomen mit Chat-Hinweis.",
-        },
-        "long_desc": {
-            "fr": "Empêche l'apparition des fantômes la nuit et bloque les œufs/commandes de spawn avec un avertissement dans le chat.",
-            "en": "ExtraNoPhantoms eliminates Phantom annoyance cleanly on servers and solo worlds by blocking both natural insomnia spawns and manual spawn eggs.",
-            "es": "ExtraNoPhantoms elimina la aparición natural de fantasmas y bloquea huevos generadores con aviso en el chat.",
-            "de": "ExtraNoPhantoms deaktiviert natürliches und manuelles Spawnen von Phantomen inklusive Chat-Hinweis.",
-        },
-        "features": {
-            "fr": ["Désactive doInsomnia / spawn_phantoms", "Bloque les œufs de spawn et /summon", "Message d'alerte lors d'un clic avec un œuf de fantôme"],
-            "en": ["Disables doInsomnia / spawn_phantoms", "Blocks spawn eggs and /summon", "Chat warning when clicking a Phantom Spawn Egg"],
-            "es": ["Desactiva doInsomnia / spawn_phantoms", "Bloquea huevos generadores y /summon", "Aviso en el chat al usar un huevo de fantasma"],
-            "de": ["Deaktiviert doInsomnia / spawn_phantoms", "Blockiert Spawn-Eier und /summon", "Chat-Warnung bei Klick mit Phantom-Ei"],
-        },
+        "id": "ExtraNoPhantoms", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "survival",
+        "desc": _d(
+            "Désactive le spawn naturel et manuel des fantômes avec avertissement dans le chat.",
+            "Disables natural and manual phantom spawning with a clear chat warning on spawn egg use.",
+            "Desactiva la aparición natural y manual de fantasmas con aviso en el chat.",
+            "Deaktiviert natürliches und manuelles Spawnen von Phantomen mit Chat-Hinweis.",
+            "Desativa o spawn natural e manual de Phantoms com aviso no chat.",
+            "Disabilita lo spawn naturale e manuale dei Phantom con avviso in chat.",
+        ),
+        "long_desc": _d(
+            "Supprime l'apparition nocturne des fantômes et bloque toute tentative manuelle par œuf ou commande tout en prévenant le joueur dans le chat.",
+            "Eliminates Phantom annoyance cleanly on solo worlds and servers by disabling doInsomnia spawning and cancelling manual spawn eggs with an informative chat notice.",
+            "Elimina la aparición nocturna de fantasmas y cancela el uso manual de huevos generadores mostrando un aviso claro.",
+            "Verhindert das Spawnen von Phantomen durch Schlaflosigkeit sowie per Spawn-Ei mit direkter Chat-Meldung.",
+            "Elimina o surgimento de Phantoms à noite e bloqueia ovos manuais com mensagem no chat.",
+            "Rimuove la generazione notturna dei Phantom e blocca le uova manuali mostrando un avviso.",
+        ),
+        "features": _d(
+            ["Désactive doInsomnia / spawn_phantoms", "Bloque les œufs de spawn et /summon", "Alerte dans le chat lors du clic"],
+            ["Disables doInsomnia / spawn_phantoms", "Blocks spawn eggs and /summon", "Chat warning on manual spawn attempt"],
+            ["Desactiva doInsomnia / spawn_phantoms", "Bloquea huevos generadores y /summon", "Aviso en el chat"],
+            ["Deaktiviert doInsomnia / spawn_phantoms", "Blockiert Spawn-Eier und /summon", "Chat-Warnung bei Versuch"],
+            ["Desativa doInsomnia / spawn_phantoms", "Bloqueia ovos de spawn e /summon", "Aviso no chat"],
+            ["Disabilita doInsomnia / spawn_phantoms", "Blocca uova e /summon", "Avviso in chat"],
+        ),
         "cmds": ["/function extranophantoms:disable", "/function extranophantoms:enable", "/function extranophantoms:status"],
     },
     {
-        "id": "ExtraAntiMobGrief",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "survival",
-        "ns": "extraantimobgrief",
-        "desc": {
-            "fr": "Empêche tous les mobs (Creepers, Endermen, Ghasts, Withers...) de casser vos blocs, avec option fantômes.",
-            "en": "Prevents all mobs from griefing blocks, plus an optional Phantom toggle (OFF by default) in settings.",
-            "es": "Evita que todos los mobs destruyan bloques, con opción de fantasmas en ajustes.",
-            "de": "Verhindert Block-Griefing durch alle Mobs, inkl. optionaler Phantom-Einstellung.",
-        },
-        "long_desc": {
-            "fr": "Protège vos constructions contre les Creepers, Endermen, Ghasts, Withers et Zombies sans casser les fermes à villageois.",
-            "en": "Protect builds and redstone contraptions without disabling standard gameplay. Stops Creepers, Endermen, Ghasts, Withers, and door-breaking Zombies, with /settings Phantom toggle.",
-            "es": "Protege tus construcciones frente a Creepers, Endermen, Ghasts y Withers con menú de ajustes.",
-            "de": "Schützt Gebäude vor Creepern, Endermen, Ghasts und Withers inkl. Einstellungsmenü.",
-        },
-        "features": {
-            "fr": ["Bloque Endermen, Creepers, Ghasts, Withers et Zombies", "Menu interactif cliquable dans le chat", "Option fantômes intégrée (désactivée de base)"],
-            "en": ["Blocks Endermen, Creepers, Ghasts, Withers, and Zombies", "Interactive clickable settings menu in chat", "Built-in optional Phantom toggle (disabled by default)"],
-            "es": ["Bloquea Endermen, Creepers, Ghasts, Withers y Zombies", "Menú interactivo /function extraantimobgrief:settings", "Bloqueo opcional de fantasmas"],
-            "de": ["Blockiert Endermen, Creeper, Ghasts, Wither und Zombies", "Interaktives Menü via /function extraantimobgrief:settings", "Optionaler Phantom-Schutz"],
-        },
+        "id": "ExtraAntiMobGrief", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "survival",
+        "desc": _d(
+            "Empêche Creepers, Endermen, Ghasts, Withers et Zombies de détruire vos blocs, avec option fantômes.",
+            "Prevents Creepers, Endermen, Ghasts, Withers, and Zombies from griefing blocks, with optional phantom toggle.",
+            "Evita que Creepers, Endermen, Ghasts y Withers destruyan bloques, con opción de fantasmas.",
+            "Verhindert Block-Schäden durch Creeper, Endermen, Ghasts und Wither inkl. Phantom-Option.",
+            "Impede Creepers, Endermen, Ghasts e Withers de destruir blocos, com opção de Phantoms.",
+            "Impedisce a Creeper, Enderman, Ghast e Wither di distruggere blocchi, con opzione Phantom.",
+        ),
+        "long_desc": _d(
+            "Protège vos bases contre les explosions de Creepers, vols de blocs d'Endermen, boules de Ghast et Withers tout en proposant un menu interactif de réglages incluant une option fantômes (désactivée de base).",
+            "Protects builds from Creepers, Endermen, Ghasts, Withers, and door-breaking Zombies without breaking villager farms, complete with an interactive /settings menu.",
+            "Protege construcciones de explosiones y mobs destructores manteniendo intactas las granjas, con menú interactivo de ajustes.",
+            "Schützt Bauten vor Creeper-Explosionen, Enderman-Blöcken, Ghasts und Withers inkl. interaktivem Einstellungsmenü.",
+            "Protege construções contra Creepers, Endermen, Ghasts e Withers com menu interativo de configurações.",
+            "Protegge le costruzioni da esplosioni e grief dei mob lasciando intatte le farm dei villager.",
+        ),
+        "features": _d(
+            ["Bloque Creepers, Endermen, Ghasts, Withers et Zombies", "Menu interactif /function extraantimobgrief:settings", "Option fantômes intégrée (désactivée par défaut)"],
+            ["Blocks Creepers, Endermen, Ghasts, Withers & Zombies", "Interactive clickable settings menu in chat", "Built-in optional Phantom toggle (OFF by default)"],
+            ["Bloquea Creepers, Endermen, Ghasts y Withers", "Menú interactivo en el chat", "Opción de fantasmas incluida"],
+            ["Blockiert Creeper, Endermen, Ghasts und Wither", "Interaktives Chat-Menü", "Optionale Phantom-Einstellung"],
+            ["Bloqueia Creepers, Endermen, Ghasts e Withers", "Menu interativo no chat", "Opção integrada de Phantoms"],
+            ["Blocca Creeper, Enderman, Ghast e Wither", "Menu interattivo in chat", "Opzione Phantom integrata"],
+        ),
         "cmds": ["/function extraantimobgrief:settings", "/function extraantimobgrief:phantoms_on", "/function extraantimobgrief:phantoms_off", "/function extraantimobgrief:disable", "/function extraantimobgrief:enable"],
     },
     {
-        "id": "ExtraMobHeads",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "drops",
-        "ns": "extramobheads",
-        "desc": {
-            "fr": "Ajoute une chance équilibrée de drop de tête sur les mobs tués, augmentée par Butin (Looting).",
-            "en": "Adds balanced mob head drops on player kills, boosted by Looting while preserving all vanilla drops.",
-            "es": "Añade probabilidad de obtener cabezas de mobs al matarlos, mejorada con Botín.",
-            "de": "Fügt ausgewogene Mob-Kopf-Drops bei Spielerkills hinzu, erhöht durch Plünderung.",
-        },
-        "long_desc": {
-            "fr": "Ajoute des drops de têtes de mobs équilibrés sur chaque élimination par joueur tout en gardant 100 % des loots vanilla.",
-            "en": "ExtraMobHeads adds a clean bonus loot pool onto vanilla mob loot tables triggered only by player kills, preserving 100% of normal drops.",
-            "es": "Colecciona cabezas de mobs conservando el 100 % del botín vanilla.",
-            "de": "Sammle Trophäenköpfe aller Mobs bei vollem Erhalt aller Vanilla-Drops.",
-        },
-        "features": {
-            "fr": ["10 % à 20 % de base selon la rareté (100 % Bosses)", "Bonus Butin (Looting I–III) jusqu'à 35 %", "100 % des loots vanilla conservés"],
-            "en": ["10% to 20% base chance by rarity (100% Bosses)", "Looting I–III bonus up to 35%", "Preserves 100% of vanilla drops"],
-            "es": ["10 % a 20 % base según rareza (100 % Jefes)", "Bonus de Botín hasta 35 %", "Conserva el 100 % del botín vanilla"],
-            "de": ["10 % bis 20 % Basischance (100 % Bosse)", "Plünderung-Bonus bis 35 %", "Alle Vanilla-Drops bleiben erhalten"],
-        },
-        "cmds": ["Automatic on player kill (see probability table in README below)"],
+        "id": "ExtraMobHeads", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "drops",
+        "desc": _d(
+            "Chance équilibrée de drop de tête sur les mobs tués, augmentée par Butin (Looting).",
+            "Balanced mob head drops on player kills boosted by Looting while keeping vanilla drops.",
+            "Probabilidad equilibrada de obtener cabezas de mobs al derrotarlos con Botín.",
+            "Ausgewogene Mob-Kopf-Drops bei Spielerkills, erhöht durch Plünderung.",
+            "Chance equilibrada de drop de cabeças de mobs com bônus de Pilhagem.",
+            "Drop bilanciato di teste dei mob uccisi dal giocatore con bonus Saccheggio.",
+        ),
+        "long_desc": _d(
+            "Ajoute une table secondaire de drop de tête sur chaque mob tué par un joueur sans supprimer les loots d'origine. Les chances évoluent de 10 % à 35 % avec Butin III et 100 % sur les boss.",
+            "Adds a bonus head drop roll onto vanilla mob loot tables triggered only by player kills. Normal drops stay 100% intact while head rates scale from 10% up to 35% with Looting III.",
+            "Añade drops de cabezas al botín vanilla conservando el 100 % de los drops normales y escalando con Botín.",
+            "Ergänzt Vanilla-Loot-Tables um Mob-Köpfe bei vollem Erhalt normaler Drops.",
+            "Adiciona drops de cabeças mantendo 100% dos itens normais do jogo.",
+            "Aggiunge teste droppabili mantenendo intatti tutti i drop vanilla.",
+        ),
+        "features": _d(
+            ["10 % à 20 % de base selon le mob (100 % Bosses)", "Bonus Butin (Looting I–III) jusqu'à 35 %", "100 % des loots vanilla conservés"],
+            ["10% to 20% base chance by tier (100% Bosses)", "Looting I–III bonus up to 35%", "Preserves 100% of vanilla drops"],
+            ["10 % a 20 % base (100 % Jefes)", "Bonus Botín hasta 35 %", "100 % botín vanilla intacto"],
+            ["10 % bis 20 % Basis (100 % Bosse)", "Plünderung-Bonus bis 35 %", "Alle Vanilla-Drops erhalten"],
+            ["10% a 20% base (100% Chefes)", "Bônus Pilhagem até 35%", "100% dos drops preservados"],
+            ["10% – 20% base (100% Boss)", "Bonus Saccheggio fino al 35%", "Drop vanilla preservati"],
+        ),
+        "cmds": ["Automatic on player kill"],
+        "table": (
+            ["Category", "Base", "Looting I", "Looting II", "Looting III"],
+            [
+                ["Common Mobs (Zombie, Skeleton, Creeper, Cow, Pig, Sheep, Chicken...)", "10%", "13%", "16%", "19%"],
+                ["Medium Mobs (Blaze, Enderman, Cave Spider, Magma Cube, Piglin...)", "12%", "15%", "18%", "21%"],
+                ["Rare Passive / Neutral (Mooshroom, Ocelot, Villager, Witch)", "15%", "19%", "23%", "27%"],
+                ["Tough Mobs (Ghast, Iron Golem, Guardian)", "20%", "25%", "30%", "35%"],
+                ["Bosses (Ender Dragon, Wither)", "100%", "100%", "100%", "100%"],
+            ],
+        ),
     },
     {
-        "id": "ExtraMobEggDrops",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "drops",
-        "ns": "extramobeggdrops",
-        "desc": {
-            "fr": "Permet d'obtenir le véritable œuf de spawn officiel de n'importe quel mob du jeu avec un taux rare.",
-            "en": "Grants a rare chance to drop the official spawn egg for every mob in Minecraft when killed by a player.",
-            "es": "Añade una probabilidad rara de soltar el huevo generador oficial de cualquier mob.",
-            "de": "Gibt eine seltene Chance auf das offizielle Spawn-Ei jedes Mobs bei Spielerkills.",
-        },
-        "long_desc": {
-            "fr": "Obtenez les véritables œufs de spawn des 88 créatures du jeu avec des taux adaptés aux mobs passifs, hostiles et élites.",
-            "en": "ExtraMobEggDrops assigns official Minecraft Spawn Egg drops to all 88 supported mobs killed by a player, scaled with Looting.",
-            "es": "Obtén el huevo generador oficial de los 88 mobs del juego al derrotarlos.",
-            "de": "Erhalte offizielle Spawn-Eier aller 88 Mobs bei Spielerkills.",
-        },
-        "features": {
-            "fr": ["Couvre les 88 mobs ayant un œuf officiel", "12 % sur les animaux classiques (vache, poule, cochon, mouton)", "Boosté par l'enchantement Butin (Looting I–III)"],
-            "en": ["Covers all 88 mobs with official spawn eggs", "12% base chance on classic farm mobs (cow, chicken, pig, sheep)", "Boosted by Looting I–III enchantment"],
-            "es": ["Cubre los 88 mobs con huevo oficial", "12 % base en animales clásicos", "Aumenta con el encantamiento Botín"],
-            "de": ["Deckt alle 88 Mobs mit offiziellem Spawn-Ei ab", "12 % Basis bei Nutztieren", "Erhöht durch Plünderung"],
-        },
-        "cmds": ["Automatic on player kill (see probability table in README below)"],
+        "id": "ExtraMobEggDrops", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "drops",
+        "desc": _d(
+            "Permet d'obtenir l'œuf de spawn officiel de n'importe quel mob avec un taux rare.",
+            "Grants a rare chance to drop the official spawn egg for every mob on player kills.",
+            "Probabilidad rara de soltar el huevo generador oficial de cualquier mob.",
+            "Seltene Chance auf das offizielle Spawn-Ei jedes Mobs bei Spielerkills.",
+            "Chance rara de dropar o ovo oficial de qualquer mob ao derrotá-lo.",
+            "Rara probabilità di ottenere l'uovo generatore ufficiale di ogni mob.",
+        ),
+        "long_desc": _d(
+            "Couvre les 88 mobs disposant d'un œuf officiel : 12 % de base sur les animaux passifs classiques, 6 % sur les hostiles standards et 3 % sur les mobs élites.",
+            "Covers all 88 mobs with official Minecraft spawn eggs: 12% base chance on passive farm animals, 6% on standard hostiles, and 3% on rare/elite mobs, scaled by Looting.",
+            "Cubre los 88 mobs con huevo oficial con tasas equilibradas según la rareza y mejoradas con Botín.",
+            "Deckt alle 88 Mobs mit offiziellem Spawn-Ei ab, skaliert nach Seltenheit und Plünderung.",
+            "Cobre os 88 mobs com ovo oficial com taxas equilibradas e bônus de Pilhagem.",
+            "Copre tutti gli 88 mob con uovo ufficiale con probabilità bilanciate e bonus Saccheggio.",
+        ),
+        "features": _d(
+            ["Couvre les 88 mobs à œuf officiel", "12 % sur animaux de ferme (vache, poule, cochon...)", "Boosté par Butin (Looting I–III)"],
+            ["Covers all 88 official spawn egg mobs", "12% base on classic farm mobs", "Scaled with Looting I–III"],
+            ["Cubre 88 mobs con huevo", "12 % animales de granja", "Escala con Botín"],
+            ["Alle 88 Spawn-Ei-Mobs", "12 % Nutztiere", "Erhöht durch Plünderung"],
+            ["88 mobs cobertos", "12% animais clássicos", "Aumenta com Pilhagem"],
+            ["88 mob supportati", "12% animali comuni", "Scala con Saccheggio"],
+        ),
+        "cmds": ["Automatic on player kill"],
+        "table": (
+            ["Mob Tier", "Base", "Looting I", "Looting II", "Looting III"],
+            [
+                ["Classic Passive & Farm (Cow, Chicken, Pig, Sheep, Horse, Villager...)", "12%", "15%", "18%", "21%"],
+                ["Standard Hostile (Creeper, Zombie, Skeleton, Spider, Blaze, Enderman...)", "6%", "8%", "10%", "12%"],
+                ["Rare & Elite (Warden, Elder Guardian, Evoker, Ravager...)", "3%", "4%", "5%", "6%"],
+            ],
+        ),
     },
     {
-        "id": "ExtraPlayerHeadDrop",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "drops",
-        "ns": "extraplayerheaddrop",
-        "desc": {
-            "fr": "Fait tomber la tête du joueur vaincu avec son skin exact lors d'un combat PvP.",
-            "en": "Drops the defeated player's head with their exact skin during PvP combat.",
-            "es": "Suelta la cabeza del jugador derrotado con su skin en combate PvP.",
-            "de": "Lässt den Kopf des besiegten Spielers mit seinem Skin im PvP fallen.",
-        },
-        "long_desc": {
-            "fr": "Fait tomber la tête du joueur vaincu en PvP avec son skin live via minecraft:fill_player_head.",
-            "en": "Whenever one player defeats another, the victim drops a player head populated natively with their live Minecraft skin using minecraft:fill_player_head.",
-            "es": "Al derrotar a un jugador en PvP, deja caer su cabeza con su skin exacto.",
-            "de": "Bei jedem PvP-Kill droppt der besiegte Spieler seinen eigenen Spielerkopf mit aktuellem Skin.",
-        },
-        "features": {
-            "fr": ["Utilise minecraft:fill_player_head natif", "Déclenché uniquement sur kill par joueur", "Activable/désactivable à chaud"],
-            "en": ["Uses native minecraft:fill_player_head", "Triggers only on player kills", "Toggleable anytime"],
-            "es": ["Usa minecraft:fill_player_head nativo", "Solo al matar un jugador", "Activable/desactivable"],
-            "de": ["Nutzt natives minecraft:fill_player_head", "Nur bei Spielerkills", "Jederzeit umschaltbar"],
-        },
+        "id": "ExtraPlayerHeadDrop", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "drops",
+        "desc": _d(
+            "Fait tomber la tête du joueur vaincu avec son skin exact lors d'un combat PvP.",
+            "Drops the defeated player's head with their live skin during PvP combat.",
+            "Suelta la cabeza del jugador derrotado con su skin exacto en PvP.",
+            "Lässt den Kopf besiegter Spieler samt aktuellem Skin im PvP fallen.",
+            "Dropa a cabeça do jogador derrotado com sua skin no PvP.",
+            "Fa cadere la testa del giocatore sconfitto con la sua skin in PvP.",
+        ),
+        "long_desc": _d(
+            "Utilise minecraft:fill_player_head natif pour générer la tête exacte de la victime après chaque élimination PvP.",
+            "Uses native minecraft:fill_player_head to reward every PvP elimination with the defeated player's live skin trophy.",
+            "Usa minecraft:fill_player_head nativo al vencer a otro jugador en combate.",
+            "Nutzt natives minecraft:fill_player_head für echte Spielerkopf-Trophäen.",
+            "Usa minecraft:fill_player_head nativo em eliminações PvP.",
+            "Usa minecraft:fill_player_head nativo ad ogni uccisione PvP.",
+        ),
+        "features": _d(
+            ["Skin exacte du joueur via fonction native", "Déclenché uniquement sur kill joueur", "Activé/désactivable à chaud"],
+            ["Live player skin via native function", "Player kills only", "Hot toggleable anytime"],
+            ["Skin real del jugador", "Solo en bajas PvP", "Activable en caliente"],
+            ["Echter Spieler-Skin", "Nur bei Spielerkills", "Jederzeit umschaltbar"],
+            ["Skin exata do jogador", "Apenas em PvP", "Alternável via comando"],
+            ["Skin reale del giocatore", "Solo uccisioni PvP", "Attivabile al volo"],
+        ),
         "cmds": ["/function extraplayerheaddrop:disable", "/function extraplayerheaddrop:enable", "/function extraplayerheaddrop:status"],
     },
     {
-        "id": "ExtraOldPvP",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "combat",
-        "ns": "extraoldpvp",
-        "desc": {
-            "fr": "Restaure le PvP spam-click façon Minecraft 1.8 en supprimant le cooldown d'attaque.",
-            "en": "Restores 1.8-style spam-click PvP by removing the attack cooldown.",
-            "es": "Restaura el PvP estilo 1.8 sin enfriamiento de ataque.",
-            "de": "Stellt das 1.8-Spam-Click-PvP ohne Angriffs-Cooldown wieder her.",
-        },
-        "long_desc": {
-            "fr": "Restaure la vitesse d'attaque instantanée façon 1.8 en réglant attack_speed à 1024 et remet 4.0 à la désactivation.",
-            "en": "Bring back classic 1.8 spam-click combat by removing weapon swing cooldowns, cleanly restoring vanilla 4.0 speed when disabled.",
-            "es": "Recupera el combate PvP 1.8 eliminando el cooldown de armas.",
-            "de": "Bringt 1.8-PvP ohne Angriffs-Cooldown zurück.",
-        },
-        "features": {
-            "fr": ["Vitesse d'attaque réglée à 1024", "Restaure 4.0 automatiquement à la désactivation", "Compatible 1.16 à 26.2+"],
-            "en": ["Sets attack speed to 1024", "Cleanly restores 4.0 when disabled", "Compatible with 1.16 to 26.2+"],
-            "es": ["Velocidad de ataque a 1024", "Restaura 4.0 al desactivar", "Compatible 1.16 a 26.2+"],
-            "de": ["Angriffsgeschwindigkeit auf 1024", "Setzt beim Deaktivieren auf 4.0 zurück", "Kompatibel 1.16 bis 26.2+"],
-        },
+        "id": "ExtraOldPvP", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "combat",
+        "desc": _d(
+            "Restaure le PvP spam-click façon Minecraft 1.8 en supprimant le cooldown d'attaque.",
+            "Restores 1.8-style spam-click PvP by removing the weapon attack cooldown.",
+            "Restaura el PvP estilo 1.8 sin enfriamiento de ataque.",
+            "Stellt das 1.8-Spam-Click-PvP ohne Angriffs-Cooldown wieder her.",
+            "Restaura o PvP spam-click 1.8 removendo o tempo de recarga.",
+            "Ripristina il PvP spam-click 1.8 rimuovendo il cooldown d'attacco.",
+        ),
+        "long_desc": _d(
+            "Règle l'attribut attack_speed à 1024 pour retrouver la vitesse de frappe 1.8 sur toutes les versions modernes, et remet 4.0 proprement lors de la désactivation.",
+            "Raises player attack_speed to 1024 to eliminate swing cooldown on modern versions, restoring vanilla 4.0 immediately if disabled.",
+            "Elimina el cooldown de ataque ajustando attack_speed a 1024 y restaura 4.0 al desactivar.",
+            "Setzt attack_speed auf 1024 für 1.8-Kampfgefühl und stellt beim Deaktivieren 4.0 wieder her.",
+            "Define attack_speed em 1024 para PvP clássico e restaura 4.0 ao desativar.",
+            "Imposta attack_speed a 1024 eliminando il ritardo di colpo e ripristina 4.0 se disattivato.",
+        ),
+        "features": _d(
+            ["Suppression totale du cooldown d'arme", "Restauration propre à 4.0 sur disable", "Compatible 1.16 à 26.2+"],
+            ["Removes weapon cooldown cleanly", "Restores vanilla 4.0 on disable", "Works across 1.16 – 26.2+"],
+            ["Sin cooldown de armas", "Restaura 4.0 al desactivar", "Compatible 1.16 – 26.2+"],
+            ["Kein Angriffs-Cooldown", "Setzt auf 4.0 zurück", "Kompatibel 1.16 – 26.2+"],
+            ["Sem cooldown de ataque", "Restaura 4.0 ao desativar", "Compatível 1.16 – 26.2+"],
+            ["Nessun cooldown d'arma", "Ripristina 4.0 su disattivazione", "Compatibile 1.16 – 26.2+"],
+        ),
         "cmds": ["/function extraoldpvp:disable", "/function extraoldpvp:enable", "/function extraoldpvp:status"],
     },
     {
-        "id": "ExtraMobHealthBar",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "combat",
-        "ns": "extramobhealthbar",
-        "desc": {
-            "fr": "Affiche des cœurs ❤ au-dessus des mobs frappés puis restaure leur nom normal après 5 secondes.",
-            "en": "Displays heart emojis ❤ above damaged mobs and restores normal nametags after 5 seconds.",
-            "es": "Muestra corazones ❤ sobre los mobs golpeados y desaparece tras 5 segundos.",
-            "de": "Zeigt Herz-Emojis ❤ über getroffenen Mobs und blendet sie nach 5 Sekunden aus.",
-        },
-        "long_desc": {
-            "fr": "Affiche la vie des créatures avec des cœurs colorés ❤ lorsqu'elles sont frappées et disparaît au bout de 5 secondes.",
-            "en": "Displays colored heart symbols ❤ above damaged mobs and hides automatically after 5 seconds without overwriting named pets.",
-            "es": "Visualiza corazones ❤ sobre enemigos golpeados durante 5 segundos.",
-            "de": "Zeigt Herz-Symbole ❤ über getroffenen Mobs für 5 Sekunden an.",
-        },
-        "features": {
-            "fr": ["Affichage en cœurs ❤ selon la vie restante", "Ne modifie pas les animaux déjà renommés", "Disparition automatique après 5 secondes"],
-            "en": ["Heart emojis ❤ matching remaining HP", "Never overwrites player-named pets", "Auto-hides after 5 seconds out of combat"],
-            "es": ["Corazones ❤ según la vida restante", "Respeta mascotas con etiqueta", "Se oculta tras 5 segundos"],
-            "de": ["Herz-Emojis ❤ passend zu LP", "Überschreibt keine benannten Haustiere", "Blendet nach 5 Sekunden aus"],
-        },
+        "id": "ExtraMobHealthBar", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "combat",
+        "desc": _d(
+            "Affiche des cœurs ❤ au-dessus des mobs frappés puis restaure leur état normal après 5 secondes.",
+            "Displays dynamic heart emojis ❤ above damaged mobs and hides cleanly after 5 seconds.",
+            "Muestra corazones ❤ sobre los mobs golpeados durante 5 segundos.",
+            "Zeigt Herz-Emojis ❤ über getroffenen Mobs für 5 Sekunden an.",
+            "Exibe corações ❤ acima de mobs atingidos por 5 segundos.",
+            "Mostra cuori ❤ sopra i mob colpiti per 5 secondi.",
+        ),
+        "long_desc": _d(
+            "Affiche une barre de cœurs ❤ colorés au-dessus des créatures en combat sans jamais modifier vos animaux déjà nommés par étiquette.",
+            "Renders dynamic heart symbols ❤ above struck enemies while never overwriting custom-named pets, disappearing cleanly 5 seconds after combat.",
+            "Muestra corazones ❤ dinámicos al golpear mobs sin alterar mascotas con etiqueta.",
+            "Zeigt farbige Herz-Symbole ❤ über Gegnern im Kampf, ohne benannte Haustiere zu verändern.",
+            "Mostra corações ❤ dinâmicos em combate sem sobrescrever animais nomeados.",
+            "Mostra cuori ❤ colorati sui nemici colpiti senza alterare animali già rinominati.",
+        ),
+        "features": _d(
+            ["Cœurs ❤ reflétant la vie restante", "Respecte les animaux déjà renommés", "Disparition auto après 5 secondes"],
+            ["Hearts ❤ matching remaining HP", "Preserves named pets", "Auto-hides after 5 seconds"],
+            ["Corazones ❤ según la vida", "Respeta mascotas con nombre", "Ocultación tras 5 s"],
+            ["Herz-Emojis ❤ nach HP", "Schützt benannte Tiere", "Blendet nach 5 s aus"],
+            ["Corações ❤ conforme a vida", "Preserva pets nomeados", "Oculta após 5 s"],
+            ["Cuori ❤ in base agli HP", "Rispetta animali rinominati", "Scompare dopo 5 s"],
+        ),
         "cmds": ["/function extramobhealthbar:disable", "/function extramobhealthbar:enable", "/function extramobhealthbar:status"],
     },
     {
-        "id": "ExtraDeathBan",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "combat",
-        "ns": "extradeathban",
-        "desc": {
-            "fr": "Verrouille les joueurs morts pendant 30 min (configurable) en Spectateur sur leur bloc de mort avec Title.",
-            "en": "Locks dead players in Spectator on their death block for 30 min (configurable) with a live countdown title.",
-            "es": "Bloquea a los jugadores muertos en Espectador en su bloque de muerte con cuenta regresiva.",
-            "de": "Sperrt gestorbene Spieler im Zuschauermodus am Todesblock mit Countdown-Title.",
-        },
-        "long_desc": {
-            "fr": "Verrouille temporairement le joueur décédé en mode Spectateur à son point de mort avec un Title compte à rebours propre (30 min par défaut).",
-            "en": "Locks dead players in Spectator mode on their exact death block and displays a live countdown title (MM:SS) with configurable 5m / 10m / 30m presets.",
-            "es": "Bloquea en modo Espectador en el punto exacto de muerte con contador en pantalla.",
-            "de": "Fixiert gestorbene Spieler im Zuschauermodus am Todesblock mit MM:SS-Countdown.",
-        },
-        "features": {
-            "fr": ["Title propre avec minutes et secondes restantes", "Position verrouillée sur le bloc exact de la mort", "Durée configurable (5m, 10m, 30m) et déban rapide"],
-            "en": ["Clean title showing remaining MM:SS", "Locked in Spectator on exact death block", "Configurable duration (5m, 10m, 30m) & instant unban"],
-            "es": ["Título limpio con tiempo restante", "Bloqueado en Espectador en el punto de muerte", "Duración configurable (5m, 10m, 30m)"],
-            "de": ["Sauberer Title mit Restzeit MM:SS", "Am Todesblock fixiert", "Konfigurierbare Dauer (5m, 10m, 30m)"],
-        },
+        "id": "ExtraDeathBan", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "combat",
+        "desc": _d(
+            "Verrouille les joueurs morts 30 min (configurable) en Spectateur sur leur bloc de mort avec Title.",
+            "Locks dead players in Spectator on their death block with a live MM:SS countdown title.",
+            "Bloquea a jugadores muertos en Espectador sobre su bloque de muerte con contador.",
+            "Sperrt gestorbene Spieler im Zuschauermodus am Todesblock mit Countdown-Title.",
+            "Prende jogadores mortos em Espectador no bloco da morte com contagem regressiva.",
+            "Blocca i giocatori morti in Spettatore sul punto esatto di morte con timer a schermo.",
+        ),
+        "long_desc": _d(
+            "Passe les joueurs décédés en Spectateur bloqués exactement à leur point de mort avec un Title minutes:secondes clair (30m par défaut, presets 5m/10m/30m + déban admin).",
+            "Locks defeated players in Spectator mode right on their exact death coordinates with a clean MM:SS Title timer and instant admin unban commands.",
+            "Inmoviliza al jugador fallecido en modo Espectador con cuenta regresiva visible y ajustes rápidos.",
+            "Fixiert tote Spieler im Zuschauermodus am Todespunkt inklusive MM:SS-Timer und Admin-Befehlen.",
+            "Mantém jogadores mortos em Espectador no local exato com timer MM:SS na tela.",
+            "Blocca in modalità Spettatore alle coordinate di morte con Title MM:SS e comandi admin.",
+        ),
+        "features": _d(
+            ["Title MM:SS en temps réel", "Position figée au bloc exact de mort", "Presets 5m / 10m / 30m + unban_all"],
+            ["Clean live MM:SS countdown title", "Locked at exact death block", "5m / 10m / 30m presets + unban_all"],
+            ["Título MM:SS en vivo", "Fijo en el punto de muerte", "Presets 5m / 10m / 30m"],
+            ["Sauberer MM:SS-Countdown", "Am Todesblock fixiert", "Presets 5m / 10m / 30m"],
+            ["Timer MM:SS na tela", "Fixado no bloco de morte", "Presets 5m / 10m / 30m"],
+            ["Timer MM:SS a schermo", "Bloccato sul punto di morte", "Preset 5m / 10m / 30m"],
+        ),
         "cmds": ["/function extradeathban:set_30m", "/function extradeathban:set_10m", "/function extradeathban:set_5m", "/function extradeathban:unban_all"],
     },
     {
-        "id": "ExtraMultitool",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "utility",
-        "ns": "extramultitool",
-        "desc": {
-            "fr": "OmniTool coloré (Pierre à Netherite) qui s'adapte en Pioche, Hache, Pelle, Houe ou Épée avec enchants conservés.",
-            "en": "Colored OmniTool (Stone to Netherite) that auto-switches to Pickaxe, Axe, Shovel, Hoe, or Sword keeping enchants.",
-            "es": "OmniTool que cambia automáticamente entre Pico, Hacha, Pala, Azada y Espada conservando encantamientos.",
-            "de": "OmniTool, das automatisch zwischen Spitzhacke, Axt, Schaufel, Hacke und Schwert wechselt.",
-        },
-        "long_desc": {
-            "fr": "Outil intelligent tout-en-un s'adaptant au bloc visé (Pioche, Hache, Pelle, Houe) ou aux mobs (Épée) en gardant 100 % des enchantements et durabilité.",
-            "en": "Smart all-in-one OmniTool (Stone to Netherite) transforming into Axe, Shovel, Hoe, Sword, or Pickaxe fallback while preserving durability and enchantments.",
-            "es": "Herramienta inteligente todo-en-uno conservando encantamientos y durabilidad.",
-            "de": "Intelligentes All-in-One-Werkzeug mit vollem Erhalt von Verzauberungen und Haltbarkeit.",
-        },
-        "features": {
-            "fr": ["Passe en Hache sur bois, Pelle sur terre, Épée sur mobs", "Fallback automatique sur Pioche pour tous les autres blocs", "Conserve 100 % de la durabilité et des enchantements"],
-            "en": ["Switches to Axe on wood, Shovel on dirt, Sword on mobs", "Pickaxe fallback on other blocks", "Preserves 100% durability and enchantments"],
-            "es": ["Cambia a Hacha en madera, Pala en tierra y Espada en mobs", "Vuelve a Pico en bloques desconocidos", "Conserva durabilidad y encantamientos"],
-            "de": ["Wechselt zu Axt, Schaufel, Hacke oder Schwert", "Spitzhacken-Fallback bei anderen Blöcken", "Behält Haltbarkeit und Verzauberungen"],
-        },
+        "id": "ExtraMultitool", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "utility",
+        "desc": _d(
+            "OmniTool (Pierre à Netherite) qui s'adapte en Pioche, Hache, Pelle, Houe ou Épée en gardant les enchants.",
+            "Adaptive OmniTool (Stone to Netherite) switching cleanly between Pickaxe, Axe, Shovel, Hoe & Sword keeping enchants.",
+            "OmniTool inteligente que cambia entre Pico, Hacha, Pala, Azada y Espada manteniendo encantamientos.",
+            "Adaptives OmniTool wechselt automatisch zwischen Werkzeugen und Schwert samt Verzauberungen.",
+            "OmniTool adaptável que alterna entre ferramentas e espada preservando encantamentos.",
+            "OmniTool intelligente che cambia strumento in base al bersaglio mantenendo incantesimi.",
+        ),
+        "long_desc": _d(
+            "Un seul outil coloré avec lore dédié : passe en Hache sur le bois, Pelle sur terre/sable, Houe sur feuilles/cultures, Épée sur les mobs et Pioche par défaut tout en conservant 100 % des enchantements et de la durabilité.",
+            "One colored OmniTool available in Stone, Iron, Diamond, and Netherite tiers: automatically morphs for wood, dirt, leaves, combat, or stone while preserving 100% of durability and enchantments.",
+            "Herramienta única en 4 niveles que se adapta al objetivo conservando durabilidad y encantamientos.",
+            "Ein Werkzeug in 4 Stufen (Stein bis Netherit), das Haltbarkeit und Verzauberungen beim Wechsel behält.",
+            "Ferramenta única em 4 materiais mantendo 100% dos encantamentos e durabilidade.",
+            "Strumento unico in 4 materiali che conserva il 100% di durabilità e incantesimi.",
+        ),
+        "features": _d(
+            ["Adaptation instantanée bloc & mob", "Conservation 100 % enchants et durabilité", "4 tiers : Pierre, Fer, Diamant, Netherite"],
+            ["Instant block & mob adaptation", "100% enchants & durability kept", "Stone, Iron, Diamond & Netherite"],
+            ["Adaptación al instante", "Conserva enchants y durabilidad", "4 niveles de material"],
+            ["Sofortige Anpassung", "Behält Verzauberung & Haltbarkeit", "4 Materialstufen"],
+            ["Adaptação instantânea", "Mantém encantamentos e durabilidade", "4 níveis de material"],
+            ["Adattamento istantaneo", "Conserva incantesimi e durabilità", "4 livelli di materiale"],
+        ),
         "cmds": ["/function extramultitool:give_stone", "/function extramultitool:give_iron", "/function extramultitool:give_diamond", "/function extramultitool:give_netherite"],
     },
     {
-        "id": "ExtraEnderPocket",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "utility",
-        "ns": "extraenderpocket",
-        "desc": {
-            "fr": "Objet Ender Pocket non-posable pour ouvrir un stockage portable partout, y compris dans le Nether et l'End.",
-            "en": "Non-placeable Ender Pocket item to access portable storage anywhere, including the Nether and End.",
-            "es": "Objeto Ender Pocket no colocable para abrir almacenamiento portátil en cualquier dimensión.",
-            "de": "Nicht platzierbares Ender-Pocket-Item für mobilen Zugriff in Overworld, Nether und End.",
-        },
-        "long_desc": {
-            "fr": "Objet Ender Pocket non-posable permettant d'ouvrir un stockage portable d'un clic droit dans l'Overworld, le Nether et l'End.",
-            "en": "Non-placeable Ender Pocket item that opens portable Ender storage cleanly on right-click across the Overworld, Nether, and End.",
-            "es": "Item no colocable que abre almacenamiento portátil con clic derecho en cualquier dimensión.",
-            "de": "Nicht platzierbares Item für mobiles Ender-Inventar in jeder Dimension.",
-        },
-        "features": {
-            "fr": ["Impossible à poser comme bloc par erreur", "Fonctionne dans l'Overworld, le Nether et l'End", "Donnable instantanément par commande"],
-            "en": ["Cannot be placed as a block by accident", "Works across Overworld, Nether, and End", "Clean command distribution"],
-            "es": ["No se puede colocar como bloque por error", "Funciona en Overworld, Nether y End", "Fácil de entregar"],
-            "de": ["Kann nicht versehentlich platziert werden", "Funktioniert in Overworld, Nether und End", "Schnell per Befehl erhältlich"],
-        },
+        "id": "ExtraEnderPocket", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "utility",
+        "desc": _d(
+            "Objet Ender Pocket non-posable pour ouvrir un stockage portable partout, y compris Nether et End.",
+            "Non-placeable Ender Pocket item opening portable storage anywhere, including Nether & End.",
+            "Objeto Ender Pocket no colocable para abrir almacenamiento portátil en cualquier dimensión.",
+            "Nicht platzierbares Ender-Pocket-Item für mobiles Inventar in jeder Dimension.",
+            "Item Ender Pocket não colocável para abrir baú portátil em qualquer dimensão.",
+            "Oggetto Ender Pocket non piazzabile per aprire spazio portatile in ogni dimensione.",
+        ),
+        "long_desc": _d(
+            "Contrairement aux coffres posables sujets aux bugs contre les murs, l'Ender Pocket est un item dédié impossible à poser par erreur et fonctionnel d'un clic droit partout.",
+            "Uses a custom non-placeable item so you never place accidental chest blocks in walls; right-click in the Overworld, Nether, or End to access portable storage cleanly.",
+            "Item personalizado imposible de colocar como bloque que abre inventario portátil con clic derecho.",
+            "Spezielles Item statt Block — Öffnen per Rechtsklick in Overworld, Nether und End ohne Fehlklick.",
+            "Item exclusivo impossível de colocar como bloco, acessível com clique direito em qualquer dimensão.",
+            "Oggetto dedicato impossibile da piazzare per errore, usabile con clic destro ovunque.",
+        ),
+        "features": _d(
+            ["Impossible à poser comme bloc", "Fonctionne Overworld, Nether et End", "Commande de give directe"],
+            ["Cannot be placed as a block", "Works in Overworld, Nether & End", "Direct give command"],
+            ["No colocable como bloque", "Todas las dimensiones", "Comando give directo"],
+            ["Kein versehentliches Platzieren", "Alle Dimensionen", "Direkter Give-Befehl"],
+            ["Não pode ser colocado", "Todas as dimensões", "Comando give direto"],
+            ["Non piazzabile come blocco", "Tutte le dimensioni", "Comando give diretto"],
+        ),
         "cmds": ["/function extraenderpocket:give", "/function extraenderpocket:disable", "/function extraenderpocket:enable"],
     },
     {
-        "id": "ExtraStackUnlocker",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "utility",
-        "ns": "extrastackunlocker",
-        "desc": {
-            "fr": "Débloque la taille des stacks jusqu'à 64 ou 99 (perles d'ender, potions, livres enchantés, totems, etc.).",
-            "en": "Unlocks stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books, Totems, and more.",
-            "es": "Desbloquea el tamaño de stack hasta 64 o 99 para perlas, pociones, libros encantados y tótems.",
-            "de": "Erhöht Stack-Größen auf bis zu 64 oder 99 für Enderperlen, Tränke, verzauberte Bücher und Totems.",
-        },
-        "long_desc": {
-            "fr": "Augmente la taille des stacks des perles d'ender, potions, livres enchantés et totems à 64 ou 99 avec commandes de réglage rapide.",
-            "en": "Automatically unlocks max stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books, Totems, and Buckets.",
-            "es": "Aumenta el tamaño máximo de stack a 64 o 99 para perlas, pociones, libros y tótems.",
-            "de": "Erhöht Stack-Limits für Enderperlen, Tränke, Bücher und Totems auf 64 oder 99.",
-        },
-        "features": {
-            "fr": ["Presets rapides : 16, 64 ou 99 (max vanilla 1.20.5+)", "Appliqué automatiquement dans l'inventaire", "Fonctionne sur Ender Pearls, Potions, Totems, Seaux..."],
-            "en": ["Quick presets: 16, 64, or 99 (1.20.5+ vanilla cap)", "Automatically applied in hotbar & offhand", "Works on Ender Pearls, Potions, Totems, Buckets..."],
-            "es": ["Modos rápidos: 16, 64 o 99", "Se aplica automáticamente al inventario", "Funciona con perlas, pociones, tótems..."],
-            "de": ["Presets: 16, 64 oder 99", "Automatisch im Inventar angewendet", "Für Enderperlen, Tränke, Totems, Eimer..."],
-        },
+        "id": "ExtraStackUnlocker", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "utility",
+        "desc": _d(
+            "Débloque les stacks jusqu'à 64 ou 99 pour perles d'ender, potions, livres enchantés, totems, etc.",
+            "Unlocks stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books & Totems.",
+            "Desbloquea stacks hasta 64 o 99 para perlas, pociones, libros encantados y tótems.",
+            "Erhöht Stack-Größen auf 64 oder 99 für Enderperlen, Tränke, Bücher und Totems.",
+            "Desbloqueia stacks até 64 ou 99 para pérolas, poções, livros encantados e totens.",
+            "Sblocca stack fino a 64 o 99 per perle dell'End, pozioni, libri incantati e totem.",
+        ),
+        "long_desc": _d(
+            "Relève automatiquement la limite des items limités à 1 ou 16 (perles, boules de neige, potions, livres, totems, seaux) avec presets instantanés 16 / 64 / 99.",
+            "Automatically unlocks vanilla stack limits (Ender Pearls, Snowballs, Potions, Books, Totems, Buckets) up to 64 or 99 with live preset commands.",
+            "Amplía los stacks en tu inventario a 64 o 99 con comandos instantáneos.",
+            "Hebt Vanilla-Stack-Limits automatisch auf 64 oder 99 an.",
+            "Amplia o tamanho máximo de itens empilháveis com comandos rápidos.",
+            "Espande i limiti degli oggetti non impilabili fino a 64 o 99 in tempo reale.",
+        ),
+        "features": _d(
+            ["Presets rapides : 16, 64 ou 99", "Appliqué automatiquement dans l'inventaire", "Perles, potions, livres enchantés, totems..."],
+            ["Quick presets: 16, 64, or 99", "Applied automatically in inventory", "Pearls, Potions, Books, Totems..."],
+            ["Modos 16, 64 o 99", "Aplicación automática", "Perlas, pociones, libros, tótems..."],
+            ["Presets 16, 64 oder 99", "Automatisch angewendet", "Perlen, Tränke, Bücher, Totems..."],
+            ["Predefinições 16, 64 ou 99", "Aplicado no inventário", "Pérolas, poções, livros, totens..."],
+            ["Preset 16, 64 o 99", "Applicazione automatica", "Perle, pozioni, libri, totem..."],
+        ),
         "cmds": ["/function extrastackunlocker:set_64", "/function extrastackunlocker:set_99", "/function extrastackunlocker:set_16"],
     },
     {
-        "id": "ExtraMineableSpawner",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "utility",
-        "ns": "extramineablespawner",
-        "desc": {
-            "fr": "Permet de miner les spawners de monstres et de les récupérer tout en conservant le mob à l'intérieur.",
-            "en": "Allows mining Monster Spawners and keeping their mob type when placed back down.",
-            "es": "Permite picar spawners conservando el tipo de mob al volver a colocarlos.",
-            "de": "Ermöglicht das Abbauen von Spawnern unter Beibehaltung des Mob-Typs.",
-        },
-        "long_desc": {
-            "fr": "Récupérez les spawners à la pioche en conservant fidèlement le type de mob généré lors de la repose.",
-            "en": "Mine Monster Spawners with a pickaxe while preserving their exact SpawnData mob type when placed back down.",
-            "es": "Recoge spawners con tu pico conservando el mob exacto que generaban.",
-            "de": "Baue Monster-Spawner mit der Spitzhacke ab und behalte den exakten Mob-Typ bei.",
-        },
-        "features": {
-            "fr": ["Conserve les données SpawnData du mob", "Fonctionne proprement à la pioche", "Compatible 1.16 à 26.2+"],
-            "en": ["Preserves mob SpawnData / block entity data", "Works cleanly with pickaxes", "Supports 1.16 through 26.2+"],
-            "es": ["Conserva los datos del mob", "Funciona con picos", "Compatible 1.16 a 26.2+"],
-            "de": ["Behält Mob-Daten beim Abbau bei", "Funktioniert mit Spitzhacken", "Unterstützt 1.16 bis 26.2+"],
-        },
+        "id": "ExtraMineableSpawner", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "utility",
+        "desc": _d(
+            "Permet de miner les spawners à la pioche en conservant le type de mob.",
+            "Allows mining Monster Spawners while keeping their exact mob type when placed back.",
+            "Permite picar spawners conservando el tipo de mob al recolocarlos.",
+            "Ermöglicht das Abbauen von Spawnern unter Beibehaltung des Mob-Typs.",
+            "Permite minerar spawners preservando o mob interno.",
+            "Permette di scavare gli spawner conservando il tipo di mob.",
+        ),
+        "long_desc": _d(
+            "Récupérez les spawners de donjons à la pioche tout en sauvegardant les données SpawnData du mob afin de les reposer dans votre base.",
+            "Mine dungeon spawners with any pickaxe while preserving their SpawnData entity tag so they spawn the exact same creature when placed elsewhere.",
+            "Recoge spawners de mazmorras con tu pico conservando el mob exacto.",
+            "Baue Spawner mit der Spitzhacke ab und behalte exakt denselben Mob beim Platzieren.",
+            "Recolha spawners com picareta mantendo a criatura exata ao reposicionar.",
+            "Estrai gli spawner dei dungeon mantenendo intatta la creatura generata.",
+        ),
+        "features": _d(
+            ["Conserve les données SpawnData du mob", "Compatible toute pioche", "Support 1.16 – 26.2+"],
+            ["Preserves mob SpawnData", "Pickaxe compatible", "Supports 1.16 – 26.2+"],
+            ["Conserva datos del mob", "Compatible con picos", "Soporte 1.16 – 26.2+"],
+            ["Behält Mob-Daten", "Spitzhacken-kompatibel", "Support 1.16 – 26.2+"],
+            ["Preserva dados do mob", "Funciona com picaretas", "Suporte 1.16 – 26.2+"],
+            ["Conserva dati del mob", "Compatibile con picconi", "Supporto 1.16 – 26.2+"],
+        ),
         "cmds": ["/function extramineablespawner:disable", "/function extramineablespawner:enable", "/function extramineablespawner:status"],
     },
     {
-        "id": "ExtraSleepAnytime",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "survival",
-        "ns": "extrasleepanytime",
-        "desc": {
-            "fr": "Cliquez sur un lit à tout moment (même en plein jour) pour passer directement une journée complète.",
-            "en": "Click a bed at any time (even during the day) to skip a full Minecraft day (+24000 ticks) and clear weather.",
-            "es": "Haz clic en una cama a cualquier hora (incluso de día) para avanzar un día completo.",
-            "de": "Klicke jederzeit auf ein Bett (auch tagsüber), um einen ganzen Tag (+24000 Ticks) zu überspringen.",
-        },
-        "long_desc": {
-            "fr": "Passez directement une journée complète (+24 000 ticks) et dégagez la météo en cliquant sur un lit à n'importe quelle heure.",
-            "en": "Clicking any bed—even during broad daylight—immediately advances +24,000 ticks and clears rain and thunderstorms.",
-            "es": "Avanza un día completo y despeja la lluvia con solo hacer clic en una cama a cualquier hora.",
-            "de": "Überspringe per Bettklick zu jeder Tageszeit einen ganzen Tag inklusive Wetterklärung.",
-        },
-        "features": {
-            "fr": ["Passe +24000 ticks même en plein jour", "Dégage automatiquement la pluie et les orages", "Règle playersSleepingPercentage à 0"],
-            "en": ["Advances +24000 ticks even during daytime", "Automatically clears rain and thunderstorms", "Sets playersSleepingPercentage to 0"],
-            "es": ["Avanza +24000 ticks incluso de día", "Despeja lluvia y tormentas", "Configura playersSleepingPercentage en 0"],
-            "de": ["Überspringt +24000 Ticks auch am Tag", "Klärt Regen und Gewitter", "Setzt playersSleepingPercentage auf 0"],
-        },
+        "id": "ExtraSleepAnytime", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "survival",
+        "desc": _d(
+            "Cliquez sur un lit à tout moment (même en plein jour) pour passer directement une journée.",
+            "Click a bed anytime (even in daytime) to skip a full day (+24000 ticks) and clear weather.",
+            "Haz clic en una cama a cualquier hora (incluso de día) para avanzar un día.",
+            "Klicke jederzeit auf ein Bett (auch tagsüber), um einen ganzen Tag zu überspringen.",
+            "Clique na cama a qualquer hora (mesmo de dia) para avançar um dia inteiro.",
+            "Clicca su un letto in qualsiasi momento (anche di giorno) per saltare un giorno.",
+        ),
+        "long_desc": _d(
+            "Passe instantanément +24 000 ticks et nettoie la pluie dès que vous cliquez sur un lit, de jour comme de nuit.",
+            "Advances the world clock by +24,000 ticks and clears storms immediately whenever you interact with a bed—even at noon.",
+            "Avanza +24000 ticks y despeja el clima al usar una cama en cualquier momento.",
+            "Überspringt sofort +24000 Ticks und klärt das Wetter bei jedem Bettklick.",
+            "Avança +24000 ticks e limpa o tempo ao clicar em uma cama a qualquer hora.",
+            "Avanza di +24000 tick e schiarisce il cielo ad ogni clic sul letto.",
+        ),
+        "features": _d(
+            ["Passe +24000 ticks même de jour", "Dégage pluie et orages", "Règle playersSleepingPercentage à 0"],
+            ["Advances +24000 ticks even in daytime", "Clears rain and storms", "Sets playersSleepingPercentage to 0"],
+            ["Avanza +24000 ticks de día", "Despeja tormentas", "playersSleepingPercentage en 0"],
+            ["+24000 Ticks auch am Tag", "Klärt Regen", "playersSleepingPercentage = 0"],
+            ["Avança +24000 ticks de dia", "Limpa chuva", "playersSleepingPercentage = 0"],
+            ["+24000 tick anche di giorno", "Pulisce pioggia", "playersSleepingPercentage a 0"],
+        ),
         "cmds": ["/function extrasleepanytime:disable", "/function extrasleepanytime:enable", "/function extrasleepanytime:status"],
     },
     {
-        "id": "ExtraNoLocateBar",
-        "type": "datapack",
-        "versions": ["v26", "v20"],
-        "cat": "survival",
-        "ns": "extranolocatebar",
-        "desc": {
-            "fr": "Désactive automatiquement la Locator Bar multijoueur ajoutée en Minecraft 1.21.6+.",
-            "en": "Automatically disables the 1.21.6+ multiplayer Locator Bar by default.",
-            "es": "Desactiva automáticamente la barra localizadora multijugador de la 1.21.6+.",
-            "de": "Deaktiviert standardmäßig die Multiplayer-Locator-Bar ab Version 1.21.6+.",
-        },
-        "long_desc": {
-            "fr": "Désactive la Locator Bar multijoueur 1.21.6+ par défaut pour protéger l'emplacement des joueurs sur serveur.",
-            "en": "Automatically disables the 1.21.6+ multiplayer Locator Bar gamerule by default, supporting both locatorBar and locator_bar.",
-            "es": "Desactiva la barra localizadora multijugador desde 1.21.6+ por defecto.",
-            "de": "Deaktiviert die Multiplayer-Locator-Bar ab 1.21.6+ standardmäßig.",
-        },
-        "features": {
-            "fr": ["Gère locatorBar et locator_bar automatiquement", "Idéal pour serveurs PvP / UHC / Survie secrète", "Réactivable à tout moment par commande"],
-            "en": ["Handles both locatorBar and locator_bar gamerules", "Great for PvP, UHC, and hidden-base SMPs", "Re-enable anytime via command"],
-            "es": ["Compatible con locatorBar y locator_bar", "Ideal para servidores PvP", "Reversible en cualquier momento"],
-            "de": ["Unterstützt locatorBar und locator_bar", "Ideal für PvP-Server", "Jederzeit wieder aktivierbar"],
-        },
+        "id": "ExtraNoLocateBar", "type": "datapack", "edition": "java", "vmin": 6, "vmax": 7, "cat": "survival",
+        "desc": _d(
+            "Désactive automatiquement la Locator Bar multijoueur ajoutée en 1.21.6+.",
+            "Automatically disables the 1.21.6+ multiplayer Locator Bar gamerule by default.",
+            "Desactiva automáticamente la Locator Bar multijugador de la 1.21.6+.",
+            "Deaktiviert standardmäßig die Multiplayer-Locator-Bar ab Version 1.21.6+.",
+            "Desativa automaticamente a Locator Bar multijogador a partir da 1.21.6+.",
+            "Disattiva automaticamente la Locator Bar multigiocatore dalla 1.21.6+.",
+        ),
+        "long_desc": _d(
+            "Désactive locatorBar / locator_bar dès le démarrage pour garder les bases et positions privées sur serveurs Survie, PvP et UHC.",
+            "Automatically turns off both locatorBar and locator_bar gamerules on startup to keep secret bases hidden in SMPs and UHC matches.",
+            "Desactiva locatorBar y locator_bar automáticamente para proteger ubicaciones secretas.",
+            "Schaltet locatorBar / locator_bar automatisch ab für geheime Basen im Multiplayer.",
+            "Desliga locatorBar e locator_bar no início para proteger bases secretas.",
+            "Spegne automaticamente locatorBar e locator_bar all'avvio per server privati o PvP.",
+        ),
+        "features": _d(
+            ["Gère locatorBar et locator_bar", "Idéal PvP / UHC / Survie secrète", "Réactivable par commande"],
+            ["Handles locatorBar & locator_bar", "Built for PvP, UHC & SMP", "Toggleable via command"],
+            ["Compatible locatorBar / locator_bar", "Ideal PvP / UHC", "Reversible"],
+            ["Unterstützt locatorBar & locator_bar", "Für PvP / UHC", "Umschaltbar"],
+            ["Suporta locatorBar e locator_bar", "Ideal PvP / UHC", "Reversível"],
+            ["Supporta locatorBar e locator_bar", "Ideale PvP / UHC", "Attivabile via comando"],
+        ),
         "cmds": ["/function extranolocatebar:disable", "/function extranolocatebar:enable", "/function extranolocatebar:status"],
     },
     {
-        "id": "ExtraWorldHeight",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "world",
-        "ns": "extraworldheight",
-        "desc": {
-            "fr": "Étend la hauteur de construction de Y=-2032 à Y=+2031 (4064 blocs) avec portée de pose configurable.",
-            "en": "Expands Overworld build height from Y=-2032 to Y=+2031 (4064 blocks) with configurable block reach.",
-            "es": "Expande el límite de construcción de Y=-2032 a Y=+2031 (4064 bloques) y añade alcance configurable.",
-            "de": "Erweitert die Bauhöhe von Y=-2032 bis Y=+2031 (4064 Blöcke) mit einstellbarer Reichweite.",
-        },
-        "long_desc": {
-            "fr": "Débloque la hauteur maximale des mondes Overworld de Y=-2032 à Y=+2031 avec commandes d'extension de portée (8, 12, 20 blocs).",
-            "en": "Expands Overworld build height to vanilla datapack limits (Y=-2032 to Y=+2031) plus configurable reach commands (8, 12, 20 blocks).",
-            "es": "Amplía los límites de construcción hasta Y=-2032 a Y=+2031 con alcance configurable.",
-            "de": "Erweitert die Overworld-Bauhöhe auf Y=-2032 bis +2031 inklusive Baureichweite.",
-        },
-        "features": {
-            "fr": ["Limites maximales vanilla : min_y = -2032, max = +2031", "Portée de pose de blocs réglable (8, 12, 20 blocs)", "Conçu pour les mondes 1.18 – 26.2+"],
-            "en": ["Maximum vanilla dimension bounds: Y=-2032 to +2031", "Configurable block reach presets (8, 12, 20 blocks)", "Built for 1.18 – 26.2+ worlds"],
-            "es": ["Límites máximos vanilla: Y=-2032 a +2031", "Alcance configurable", "Compatible 1.18 – 26.2+"],
-            "de": ["Maximale Vanilla-Grenzen: Y=-2032 bis +2031", "Einstellbare Blockreichweite", "Für Welten 1.18 – 26.2+"],
-        },
+        "id": "ExtraWorldHeight", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "world",
+        "desc": _d(
+            "Étend la hauteur de construction de Y=-2032 à Y=+2031 avec portée de pose réglable.",
+            "Expands Overworld build height from Y=-2032 to Y=+2031 (4064 blocks) with configurable reach.",
+            "Expande la altura de construcción de Y=-2032 a Y=+2031 con alcance configurable.",
+            "Erweitert Bauhöhe auf Y=-2032 bis Y=+2031 (4064 Blöcke) mit einstellbarer Reichweite.",
+            "Expande a altura de construção de Y=-2032 até Y=+2031 com alcance ajustável.",
+            "Espande l'altezza di costruzione da Y=-2032 a Y=+2031 con portata regolabile.",
+        ),
+        "long_desc": _d(
+            "Débloque la plage verticale maximale autorisée en Overworld (4 064 blocs de haut) ainsi que des commandes pour ajuster la portée de pose de blocs (8, 12 ou 20 blocs).",
+            "Unlocks the maximum vanilla datapack dimension height (-2032 to +2031) plus convenient player block-reach presets (8, 12, or 20 blocks).",
+            "Desbloquea 4064 bloques de altura total más ajustes de alcance de construcción.",
+            "Schaltet volle 4064 Blöcke Höhe frei inklusive einstellbarer Baureichweite.",
+            "Libera 4064 blocos de altura total e predefinições de alcance de construção.",
+            "Sblocca 4064 blocchi verticali totali con preset di portata in costruzione.",
+        ),
+        "features": _d(
+            ["Limites maximales Y=-2032 à Y=+2031", "Portée de pose réglable (8, 12, 20)", "Conçu pour mondes 1.18 – 26.2+"],
+            ["Full Y=-2032 to +2031 bounds", "Reach presets (8, 12, 20 blocks)", "For 1.18 – 26.2+ worlds"],
+            ["Límites Y=-2032 a +2031", "Alcance configurable", "Para mundos 1.18 – 26.2+"],
+            ["Grenzen Y=-2032 bis +2031", "Baureichweite einstellbar", "Für Welten 1.18 – 26.2+"],
+            ["Limites Y=-2032 a +2031", "Alcance configurável", "Mundos 1.18 – 26.2+"],
+            ["Limiti Y=-2032 a +2031", "Portata regolabile", "Mondi 1.18 – 26.2+"],
+        ),
         "cmds": ["/function extraworldheight:reach_8", "/function extraworldheight:reach_12", "/function extraworldheight:reach_20", "/function extraworldheight:reach_default"],
     },
     {
-        "id": "ExtraCraftRecipes",
-        "type": "datapack",
-        "versions": ["v26", "v20", "v16"],
-        "cat": "world",
-        "ns": "extracraftrecipes",
-        "desc": {
-            "fr": "Ajoute 23 recettes endgame exigeantes (Élytres, Trident, Totem, Spawner...) dans le livre de recettes.",
-            "en": "Adds 23 challenging endgame recipes (Elytra, Trident, Totem, Spawner...) unlocked in the Crafting Table book.",
-            "es": "Añade 23 recetas endgame difíciles (Elytra, Tridente, Tótem, Spawner...) visibles en la mesa de crafteo.",
-            "de": "Fügt 23 anspruchsvolle Endgame-Rezepte (Elytra, Dreizack, Totem, Spawner...) direkt im Rezeptbuch hinzu.",
-        },
-        "long_desc": {
-            "fr": "Ajoute 23 recettes endgame équilibrées visibles directement dans le livre de recettes de la table de craft.",
-            "en": "Adds 23 balanced endgame crafting recipes unlocked automatically in the Crafting Table recipe book with visual 3×3 recipes.",
-            "es": "Añade 23 recetas endgame desbloqueadas automáticamente en el libro de recetas.",
-            "de": "23 anspruchsvolle Endgame-Rezepte automatisch im Werkbank-Rezeptbuch freigeschaltet.",
-        },
-        "features": {
-            "fr": ["Déblocage automatique dans le livre de recettes", "23 recettes endgame exigeantes et équilibrées", "Visuels 3×3 complets et commande d'aide in-game"],
-            "en": ["Auto-unlocked in the Crafting Table Recipe Book", "23 balanced endgame recipes", "Visual 3×3 recipe grids & in-game help command"],
-            "es": ["Desbloqueadas en el libro de recetas", "23 recetas endgame equilibradas", "Incluye /function extracraftrecipes:list"],
-            "de": ["Automatisch im Rezeptbuch freigeschaltet", "23 Endgame-Rezepte", "Inklusive /function extracraftrecipes:list"],
-        },
+        "id": "ExtraCraftRecipes", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "world",
+        "desc": _d(
+            "Ajoute 23 recettes endgame exigeantes (Élytres, Trident, Totem, Spawner...) dans le livre de recettes.",
+            "Adds 23 challenging endgame recipes (Elytra, Trident, Totem, Spawner...) unlocked in the recipe book.",
+            "Añade 23 recetas endgame difíciles visibles en el libro de recetas.",
+            "Fügt 23 Endgame-Rezepte direkt im Rezeptbuch hinzu.",
+            "Adiciona 23 receitas endgame diretamente no livro de receitas.",
+            "Aggiunge 23 ricette endgame sbloccate automaticamente nel ricettario.",
+        ),
+        "long_desc": _d(
+            "Débloque 23 recettes exigeantes et équilibrées (Élytres, Trident, Totem, Pomme d'or enchantée, Spawner, Disques...) directement dans le livre de recettes.",
+            "Adds 23 balanced endgame recipes (Elytra, Trident, Totem of Undying, Enchanted Golden Apple, Spawner, Music Discs...) unlocked automatically in your Crafting Table book.",
+            "Añade 23 recetas equilibradas desbloqueadas automáticamente en la mesa de crafteo.",
+            "23 ausgewogene Endgame-Rezepte direkt im Werkbank-Rezeptbuch.",
+            "23 receitas endgame equilibradas liberadas no livro de receitas.",
+            "23 ricette bilanciate sbloccate automaticamente sul banco da lavoro.",
+        ),
+        "features": _d(
+            ["Déblocage automatique dans le livre de recettes", "23 recettes endgame équilibrées", "Grilles 3×3 détaillées ci-dessous"],
+            ["Auto-unlocked in Recipe Book", "23 balanced endgame recipes", "Full 3×3 visual grids below"],
+            ["Desbloqueo automático", "23 recetas endgame", "Grillas 3×3 abajo"],
+            ["Automatisch freigeschaltet", "23 Endgame-Rezepte", "Alle 3×3 Rezepte unten"],
+            ["Desbloqueio automático", "23 receitas endgame", "Grades 3×3 abaixo"],
+            ["Sblocco automatico", "23 ricette endgame", "Griglie 3×3 sotto"],
+        ),
         "cmds": ["/function extracraftrecipes:list", "/function extracraftrecipes:enable", "/function extracraftrecipes:disable"],
     },
 ]
 
 TEXTURES = [
     {
-        "id": "HyperXray",
-        "name": "HyperXray",
-        "slug": "hyperxray",
-        "repo": "HyperXray",
-        "type": "texture",
-        "versions": ["v26", "v20", "v16", "v8"],
-        "cat": "utility",
-        "desc": {
-            "fr": "X-Ray haute visibilité : minerais détourés en couleur, grottes en wireframe fin, fullbright natif et compatibilité Sodium.",
-            "en": "High-visibility X-Ray with colored ore outlines, subtle cave wireframes, native fullbright, and Sodium compatibility.",
-            "es": "X-Ray limpio con contornos de minerales, cuevas wireframe y compatibilidad con Sodium.",
-            "de": "Klares X-Ray mit Erzkonturen, Höhlen-Wireframes und Sodium-Kompatibilität.",
-        },
-        "features": {
-            "fr": ["Textures vanilla + bordures colorées par minerai", "Wireframe fin 0,35 px révélant les grottes et sols", "Fullbright natif (1.21.2+) + OptiFine lightmaps", "100 % compatible Sodium & Vanilla"],
-            "en": ["Vanilla ore textures with 1px colored outlines", "0.35px terrain & cave wireframes", "Native light_emission (1.21.2+) + OptiFine lightmaps", "Zero core shader conflicts — works with Sodium"],
-            "es": ["Texturas vanilla con bordes de color", "Wireframe para cuevas", "Fullbright nativo + Sodium"],
-            "de": ["Vanilla-Texturen mit Erzumrissen", "Höhlen-Wireframes", "Natives Fullbright + Sodium"],
-        },
+        "id": "HyperXray", "name": "HyperXray", "slug": "hyperxray", "repo": "HyperXray",
+        "type": "texture", "edition": "java", "vmin": 0, "vmax": 7, "cat": "utility",
+        "desc": _d(
+            "X-Ray haute visibilité : minerais détourés en couleur, grottes wireframe, fullbright et support Sodium.",
+            "High-visibility X-Ray with colored ore outlines, subtle cave wireframes, fullbright & Sodium support.",
+            "X-Ray limpio con bordes de minerales, cuevas wireframe y compatibilidad Sodium.",
+            "Sauberes X-Ray mit Erzkonturen, Höhlen-Wireframes und Sodium-Kompatibilität.",
+            "X-Ray limpo com contornos de minérios, cavernas wireframe e suporte Sodium.",
+            "X-Ray ad alta visibilità con bordi colorati, grotte wireframe e supporto Sodium.",
+        ),
+        "long_desc": _d(
+            "Conserve les textures officielles Minecraft sur les minerais avec une bordure colorée d'un pixel, affiche les sols et grottes en wireframe fin 0,35 px pour voir où vous marchez, et supporte le fullbright natif 1.21.2+ ainsi que Sodium et OptiFine.",
+            "Preserves recognizable official Minecraft ore textures enhanced with crisp 1px colored borders, shows 0.35px terrain and cave wireframes so you always see solid ground, and supports native fullbright, Sodium, and OptiFine across 1.8 – 26.2+.",
+            "Mantiene texturas oficiales con bordes de color en minerales, cuevas wireframe de 0.35 px para orientarse y compatibilidad total con Sodium y OptiFine.",
+            "Kombiniert offizielle Erztexturen mit farbigen 1px-Umrissen, feinen Höhlen-Wireframes zur Orientierung sowie nativem Fullbright unter Sodium und OptiFine.",
+            "Mantém texturas oficiais com contornos coloridos nos minérios, cavernas em wireframe 0,35 px e total compatibilidade com Sodium e OptiFine.",
+            "Mantiene le texture ufficiali con contorni colorati sui minerali, grotte wireframe per orientarsi e piena compatibilità Sodium e OptiFine.",
+        ),
+        "features": _d(
+            ["Minerais vanilla + bordure colorée nette", "Grottes et sols en wireframe fin 0,35 px", "Fullbright natif (1.21.2+) & lightmaps OptiFine", "Compatible Sodium, Vanilla & Forge"],
+            ["Official ore textures + 1px colored outline", "0.35px cave & floor wireframes", "Native light_emission + OptiFine lightmaps", "Zero shader conflicts — Sodium ready"],
+            ["Texturas oficiales + borde", "Cuevas wireframe", "Fullbright nativo + OptiFine", "Compatible Sodium"],
+            ["Offizielle Texturen + Rand", "Höhlen-Wireframes", "Natives Fullbright + OptiFine", "Sodium-kompatibel"],
+            ["Texturas oficiais + borda", "Cavernas wireframe", "Fullbright nativo + OptiFine", "Compatível Sodium"],
+            ["Texture ufficiali + bordo", "Grotte wireframe", "Fullbright nativo + OptiFine", "Compatibile Sodium"],
+        ),
         "cmds": ["Options → Resource Packs → Enable HyperXray (1.8 – 26.2+)"],
+        "table": (
+            ["Ore / Block", "Outline Color"],
+            [
+                ["Diamond Ore & Deepslate Diamond", "Cyan"],
+                ["Emerald Ore & Deepslate Emerald", "Bright Green"],
+                ["Gold Ore / Nether Gold / Gilded Blackstone", "Gold"],
+                ["Ancient Debris", "Amber Orange"],
+                ["Iron / Copper / Redstone / Lapis / Coal / Quartz", "Peach / Copper / Crimson / Blue / Silver / White"],
+                ["Amethyst Block & Budding Amethyst", "Violet"],
+            ],
+        ),
     },
     {
-        "id": "HyperFonts",
-        "name": "HyperFonts",
-        "slug": "hyperfonts",
-        "repo": "HyperFonts",
-        "type": "texture",
-        "versions": ["v26", "v20", "v16", "v8"],
-        "cat": "utility",
-        "desc": {
-            "fr": "8 polices lissées (MinecraftHD, PvP Cyberpunk, Roboto, Arial, Handwriting...) avec symboles serveurs 4x HD.",
-            "en": "8 smoothed custom fonts (MinecraftHD, Cyberpunk PvP, Roboto, Arial, Handwriting...) with 4x HD server symbols.",
-            "es": "8 fuentes suavizadas y símbolos de servidor 4x HD.",
-            "de": "8 geglättete Schriftarten mit 4x HD Server-Symbolen.",
-        },
-        "features": {
-            "fr": ["8 styles inclus (MinecraftHD, PvP Cyberpunk, Roboto, Arial...)", "Symboles et émojis vanilla 4× Scale2x blanc pur", "Compatible codes couleurs serveurs (§c, §a...)", "Builds 1.8 à 26.2+"],
-            "en": ["8 distinct styles (MinecraftHD, PvP, Roboto, Arial, Handwriting...)", "4x Scale2x tintable server symbols preserved", "Supports server color codes & emojis cleanly", "Modern & Legacy builds (1.8 – 26.2+)"],
-            "es": ["8 estilos incluidos en AllInOne", "Símbolos vanilla 4x HD", "Versiones 1.8 hasta 26.2+"],
-            "de": ["8 Stile enthalten", "4x Scale2x Server-Symbole", "Für 1.8 bis 26.2+"],
-        },
-        "cmds": ["Choose single font archive or AllInOne in Resource Packs"],
-        "extra_html": '<div style="margin-top:20px;"><img src="../assets/hyperfonts_preview.png" alt="HyperFonts styles preview" class="craft-overview-img"></div>',
+        "id": "HyperFonts", "name": "HyperFonts", "slug": "hyperfonts", "repo": "HyperFonts",
+        "type": "texture", "edition": "java", "vmin": 0, "vmax": 7, "cat": "utility",
+        "desc": _d(
+            "8 polices lissées (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) avec symboles serveurs 4x HD.",
+            "8 smoothed custom fonts (MinecraftHD, Cyberpunk PvP, Roboto, Arial...) with 4x HD server symbols.",
+            "8 fuentes suavizadas (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) y símbolos 4x HD.",
+            "8 geglättete Schriftarten (MinecraftHD, PvP, Roboto, Arial...) mit 4x HD Server-Symbolen.",
+            "8 fontes suavizadas (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) com símbolos 4x HD.",
+            "8 font levigati (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) con simboli server 4x HD.",
+        ),
+        "long_desc": _d(
+            "Propose 8 polices lissées (MinecraftHD, PvP Cyberpunk, CyberHUD, Roboto, Arial, Handwriting, Rounded et SpaceTech) ou le pack AllInOne tout en préservant les symboles et émojis vanilla en 4× Scale2x blanc pur colorable sur tous les serveurs.",
+            "Ships 8 clean custom font packs plus an AllInOne bundle while preserving every vanilla BMP server symbol and emoji in 4x Scale2x tintable pure white so server color codes work cleanly.",
+            "Incluye 8 tipografías limpias o paquete AllInOne preservando todos los símbolos y colores en servidores.",
+            "Bietet 8 geglättete Schriftstile sowie AllInOne-Paket samt 4x-Scale2x-Symbolen für Multiplayer-Server.",
+            "Traz 8 estilos de fonte suavizados ou pacote AllInOne mantendo símbolos e cores em servidores.",
+            "Include 8 stili di font levigati o pacchetto AllInOne preservando simboli e codici colore dei server.",
+        ),
+        "features": _d(
+            ["8 styles de police + AllInOne inclus", "Symboles & émojis vanilla en 4× Scale2x", "Codes couleurs serveurs préservés", "Builds 1.8 à 26.2+"],
+            ["8 font styles + AllInOne included", "4x Scale2x tintable vanilla server symbols", "Preserves multiplayer color codes", "1.8 through 26.2+ supported"],
+            ["8 estilos + AllInOne", "Símbolos 4x HD", "Colores de servidor", "Soporte 1.8 – 26.2+"],
+            ["8 Stile + AllInOne", "4x Scale2x Symbole", "Farbcode-kompatibel", "Unterstützt 1.8 – 26.2+"],
+            ["8 estilos + AllInOne", "Símbolos 4x HD", "Cores preservadas", "Suporte 1.8 – 26.2+"],
+            ["8 stili + AllInOne", "Simboli 4x HD", "Codici colore intatti", "Supporto 1.8 – 26.2+"],
+        ),
+        "cmds": ["Select any single font style or HyperFonts-AllInOne in Resource Packs"],
+        "table": (
+            ["Font Archive", "Base Typography", "Style"],
+            [
+                ["HyperFonts-MinecraftHD.zip", "Pixelify Sans", "Crisp upgraded Minecraft HD pixel look"],
+                ["HyperFonts-PvP.zip", "Oxanium", "Angular Cyberpunk esports HUD style"],
+                ["HyperFonts-CyberHUD.zip", "Orbitron", "Futuristic sci-fi display font"],
+                ["HyperFonts-Roboto.zip / Arial.zip", "Roboto / Arimo", "Clean modern readable UI & chat"],
+                ["HyperFonts-Handwriting.zip / Rounded.zip / SpaceTech.zip", "Patrick Hand / Fredoka / Space Grotesk", "Notebook, rounded & geometric tech"],
+            ],
+        ),
+        "extra_img": "../assets/hyperfonts_preview.png",
     },
     {
-        "id": "HyperBetterGrass",
-        "name": "HyperBetterGrass",
-        "slug": "hyperbettergrass",
-        "repo": "HyperBetterGrass",
-        "type": "texture",
-        "versions": ["v26", "v20", "v16", "v8"],
-        "cat": "world",
-        "desc": {
-            "fr": "Style Fast Better Grass étendu à l'Overworld et au Nether (Nylium Crimson/Warped) avec textures 100 % vanilla.",
-            "en": "Fast Better Grass style extended across Overworld blocks and Nether Nylium using pure vanilla textures.",
-            "es": "Estilo Fast Better Grass extendido al Overworld y Nether usando texturas vanilla.",
-            "de": "Fast-Better-Grass-Stil für Overworld und Nether-Nylium mit Vanilla-Texturen.",
-        },
-        "features": {
-            "fr": ["Textures 100 % vanilla héritées automatiquement", "Overworld : Grass, Neige, Podzol, Mycélium, Path & Farmland", "Nether : Crimson Nylium & Warped Nylium", "Zero impact FPS"],
-            "en": ["Pure vanilla textures — inherits underlying resource packs", "Overworld + Nether Crimson & Warped Nylium covered", "High FPS on Vanilla, Sodium, OptiFine & Forge"],
-            "es": ["Compatible con cualquier pack debajo", "Overworld y Nylium del Nether", "Máximo rendimiento"],
-            "de": ["Reine Vanilla-Texturen", "Overworld + Nether Nylium", "Volle FPS"],
-        },
-        "cmds": ["Place HyperBetterGrass ABOVE other resource packs"],
+        "id": "HyperBetterGrass", "name": "HyperBetterGrass", "slug": "hyperbettergrass", "repo": "HyperBetterGrass",
+        "type": "texture", "edition": "java", "vmin": 0, "vmax": 7, "cat": "world",
+        "desc": _d(
+            "Style Fast Better Grass étendu à l'Overworld et au Nether (Nylium) avec textures 100 % vanilla.",
+            "Fast Better Grass style extended to Overworld terrain and Nether Nylium using pure vanilla textures.",
+            "Estilo Fast Better Grass para Overworld y Nylium del Nether con texturas vanilla.",
+            "Fast-Better-Grass-Stil für Overworld und Nether-Nylium mit Vanilla-Texturen.",
+            "Estilo Fast Better Grass para Overworld e Nylium do Nether com texturas vanilla.",
+            "Stile Fast Better Grass esteso a Overworld e Nether Nylium con texture vanilla.",
+        ),
+        "long_desc": _d(
+            "Apporte l'effet continu Fast Better Grass sans mod grâce à des modèles JSON légers qui utilisent directement les textures de votre jeu ou de votre pack principal, en couvrant herbe, podzol, mycélium, chemins, terres labourées et Nylium du Nether.",
+            "Delivers seamless Fast Better Grass visuals in Vanilla and Sodium via clean JSON block models that inherit whatever textures lie underneath—covering Overworld grass/paths/farmland plus Crimson & Warped Nylium.",
+            "Aplica el estilo Fast Better Grass usando modelos JSON ligeros en Overworld y Nether sin perder FPS.",
+            "Ermöglicht nahtloses Better Grass in Vanilla und Sodium durch leichte JSON-Modelle für Overworld und Nether.",
+            "Traz o visual Fast Better Grass para Vanilla e Sodium cobrindo Overworld e Nylium do Nether.",
+            "Offre l'effetto Fast Better Grass in Vanilla e Sodium coprendo Overworld e Nether Nylium.",
+        ),
+        "features": _d(
+            ["100 % compatible tout pack placé dessous", "Overworld : Grass, Podzol, Mycélium, Path, Farmland", "Nether : Crimson & Warped Nylium", "Zero perte de FPS sur Vanilla & Sodium"],
+            ["Inherits any pack placed below", "Overworld: Grass, Podzol, Mycelium, Path & Farmland", "Nether: Crimson & Warped Nylium", "Zero FPS loss on Vanilla & Sodium"],
+            ["Hereda packs debajo", "Cubre Overworld y Nether", "Máximos FPS", "Vanilla y Sodium"],
+            ["Kombinierbar mit jedem Pack", "Overworld + Nether Nylium", "Volle FPS", "Vanilla & Sodium"],
+            ["Combina com qualquer pack", "Overworld + Nylium do Nether", "Sem queda de FPS", "Vanilla e Sodium"],
+            ["Eredita i pack sottostanti", "Overworld + Nether Nylium", "Zero calo FPS", "Vanilla e Sodium"],
+        ),
+        "cmds": ["Place HyperBetterGrass ABOVE your main resource pack"],
+        "table": (
+            ["Block", "Top & Sides", "Bottom"],
+            [
+                ["Grass Block", "grass_block_top (biome tinted)", "Dirt"],
+                ["Snowy Grass / Podzol / Mycelium", "Top texture extended down sides", "Dirt"],
+                ["Dirt Path & Farmland (Dry / Moist)", "Top texture extended (15 px height preserved)", "Dirt"],
+                ["Crimson & Warped Nylium", "Nylium top texture extended down sides", "Netherrack"],
+            ],
+        ),
     },
 ]
 
-BEDROCK_PLANNED = [
-    {
-        "id": "ExtraSurvivalBedrock",
-        "name": "ExtraSurvival Addon (Bedrock)",
-        "type": "bedrock",
-        "cat": "survival",
-        "versions": ["bedrock"],
-        "icon": "ExtraHyperSurvival.png",
-        "desc": {
-            "fr": "Adaptation à venir des mécaniques ExtraSurvival pour Minecraft Bedrock Edition (.mcaddon).",
-            "en": "Upcoming Bedrock Edition adaptation of ExtraSurvival gameplay mechanics (.mcaddon).",
-            "es": "Próxima adaptación para Minecraft Bedrock Edition (.mcaddon).",
-            "de": "Kommende Bedrock-Edition-Adaption von ExtraSurvival (.mcaddon).",
-        },
-    },
-    {
-        "id": "HyperXrayBedrock",
-        "name": "HyperXray Bedrock",
-        "type": "bedrock",
-        "cat": "utility",
-        "versions": ["bedrock"],
-        "icon": "HyperXray.png",
-        "desc": {
-            "fr": "Version .mcpack prévue de HyperXray pour Minecraft Bedrock Windows, Mobile et Consoles.",
-            "en": "Planned .mcpack release of HyperXray for Minecraft Bedrock Windows & Mobile.",
-            "es": "Próxima versión .mcpack de HyperXray para Bedrock Edition.",
-            "de": "Geplante .mcpack-Version von HyperXray für Bedrock Edition.",
-        },
-    },
-    {
-        "id": "HyperBetterGrassBedrock",
-        "name": "HyperBetterGrass Bedrock",
-        "type": "bedrock",
-        "cat": "world",
-        "versions": ["bedrock"],
-        "icon": "HyperBetterGrass.png",
-        "desc": {
-            "fr": "Version .mcpack prévue étendant la texture d'herbe et de Nylium sur Bedrock Edition.",
-            "en": "Planned .mcpack extending seamless grass and Nylium textures on Bedrock Edition.",
-            "es": "Próxima versión .mcpack para hierba continua en Bedrock Edition.",
-            "de": "Geplantes .mcpack für nahtloses Gras in der Bedrock Edition.",
-        },
-    },
-]
-
-
-# ============================================================================
-# 2. CLEAN MARKDOWN -> HTML RENDERER FOR FULL README EMBEDDING
-# ============================================================================
-
-def _inline_md(txt: str) -> str:
-    txt = html.escape(txt)
-    txt = re.sub(r"`([^`]+)`", r'<code class="inline-code">\1</code>', txt)
-    txt = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", txt)
-    txt = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", txt)
-    txt = re.sub(r"\[([^\]]+)\]\((https?://[^)]+)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer" class="md-link">\1</a>', txt)
-    return txt
-
-
-def md_to_html(md_text: str, pack_id: str) -> str:
-    lines = md_text.splitlines()
-    out = []
-    i = 0
-    in_code = False
-    in_list = None
-    while i < len(lines):
-        raw = lines[i]
-        s = raw.strip()
-
-        # Skip redundant top H1 & pack icon image
-        if i < 5 and (s.startswith("# ") or s.startswith("![") and "icon.png" in s):
-            i += 1
-            continue
-
-        if s.startswith("```"):
-            if in_list:
-                out.append(f"</{in_list}>")
-                in_list = None
-            if not in_code:
-                in_code = True
-                out.append('<pre class="cmd-code">')
-            else:
-                in_code = False
-                out.append("</pre>")
-            i += 1
-            continue
-
-        if in_code:
-            out.append(html.escape(raw))
-            i += 1
-            continue
-
-        # Image line
-        m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", s)
-        if m_img:
-            if in_list:
-                out.append(f"</{in_list}>")
-                in_list = None
-            alt = html.escape(m_img.group(1))
-            src = m_img.group(2)
-            if src.startswith("./images/"):
-                src = "../assets/crafts/" + src[len("./images/"):]
-            elif src == "./preview.png" and pack_id == "HyperFonts":
-                src = "../assets/hyperfonts_preview.png"
-            else:
-                i += 1
-                continue
-            if pack_id == "ExtraCraftRecipes" and src.endswith("crafts_overview.png"):
-                out.append(f'<img src="{src}" alt="{alt}" class="craft-overview-img">')
-            elif pack_id == "ExtraCraftRecipes":
-                out.append(f'<img src="{src}" alt="{alt}" class="craft-inline-img">')
-            else:
-                out.append(f'<img src="{src}" alt="{alt}" class="craft-overview-img">')
-            i += 1
-            continue
-
-        # Table block
-        if s.startswith("|") and i + 1 < len(lines) and re.match(r"^\|[\s:|-]+\|?$", lines[i + 1].strip()):
-            if in_list:
-                out.append(f"</{in_list}>")
-                in_list = None
-            headers = [c.strip() for c in s.strip("|").split("|")]
-            i += 2
-            rows = []
-            while i < len(lines) and lines[i].strip().startswith("|"):
-                cols = [c.strip() for c in lines[i].strip().strip("|").split("|")]
-                rows.append(cols)
-                i += 1
-            th = "".join(f"<th>{_inline_md(h)}</th>" for h in headers)
-            tb = "".join("<tr>" + "".join(f"<td>{_inline_md(c)}</td>" for c in r) + "</tr>" for r in rows)
-            out.append(f'<div class="table-scroll"><table class="mc-table"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>')
-            continue
-
-        if not s:
-            if in_list:
-                out.append(f"</{in_list}>")
-                in_list = None
-            i += 1
-            continue
-
-        if s.startswith("### "):
-            if in_list:
-                out.append(f"</{in_list}>")
-                in_list = None
-            out.append(f"<h3>{_inline_md(s[4:])}</h3>")
-        elif s.startswith("## "):
-            if in_list:
-                out.append(f"</{in_list}>")
-                in_list = None
-            out.append(f"<h2>{_inline_md(s[3:])}</h2>")
-        elif s.startswith("- "):
-            if in_list != "ul":
-                if in_list:
-                    out.append(f"</{in_list}>")
-                out.append("<ul>")
-                in_list = "ul"
-            out.append(f"<li>{_inline_md(s[2:])}</li>")
-        elif re.match(r"^\d+\.\s+", s):
-            if in_list != "ol":
-                if in_list:
-                    out.append(f"</{in_list}>")
-                out.append("<ol>")
-                in_list = "ol"
-            item_txt = re.sub(r"^\d+\.\s+", "", s)
-            out.append(f"<li>{_inline_md(item_txt)}</li>")
-        else:
-            if in_list:
-                out.append(f"</{in_list}>")
-                in_list = None
-            out.append(f"<p>{_inline_md(s)}</p>")
-        i += 1
-
-    if in_list:
-        out.append(f"</{in_list}>")
-    if in_code:
-        out.append("</pre>")
-    return "\n".join(out)
-
-
-def load_readme_html(item: dict) -> str:
-    pid = item["id"]
-    if item["type"] == "texture":
-        p = WS_ROOT / item["repo"] / "README.md"
-    else:
-        p = WS_ROOT / "Datapacks" / pid / "README.md"
-    if not p.exists():
-        return ""
-    return md_to_html(p.read_text(encoding="utf-8"), pid)
-
-
-# ============================================================================
-# 3. CSS (SOLID MATTE CHARCOAL / LIGHT, NO GRID, MOBILE READY, SPLIT BUTTON)
-# ============================================================================
-
+# Base CSS — NO grid background, NO hero bloat, subtle clean animations, green-on-hover card buttons
 CSS = """
 :root {
   --bg: #141517;
@@ -1083,11 +1186,22 @@ body {
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.55;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 a { color: inherit; text-decoration: none; }
 .container { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
 
-/* Header (NO site icon, search bar -> search.html) */
+/* Subtle entrance animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes popMenu {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Header: Brand + Category Links + Search Icon Button */
 .site-header {
   position: sticky; top: 0; z-index: 60;
   background: var(--header-bg);
@@ -1095,27 +1209,30 @@ a { color: inherit; text-decoration: none; }
 }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; min-height: 68px; flex-wrap: wrap; padding: 8px 0;
+  gap: 16px; min-height: 66px; flex-wrap: wrap; padding: 8px 0;
 }
 .brand {
-  font-weight: 900; font-size: 1.3rem; letter-spacing: 0.09em; text-transform: uppercase;
+  font-weight: 900; font-size: 1.26rem; letter-spacing: 0.09em; text-transform: uppercase;
 }
-.header-search {
-  display: flex; align-items: center; gap: 8px; flex: 1; max-width: 560px; min-width: 220px;
+.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 7px; font-weight: 700; font-size: 0.88rem; color: var(--muted);
+  transition: background 0.14s ease, color 0.14s ease;
 }
-.search-input-wrap { position: relative; flex: 1; }
-.search-input-wrap svg {
-  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
-  width: 16px; height: 16px; color: var(--muted); pointer-events: none;
-}
-.search-input {
-  width: 100%; background: var(--surface-2); color: var(--text);
-  border: 1px solid var(--border); border-radius: 8px;
-  padding: 10px 14px 10px 38px; font-size: 0.94rem;
-}
-.search-input:focus { outline: 2px solid var(--mc-green-hi); border-color: transparent; }
+.nav-link svg { width: 15px; height: 15px; flex-shrink: 0; }
+.nav-link:hover { background: var(--surface-2); color: var(--text); }
 
-/* Buttons */
+.header-search-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 0.88rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.header-search-btn svg { width: 16px; height: 16px; }
+.header-search-btn:hover { border-color: var(--mc-green-hi); transform: translateY(-1px); }
+
+/* Primary / Secondary Buttons */
 .mc-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 11px 20px; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.04em;
@@ -1124,30 +1241,36 @@ a { color: inherit; text-decoration: none; }
   border-left: 2px solid var(--mc-green-hi);
   border-right: 2px solid var(--mc-green-lo);
   border-bottom: 3px solid var(--mc-green-lo);
-  border-radius: 5px; cursor: pointer;
-  transition: transform 0.12s ease, background 0.12s ease;
+  border-radius: 6px; cursor: pointer;
+  transition: transform 0.14s ease, background 0.16s ease;
 }
 .mc-btn:hover { background: #479b2f; transform: translateY(-1px); }
-.mc-btn:active { transform: translateY(1px); }
 .mc-btn-secondary {
   background: var(--surface-2); color: var(--text);
   border: 1px solid var(--border); border-bottom: 3px solid var(--border);
 }
 .mc-btn-secondary:hover { background: var(--border); }
-.btn-filter-toggle {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  border-radius: 8px; padding: 10px 16px; font-weight: 700; font-size: 0.92rem; cursor: pointer;
-  white-space: nowrap;
-}
-.btn-filter-toggle svg { width: 16px; height: 16px; }
-.btn-filter-toggle:hover, .btn-filter-toggle.open { border-color: var(--mc-green-hi); color: var(--mc-green-hi); }
 
-/* Large Spacious Hero (NO grid, NO animation) */
+/* Neutral Card Download Button -> turns Green ONLY on hover */
+.card-dl-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 100%;
+  padding: 10px 14px; font-weight: 800; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.04em;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-bottom: 3px solid var(--border);
+  border-radius: 6px; cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
+}
+.card:hover .card-dl-btn, .card-dl-btn:hover {
+  background: var(--mc-green); color: #ffffff;
+  border-color: var(--mc-green-hi); border-bottom-color: var(--mc-green-lo);
+}
+
+/* Spacious Matte Hero (NO grid, NO AI box) */
 .hero {
   background-color: var(--hero-bg);
   border-bottom: 1px solid var(--border);
-  padding: 76px 0 64px;
+  padding: 74px 0 64px;
+  animation: fadeUp 0.38s ease both;
 }
 .hero h1 {
   font-size: clamp(2.1rem, 4.5vw, 3.4rem);
@@ -1156,85 +1279,133 @@ a { color: inherit; text-decoration: none; }
 .hero p { max-width: 680px; color: var(--muted); font-size: 1.12rem; margin: 0 0 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Search + Filter Popover Bar */
+/* Search Bar + Filter Drawer + Dual Version Range Slider */
 .section { padding: 48px 0; }
 .section-head { margin-bottom: 22px; }
 .section-head h2 { margin: 0 0 6px; font-size: 1.75rem; font-weight: 800; }
 .section-head p { margin: 0; color: var(--muted); }
 
 .search-panel-wrap { margin-bottom: 28px; }
-.controls-row {
-  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+.controls-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.search-input-wrap { position: relative; flex: 1; min-width: 240px; }
+.search-input-wrap svg {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 17px; height: 17px; color: var(--muted); pointer-events: none;
 }
-.controls-row .search-input-wrap { flex: 1; min-width: 240px; }
-.controls-row .search-input { padding: 13px 16px 13px 40px; font-size: 1rem; background: var(--surface); }
+.search-input {
+  width: 100%; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 9px;
+  padding: 13px 16px 13px 42px; font-size: 1rem;
+}
+.search-input:focus { outline: 2px solid var(--mc-green-hi); border-color: transparent; }
+
+.btn-filter-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  border-radius: 9px; padding: 12px 18px; font-weight: 700; font-size: 0.94rem; cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.btn-filter-toggle svg { width: 16px; height: 16px; }
+.btn-filter-toggle:hover, .btn-filter-toggle.open { border-color: var(--mc-green-hi); color: var(--mc-green-hi); }
 
 .filter-drawer {
   display: none; margin-top: 12px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  padding: 18px;
+  padding: 20px; animation: popMenu 0.18s ease both;
 }
 .filter-drawer.open { display: block; }
-.filter-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-.filter-group-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 10px; }
+.filter-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+.filter-group-title {
+  font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+}
 .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; }
 .pill {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
   border-radius: 7px; padding: 7px 11px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
 .pill svg { width: 14px; height: 14px; flex-shrink: 0; }
 .pill:hover { color: var(--text); border-color: var(--muted); }
 .pill.active { background: var(--mc-green); border-color: var(--mc-green-hi); color: #ffffff; }
+
+/* Dual-Handle Version Range Slider */
+.range-box { padding: 8px 2px 4px; }
+.range-readout { font-size: 0.9rem; font-weight: 800; color: var(--mc-green-hi); margin-bottom: 12px; }
+.dual-slider { position: relative; height: 28px; display: flex; align-items: center; }
+.dual-track {
+  position: absolute; left: 0; right: 0; height: 6px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.dual-fill {
+  position: absolute; height: 6px; border-radius: 999px; background: var(--mc-green-hi);
+}
+.dual-slider input[type="range"] {
+  position: absolute; left: 0; width: 100%; margin: 0; background: none;
+  pointer-events: none; -webkit-appearance: none; appearance: none; height: 28px;
+}
+.dual-slider input[type="range"]::-webkit-slider-thumb {
+  pointer-events: auto; -webkit-appearance: none; appearance: none;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: #ffffff; border: 3px solid var(--mc-green); cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+}
+.dual-slider input[type="range"]::-moz-range-thumb {
+  pointer-events: auto; width: 18px; height: 18px; border-radius: 50%;
+  background: #ffffff; border: 3px solid var(--mc-green); cursor: pointer;
+}
+.range-ticks {
+  display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--muted); margin-top: 6px;
+}
 
 /* Cards Grid */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
   padding: 20px; display: flex; flex-direction: column; gap: 14px;
-  transition: transform 0.14s ease, border-color 0.14s ease;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  animation: fadeUp 0.35s ease both;
 }
-.card:hover { transform: translateY(-2px); border-color: var(--mc-green-hi); }
+.card:hover { transform: translateY(-3px); border-color: var(--mc-green-hi); box-shadow: 0 10px 24px rgba(0,0,0,0.18); }
 .card-head { display: flex; align-items: center; gap: 14px; }
 .card-head img { width: 58px; height: 58px; border-radius: 10px; flex-shrink: 0; }
-.card-head h3 { margin: 0; font-size: 1.15rem; font-weight: 800; }
+.card-head h3 { margin: 0; font-size: 1.14rem; font-weight: 800; }
 .badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.tag-chip {
-  font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 5px;
-  background: var(--badge-bg); color: var(--muted);
-}
-.tag-chip.soon { color: var(--mc-green-hi); }
+.tag-chip { font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 5px; background: var(--badge-bg); color: var(--muted); }
 .card p { margin: 0; color: var(--muted); font-size: 0.93rem; flex: 1; }
-.card-actions .mc-btn { width: 100%; padding: 10px 14px; font-size: 0.88rem; }
 .empty-state {
   display: none; text-align: center; padding: 36px 20px;
   background: var(--surface); border: 1px dashed var(--border); border-radius: 10px;
   color: var(--muted); font-weight: 600;
 }
 
-/* Split Download Dropdown on Product Page */
+/* Split Download Button with Mirror Icons & Pop Animation */
 .split-dl { position: relative; display: inline-flex; align-items: stretch; }
 .split-main { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .split-arrow {
   border-top-left-radius: 0; border-bottom-left-radius: 0;
   border-left: 1px solid rgba(255,255,255,0.22);
-  padding: 11px 13px;
+  padding: 11px 14px; transition: transform 0.15s ease;
 }
+.split-arrow[aria-expanded="true"] span { transform: rotate(180deg); display: inline-block; }
 .split-menu {
-  display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 40;
+  display: none; position: absolute; right: 0; top: calc(100% + 7px); z-index: 40;
   min-width: 255px; background: var(--surface); border: 1px solid var(--border);
-  border-radius: 8px; padding: 6px; box-shadow: 0 14px 28px rgba(0,0,0,0.32);
+  border-radius: 9px; padding: 6px; box-shadow: 0 14px 30px rgba(0,0,0,0.34);
+  animation: popMenu 0.16s ease both;
 }
 .split-menu.open { display: flex; flex-direction: column; gap: 4px; }
-.split-menu a, .split-menu span {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 9px 12px; border-radius: 6px; font-size: 0.88rem; font-weight: 700;
+.split-menu a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; font-weight: 700;
+  transition: background 0.12s ease, color 0.12s ease;
 }
+.split-menu a svg { width: 18px; height: 18px; flex-shrink: 0; }
 .split-menu a:hover { background: var(--surface-2); color: var(--mc-green-hi); }
-.split-menu .soon-item { color: var(--muted); opacity: 0.72; cursor: default; font-size: 0.82rem; }
 
-/* Product Page Layout */
-.pack-hero { padding: 40px 0; border-bottom: 1px solid var(--border); background: var(--hero-bg); }
+/* Product Page */
+.pack-hero { padding: 40px 0; border-bottom: 1px solid var(--border); background: var(--hero-bg); animation: fadeUp 0.3s ease both; }
 .pack-hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .pack-title-row { display: flex; align-items: center; gap: 22px; }
 .pack-title-row img { width: 92px; height: 92px; border-radius: 14px; flex-shrink: 0; }
@@ -1245,8 +1416,8 @@ a { color: inherit; text-decoration: none; }
 .detail-grid { display: grid; grid-template-columns: 2.25fr 1fr; gap: 24px; margin-top: 28px; }
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 26px; margin-bottom: 20px; }
 .panel h2 { margin-top: 0; font-size: 1.28rem; font-weight: 800; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 16px; }
-.readme-body h2 { margin-top: 22px; font-size: 1.2rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
-.readme-body h3 { margin-top: 18px; font-size: 1.05rem; }
+.readme-body h2 { margin-top: 22px; font-size: 1.18rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+.readme-body h3 { margin-top: 18px; font-size: 1.04rem; }
 .readme-body ul, .readme-body ol { padding-left: 22px; line-height: 1.75; }
 .readme-body p { line-height: 1.65; }
 .inline-code { background: var(--surface-2); padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.88em; color: var(--mc-green-hi); }
@@ -1263,59 +1434,62 @@ a { color: inherit; text-decoration: none; }
 .mc-table th, .mc-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
 .mc-table th { background: var(--surface-2); font-weight: 800; }
 .craft-overview-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); margin: 14px 0; }
-.craft-inline-img { width: 100%; max-width: 300px; border-radius: 6px; border: 1px solid var(--border); margin: 8px 0 14px; display: block; }
-.craft-grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 12px; }
-.craft-grid-cards img { width: 100%; border-radius: 6px; border: 1px solid var(--border); }
+.craft-inline-img { width: 100%; max-width: 290px; border-radius: 6px; border: 1px solid var(--border); margin: 8px 0 14px; display: block; }
 .info-kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
 .info-kv:last-child { border-bottom: none; }
 .info-k { color: var(--muted); font-weight: 600; }
 .info-v { font-weight: 700; text-align: right; }
 
-/* Rich Author Footer (Bio, Social Pictograms, System Theme & Auto Language) */
+/* Rich Footer (Icon-Only Socials, Cyclable Theme Icon, Language Select) */
 .site-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
-  padding: 40px 0 28px;
+  padding: 36px 0 28px;
   color: var(--muted);
   margin-top: 56px;
 }
 .footer-top {
-  display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px;
-  padding-bottom: 24px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  padding-bottom: 22px; border-bottom: 1px solid var(--border);
 }
-.footer-author h3 { margin: 0 0 8px; color: var(--text); font-size: 1.15rem; font-weight: 900; }
-.footer-author p { margin: 0; font-size: 0.92rem; max-width: 520px; line-height: 1.6; }
-.social-links { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
-.social-chip {
-  display: inline-flex; align-items: center; gap: 7px;
+.footer-author h3 { margin: 0 0 6px; color: var(--text); font-size: 1.12rem; font-weight: 900; }
+.footer-author p { margin: 0; font-size: 0.92rem; max-width: 520px; }
+.social-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.social-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 9px;
   background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-  border-radius: 7px; padding: 8px 12px; font-size: 0.84rem; font-weight: 700;
-  transition: border-color 0.14s ease, color 0.14s ease;
+  transition: transform 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
-.social-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
-.social-chip:hover { border-color: var(--mc-green-hi); color: var(--mc-green-hi); }
+.social-icon-btn svg { width: 19px; height: 19px; }
+.social-icon-btn:hover { transform: translateY(-2px); border-color: var(--mc-green-hi); color: var(--mc-green-hi); }
 
 .footer-bottom {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; flex-wrap: wrap; padding-top: 20px; font-size: 0.86rem;
+  gap: 16px; flex-wrap: wrap; padding-top: 18px; font-size: 0.86rem;
 }
-.footer-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-.ctrl-group { display: inline-flex; align-items: center; gap: 7px; }
+.footer-controls { display: flex; align-items: center; gap: 10px; }
+.theme-cycle-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 8px;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border); cursor: pointer;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+.theme-cycle-btn:hover { border-color: var(--mc-green-hi); color: var(--mc-green-hi); }
+.theme-cycle-btn svg { width: 18px; height: 18px; }
 .ctrl-select {
   background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-  border-radius: 6px; padding: 6px 10px; font-weight: 600; font-size: 0.84rem; cursor: pointer;
+  border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
 }
 
-/* Mobile Adaptation */
 @media (max-width: 860px) {
-  .detail-grid, .footer-top { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
   .pack-cta-right { align-items: flex-start; }
   .split-menu { left: 0; right: auto; }
 }
-@media (max-width: 560px) {
+@media (max-width: 580px) {
   .container { padding: 0 15px; }
-  .header-inner { gap: 10px; }
-  .header-search { max-width: 100%; width: 100%; }
+  .nav-links { order: 3; width: 100%; justify-content: flex-start; }
   .hero { padding: 48px 0 42px; }
   .grid { grid-template-columns: 1fr; }
   .pack-title-row { flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -1324,56 +1498,117 @@ a { color: inherit; text-decoration: none; }
 """
 
 
+def _build_localized_readme_html(item: dict, lang: str) -> str:
+    t = UI_I18N[lang]
+    pid = item["id"]
+    is_tex = item["type"] == "texture"
+    desc = item["long_desc"][lang]
+    feats = "".join(f"<li>{html.escape(f)}</li>" for f in item["features"][lang])
+    cmds = "".join(f"<li><code class='inline-code'>{html.escape(c)}</code></li>" for c in item["cmds"])
+    steps = t["tex_install_steps"] if is_tex else t["install_steps"]
+    install_li = "".join(f"<li>{html.escape(s)}</li>" for s in steps)
+
+    table_html = ""
+    if "table" in item:
+        headers, rows = item["table"]
+        th = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
+        tb = "".join("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>" for r in rows)
+        table_html = f'<div class="table-scroll"><table class="mc-table"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
+
+    compat_table = ""
+    if is_tex:
+        compat_table = f"""
+        <div class="table-scroll"><table class="mc-table">
+          <thead><tr><th>Archive</th><th>Minecraft Java</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline-code">{pid}-Modern-1.20.2+.zip</code></td><td>1.20.2 – 26.2+</td></tr>
+            <tr><td><code class="inline-code">{pid}-1.13-1.20.1.zip</code></td><td>1.13 – 1.20.1</td></tr>
+            <tr><td><code class="inline-code">{pid}-Legacy-1.8-1.12.2.zip</code></td><td>1.8 – 1.12.2</td></tr>
+          </tbody>
+        </table></div>"""
+    else:
+        compat_table = f"""
+        <div class="table-scroll"><table class="mc-table">
+          <thead><tr><th>Archive</th><th>Minecraft Java</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline-code">{pid}-Modern-1.20.2+.zip</code></td><td>1.20.2 – 26.2+</td></tr>
+            <tr><td><code class="inline-code">{pid}-1.16-1.20.1.zip</code></td><td>1.16 – 1.20.1</td></tr>
+          </tbody>
+        </table></div>"""
+
+    extra_media = ""
+    if pid == "ExtraCraftRecipes":
+        extra_media = """
+        <img src="../assets/crafts/crafts_overview.png" alt="Recipes Overview" class="craft-overview-img">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px;margin:14px 0;">
+          <img src="../assets/crafts/elytra.png" alt="Elytra" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/trident.png" alt="Trident" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/totem_of_undying.png" alt="Totem" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/enchanted_golden_apple.png" alt="God Apple" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/spawner.png" alt="Spawner" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/budding_amethyst.png" alt="Budding Amethyst" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/reinforced_deepslate.png" alt="Reinforced Deepslate" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/saddle.png" alt="Saddle" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/name_tag.png" alt="Name Tag" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/bell.png" alt="Bell" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/cobweb.png" alt="Cobweb" class="craft-inline-img" style="margin:0;">
+          <img src="../assets/crafts/music_disc_cat.png" alt="Music Discs" class="craft-inline-img" style="margin:0;">
+        </div>"""
+    elif "extra_img" in item:
+        extra_media = f'<img src="{item["extra_img"]}" alt="{pid} preview" class="craft-overview-img">'
+
+    return f"""
+    <p>{html.escape(desc)}</p>
+    <h2>{html.escape(t['md_features'])}</h2>
+    <ul>{feats}</ul>
+    {extra_media}
+    {table_html}
+    <h2>{html.escape(t['md_commands'])}</h2>
+    <ul>{cmds}</ul>
+    <h2>{html.escape(t['md_compat'])}</h2>
+    {compat_table}
+    <h2>{html.escape(t['md_install'])}</h2>
+    <ol>{install_li}</ol>
+    """
+
+
 def _catalog_items() -> list[dict]:
     items = []
-    for p in PACKS:
+    for item in PACKS + TEXTURES:
+        is_tex = item["type"] == "texture"
+        url = f"./textures/{item['slug']}.html" if is_tex else f"./packs/{item['id'].lower()}.html"
+        search_txt = " ".join(
+            [item["id"], item["type"], item["edition"], item["cat"]]
+            + [item["desc"][l] for l in LANGS]
+            + [item["long_desc"][l] for l in LANGS]
+        )
         items.append({
-            "id": p["id"],
-            "name": p["id"],
-            "type": "datapack",
-            "cat": p["cat"],
-            "versions": p["versions"],
-            "icon": f"{p['id']}.png",
-            "url": f"./packs/{p['id'].lower()}.html",
-            "desc": p["desc"],
-            "search": " ".join([p["id"], "datapack", p["cat"]] + p["versions"] + [p["desc"][l] for l in p["desc"]]),
-            "soon": False,
-        })
-    for t in TEXTURES:
-        items.append({
-            "id": t["id"],
-            "name": t["name"],
-            "type": "texture",
-            "cat": t["cat"],
-            "versions": t["versions"],
-            "icon": f"{t['id']}.png",
-            "url": f"./textures/{t['slug']}.html",
-            "desc": t["desc"],
-            "search": " ".join([t["name"], "texture resource", t["cat"]] + t["versions"] + [t["desc"][l] for l in t["desc"]]),
-            "soon": False,
-        })
-    for b in BEDROCK_PLANNED:
-        items.append({
-            "id": b["id"],
-            "name": b["name"],
-            "type": "bedrock",
-            "cat": b["cat"],
-            "versions": b["versions"],
-            "icon": b["icon"],
-            "url": "#bedrock",
-            "desc": b["desc"],
-            "search": " ".join([b["name"], "bedrock mcaddon mcpack", b["cat"]] + [b["desc"][l] for l in b["desc"]]),
-            "soon": True,
+            "id": item["id"],
+            "name": item["id"],
+            "type": item["type"],
+            "edition": item["edition"],
+            "vmin": item["vmin"],
+            "vmax": item["vmax"],
+            "cat": item["cat"],
+            "icon": f"{item['id']}.png",
+            "url": url,
+            "desc": item["desc"],
+            "search": search_txt,
         })
     return items
 
 
 def build_data_js() -> str:
+    readmes = {}
+    for item in PACKS + TEXTURES:
+        readmes[item["id"]] = {lang: _build_localized_readme_html(item, lang) for lang in LANGS}
     payload = {
         "ui": UI_I18N,
+        "versions": VERSION_STOPS,
         "packs": PACKS,
         "textures": TEXTURES,
         "catalog": _catalog_items(),
+        "readmes": readmes,
     }
     return f"window.EXTRASURVIVAL_DATA = {json.dumps(payload, ensure_ascii=False)};"
 
@@ -1381,8 +1616,9 @@ def build_data_js() -> str:
 APP_JS = r"""
 (function() {
   const DATA = window.EXTRASURVIVAL_DATA;
-  const LANG_KEY = "extrasurvival_lang_pref";
+  const LANG_KEY = "extrasurvival_lang_v2";
   const THEME_KEY = "extrasurvival_theme_pref";
+  const THEME_ORDER = ["system", "dark", "light"];
 
   function norm(s) {
     return (s || "")
@@ -1394,8 +1630,9 @@ APP_JS = r"""
       .trim();
   }
 
-  function resolveLang(pref) {
-    if (pref && pref !== "auto" && DATA.ui[pref]) return pref;
+  function detectLang() {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved && DATA.ui[saved]) return saved;
     const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
     for (const l of langs) {
       const code = String(l).slice(0, 2).toLowerCase();
@@ -1409,12 +1646,25 @@ APP_JS = r"""
     return (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
   }
 
-  let langPref = localStorage.getItem(LANG_KEY) || "auto";
+  let currentLang = detectLang();
   let themePref = localStorage.getItem(THEME_KEY) || "system";
-  let currentLang = resolveLang(langPref);
+
+  const THEME_SVGS = {
+    system: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>',
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>',
+  };
 
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", resolveTheme(themePref));
+    const btn = document.getElementById("theme-cycle");
+    if (btn) {
+      const t = DATA.ui[currentLang] || DATA.ui.en;
+      const tipKey = themePref === "system" ? "theme_sys_title" : (themePref === "dark" ? "theme_dark_title" : "theme_light_title");
+      btn.innerHTML = THEME_SVGS[themePref];
+      btn.title = t[tipKey] || "";
+      btn.setAttribute("aria-label", t[tipKey] || "Theme");
+    }
   }
   applyTheme();
 
@@ -1425,7 +1675,6 @@ APP_JS = r"""
   }
 
   function applyTranslations() {
-    currentLang = resolveLang(langPref);
     const t = DATA.ui[currentLang] || DATA.ui.en;
     document.documentElement.lang = currentLang;
 
@@ -1451,10 +1700,14 @@ APP_JS = r"""
       const pk = DATA.packs.find(p => p.id === id) || DATA.textures.find(x => x.id === id);
       if (pk) {
         const descEl = document.getElementById("detail-desc");
-        if (descEl) descEl.textContent = pk.desc[currentLang];
+        if (descEl && pk.desc[currentLang]) descEl.textContent = pk.desc[currentLang];
         const featEl = document.getElementById("detail-features");
         if (featEl && pk.features && pk.features[currentLang]) {
           featEl.innerHTML = pk.features[currentLang].map(f => "<li>" + f + "</li>").join("");
+        }
+        const readmeEl = document.getElementById("detail-readme");
+        if (readmeEl && DATA.readmes[id] && DATA.readmes[id][currentLang]) {
+          readmeEl.innerHTML = DATA.readmes[id][currentLang];
         }
       }
       const instEl = document.getElementById("detail-install");
@@ -1463,30 +1716,31 @@ APP_JS = r"""
         instEl.innerHTML = steps.map(s => "<li>" + s + "</li>").join("");
       }
     }
+    applyTheme();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     const langSel = document.getElementById("lang-select");
     if (langSel) {
-      langSel.value = langPref;
+      langSel.value = currentLang;
       langSel.addEventListener("change", () => {
-        langPref = langSel.value;
-        localStorage.setItem(LANG_KEY, langPref);
+        currentLang = langSel.value;
+        localStorage.setItem(LANG_KEY, currentLang);
         applyTranslations();
       });
     }
 
-    const themeSel = document.getElementById("theme-select");
-    if (themeSel) {
-      themeSel.value = themePref;
-      themeSel.addEventListener("change", () => {
-        themePref = themeSel.value;
+    const themeBtn = document.getElementById("theme-cycle");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        const idx = THEME_ORDER.indexOf(themePref);
+        themePref = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
         localStorage.setItem(THEME_KEY, themePref);
         applyTheme();
       });
     }
 
-    // Split download dropdown menu(s)
+    // Split download dropdown
     document.querySelectorAll("[data-split-dl]").forEach(wrap => {
       const btn = wrap.querySelector(".split-arrow");
       const menu = wrap.querySelector(".split-menu");
@@ -1500,6 +1754,7 @@ APP_JS = r"""
     });
     document.addEventListener("click", () => {
       document.querySelectorAll(".split-menu.open").forEach(m => m.classList.remove("open"));
+      document.querySelectorAll(".split-arrow").forEach(b => b.setAttribute("aria-expanded", "false"));
     });
 
     // Filter drawer toggle
@@ -1512,20 +1767,42 @@ APP_JS = r"""
       });
     }
 
-    // Unified filtering for Home & Search page
+    // Search + Multi-Filter + Dual-Handle Version Range Slider
     const searchInput = document.getElementById("pack-search");
     const cards = Array.from(document.querySelectorAll(".filterable-card"));
+    const verMin = document.getElementById("ver-min");
+    const verMax = document.getElementById("ver-max");
+    const verReadout = document.getElementById("ver-readout");
+    const verFill = document.getElementById("ver-fill");
     const params = new URLSearchParams(window.location.search);
 
     let activeType = params.get("type") || "all";
-    let activeVer = params.get("ver") || "all";
+    let activeEd = params.get("ed") || "all";
     let activeCat = params.get("cat") || "all";
-    if (searchInput && params.get("q")) {
-      searchInput.value = params.get("q");
-      if (filterDrawer && (activeType !== "all" || activeVer !== "all" || activeCat !== "all")) {
-        filterDrawer.classList.add("open");
-        if (filterBtn) filterBtn.classList.add("open");
+
+    if (searchInput && params.get("q")) searchInput.value = params.get("q");
+    if (filterDrawer && (activeType !== "all" || activeEd !== "all" || activeCat !== "all")) {
+      filterDrawer.classList.add("open");
+      if (filterBtn) filterBtn.classList.add("open");
+    }
+
+    function updateSliderVisuals() {
+      if (!verMin || !verMax) return [0, DATA.versions.length - 1];
+      let a = parseInt(verMin.value, 10);
+      let b = parseInt(verMax.value, 10);
+      if (a > b) {
+        if (document.activeElement === verMin) { verMin.value = b; a = b; }
+        else { verMax.value = a; b = a; }
       }
+      const maxIdx = DATA.versions.length - 1;
+      if (verReadout) verReadout.textContent = DATA.versions[a] + " — " + DATA.versions[b];
+      if (verFill) {
+        const leftPct = (a / maxIdx) * 100;
+        const widthPct = ((b - a) / maxIdx) * 100;
+        verFill.style.left = leftPct + "%";
+        verFill.style.width = Math.max(widthPct, 2) + "%";
+      }
+      return [a, b];
     }
 
     function syncPills(groupAttr, val) {
@@ -1535,21 +1812,26 @@ APP_JS = r"""
     }
 
     function runFilters() {
+      const [sMin, sMax] = updateSliderVisuals();
       if (!cards.length) return;
       const q = norm(searchInput ? searchInput.value : "");
       let visibleTotal = 0;
 
       cards.forEach(c => {
         const cType = c.getAttribute("data-type");
+        const cEd = c.getAttribute("data-edition");
         const cCat = c.getAttribute("data-cat");
-        const cVers = (c.getAttribute("data-vers") || "").split(",");
+        const cVmin = parseInt(c.getAttribute("data-vmin"), 10);
+        const cVmax = parseInt(c.getAttribute("data-vmax"), 10);
         const hay = norm(c.getAttribute("data-search"));
 
         const okType = activeType === "all" || cType === activeType;
-        const okVer = activeVer === "all" || cVers.includes(activeVer);
+        const okEd = activeEd === "all" || cEd === activeEd;
+        const okVer = cVmax >= sMin && cVmin <= sMax;
         const okCat = activeCat === "all" || cCat === activeCat;
         const okQ = !q || hay.includes(q);
-        const show = okType && okVer && okCat && okQ;
+
+        const show = okType && okEd && okVer && okCat && okQ;
         c.style.display = show ? "flex" : "none";
         if (show) visibleTotal++;
       });
@@ -1574,10 +1856,10 @@ APP_JS = r"""
         runFilters();
       });
     });
-    document.querySelectorAll("[data-ver-filter]").forEach(btn => {
+    document.querySelectorAll("[data-ed-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
-        activeVer = btn.getAttribute("data-ver-filter");
-        syncPills("ver-filter", activeVer);
+        activeEd = btn.getAttribute("data-ed-filter");
+        syncPills("ed-filter", activeEd);
         runFilters();
       });
     });
@@ -1589,13 +1871,15 @@ APP_JS = r"""
       });
     });
 
+    if (verMin) verMin.addEventListener("input", runFilters);
+    if (verMax) verMax.addEventListener("input", runFilters);
     if (searchInput) {
       searchInput.addEventListener("input", runFilters);
       searchInput.addEventListener("search", runFilters);
     }
 
     syncPills("type-filter", activeType);
-    syncPills("ver-filter", activeVer);
+    syncPills("ed-filter", activeEd);
     syncPills("cat-filter", activeCat);
     applyTranslations();
     runFilters();
@@ -1609,15 +1893,16 @@ def render_header(prefix: str) -> str:
 <header class="site-header">
   <div class="container header-inner">
     <a href="{prefix}index.html" class="brand">EXTRASURVIVAL</a>
-    <form class="header-search" action="{prefix}search.html" method="get" role="search">
-      <div class="search-input-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input class="search-input" type="search" name="q" data-i18n-placeholder="nav_search_placeholder" placeholder="Search ExtraSurvival..." aria-label="Search">
-      </div>
-      <a href="{prefix}search.html" class="btn-filter-toggle">
-        {SVGS['filter']}<span data-i18n="nav_filters">Filters</span>
-      </a>
-    </form>
+    <nav class="nav-links" aria-label="Categories">
+      <a class="nav-link" href="{prefix}search.html?type=datapack">{SVGS['datapack']}<span data-i18n="nav_datapacks">Datapacks</span></a>
+      <a class="nav-link" href="{prefix}search.html?type=texture">{SVGS['texture']}<span data-i18n="nav_textures">Texture Packs</span></a>
+      <a class="nav-link" href="{prefix}search.html?type=plugin">{SVGS['plugin']}<span data-i18n="nav_plugins">Plugins</span></a>
+      <a class="nav-link" href="{prefix}search.html?type=mod">{SVGS['mod']}<span data-i18n="nav_mods">Mods</span></a>
+      <a class="nav-link" href="{prefix}search.html?type=addon">{SVGS['addon']}<span data-i18n="nav_addons">Addons</span></a>
+    </nav>
+    <a href="{prefix}search.html" class="header-search-btn" aria-label="Search">
+      {SVGS['search']}<span data-i18n="nav_search">Search</span>
+    </a>
   </div>
 </header>"""
 
@@ -1627,13 +1912,12 @@ def render_footer() -> str:
         ("Instagram", "https://www.instagram.com/pinou007/", SVGS["instagram"]),
         ("TikTok", "https://www.tiktok.com/@pinou007yt", SVGS["tiktok"]),
         ("Discord (@pinou007)", "https://discord.gg/Y3w3tBsqE6", SVGS["discord"]),
-        ("Itch.io", "https://pinou007.itch.io/", SVGS["itch"]),
-        ("Spotify", "https://open.spotify.com/user/lapinou2007", SVGS["spotify"]),
+        ("YouTube", "https://www.youtube.com/@pinou007", SVGS["youtube"]),
         ("GitHub", "https://github.com/Pinou007", SVGS["github"]),
         ("contact@pinou007.fr", "mailto:contact@pinou007.fr", SVGS["email"]),
     ]
     social_html = "".join(
-        f'<a class="social-chip" href="{url}" target="_blank" rel="noopener noreferrer">{icon}<span>{label}</span></a>'
+        f'<a class="social-icon-btn" href="{url}" target="_blank" rel="noopener noreferrer" title="{label}" aria-label="{label}">{icon}</a>'
         for label, url, icon in socials
     )
     return f"""
@@ -1642,80 +1926,83 @@ def render_footer() -> str:
     <div class="footer-top">
       <div class="footer-author">
         <h3>Pinou007</h3>
-        <p data-i18n="author_bio">Indie developer &amp; Minecraft creator behind ExtraSurvival datapacks, Hyper resource packs, and upcoming Bedrock addons.</p>
+        <p data-i18n="author_bio">Creator of Minecraft datapacks, resource packs, and custom survival tools.</p>
       </div>
       <div class="social-links">
         {social_html}
       </div>
     </div>
     <div class="footer-bottom">
-      <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Built by Pinou007 for Minecraft Java &amp; Bedrock Edition. Not affiliated with Mojang or Microsoft.</p>
+      <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.</p>
       <div class="footer-controls">
-        <label class="ctrl-group">
-          <span data-i18n="theme_label" style="font-weight:700;">Theme</span>
-          <select id="theme-select" class="ctrl-select" aria-label="Theme preference">
-            <option value="system" data-i18n="theme_auto">Auto (System)</option>
-            <option value="light" data-i18n="theme_light">Light</option>
-            <option value="dark" data-i18n="theme_dark">Dark</option>
-          </select>
-        </label>
-        <label class="ctrl-group">
-          <span data-i18n="lang_label" style="font-weight:700;">Language</span>
-          <select id="lang-select" class="ctrl-select" aria-label="Language">
-            <option value="auto" data-i18n="lang_auto">Auto (Browser)</option>
-            <option value="fr">Français</option>
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="de">Deutsch</option>
-          </select>
-        </label>
+        <button id="theme-cycle" type="button" class="theme-cycle-btn" aria-label="Theme"></button>
+        <select id="lang-select" class="ctrl-select" aria-label="Language">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+          <option value="pt">Português</option>
+          <option value="it">Italiano</option>
+        </select>
       </div>
     </div>
   </div>
 </footer>"""
 
 
-def render_filter_controls(show_type: bool = True) -> str:
-    type_html = ""
-    if show_type:
-        type_html = f"""
-        <div>
-          <div class="filter-group-title" data-i18n="filter_type_label">Content Type</div>
-          <div class="filter-pills">
-            <button type="button" class="pill active" data-type-filter="all">{SVGS['all']}<span data-i18n="type_all">All</span></button>
-            <button type="button" class="pill" data-type-filter="datapack">{SVGS['datapack']}<span data-i18n="type_datapack">Datapacks</span></button>
-            <button type="button" class="pill" data-type-filter="texture">{SVGS['texture']}<span data-i18n="type_texture">Texture Packs</span></button>
-            <button type="button" class="pill" data-type-filter="bedrock">{SVGS['bedrock']}<span data-i18n="type_bedrock">Bedrock Addons</span></button>
-            <button type="button" class="pill" data-type-filter="plugin">{SVGS['plugin']}<span data-i18n="type_plugin">Plugins</span></button>
-            <button type="button" class="pill" data-type-filter="mod">{SVGS['mod']}<span data-i18n="type_mod">Mods</span></button>
-          </div>
-        </div>"""
-
+def render_filter_controls(drawer_open_default: bool = False) -> str:
+    open_cls = " open" if drawer_open_default else ""
+    ticks = "".join(f"<span>{v}</span>" for v in VERSION_STOPS)
     return f"""
     <div class="search-panel-wrap">
       <div class="controls-row">
         <div class="search-input-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <input id="pack-search" class="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search a pack, item, or version..." aria-label="Filter items">
+          {SVGS['search']}
+          <input id="pack-search" class="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search a pack, block, feature, or keyword..." aria-label="Search">
         </div>
-        <button id="filter-toggle" type="button" class="btn-filter-toggle">
+        <button id="filter-toggle" type="button" class="btn-filter-toggle{open_cls}">
           {SVGS['filter']}<span data-i18n="filter_btn">Filters</span><span>▾</span>
         </button>
       </div>
-      <div id="filter-drawer" class="filter-drawer">
+      <div id="filter-drawer" class="filter-drawer{open_cls}">
         <div class="filter-groups">
-          {type_html}
           <div>
-            <div class="filter-group-title" data-i18n="filter_ver_label">Minecraft Version</div>
+            <div class="filter-group-title" data-i18n="filter_type_label">Type</div>
             <div class="filter-pills">
-              <button type="button" class="pill active" data-ver-filter="all" data-i18n="ver_all">All Versions</button>
-              <button type="button" class="pill" data-ver-filter="v26">1.21.11 – 26.2+</button>
-              <button type="button" class="pill" data-ver-filter="v20">1.20.2 – 1.21.10</button>
-              <button type="button" class="pill" data-ver-filter="v16">1.16 – 1.20.1</button>
-              <button type="button" class="pill" data-ver-filter="v8">1.8 – 1.15.2</button>
-              <button type="button" class="pill" data-ver-filter="bedrock">Bedrock</button>
+              <button type="button" class="pill active" data-type-filter="all">{SVGS['all']}<span data-i18n="type_all">All</span></button>
+              <button type="button" class="pill" data-type-filter="datapack">{SVGS['datapack']}<span data-i18n="type_datapack">Datapacks</span></button>
+              <button type="button" class="pill" data-type-filter="texture">{SVGS['texture']}<span data-i18n="type_texture">Texture Packs</span></button>
+              <button type="button" class="pill" data-type-filter="plugin">{SVGS['plugin']}<span data-i18n="type_plugin">Plugins</span></button>
+              <button type="button" class="pill" data-type-filter="mod">{SVGS['mod']}<span data-i18n="type_mod">Mods</span></button>
+              <button type="button" class="pill" data-type-filter="addon">{SVGS['addon']}<span data-i18n="type_addon">Addons</span></button>
             </div>
           </div>
+
+          <div>
+            <div class="filter-group-title" data-i18n="filter_ed_label">Edition</div>
+            <div class="filter-pills">
+              <button type="button" class="pill active" data-ed-filter="all" data-i18n="ed_all">All</button>
+              <button type="button" class="pill" data-ed-filter="java" data-i18n="ed_java">Java Edition</button>
+              <button type="button" class="pill" data-ed-filter="bedrock" data-i18n="ed_bedrock">Bedrock Edition</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="filter-group-title">
+              <span data-i18n="filter_ver_label">Version Range</span>
+              <span id="ver-readout" class="range-readout" style="margin:0;">1.8 — 26.2+</span>
+            </div>
+            <div class="range-box">
+              <div class="dual-slider">
+                <div class="dual-track"></div>
+                <div id="ver-fill" class="dual-fill" style="left:0%;width:100%;"></div>
+                <input id="ver-min" type="range" min="0" max="{len(VERSION_STOPS)-1}" value="0" aria-label="Minimum version">
+                <input id="ver-max" type="range" min="0" max="{len(VERSION_STOPS)-1}" value="{len(VERSION_STOPS)-1}" aria-label="Maximum version">
+              </div>
+              <div class="range-ticks">{ticks}</div>
+            </div>
+          </div>
+
           <div>
             <div class="filter-group-title" data-i18n="filter_cat_label">Category</div>
             <div class="filter-pills">
@@ -1733,28 +2020,22 @@ def render_filter_controls(show_type: bool = True) -> str:
 
 
 def render_card(c: dict) -> str:
-    vers_str = ",".join(c["versions"])
-    if c["soon"]:
-        ver_chip = '<span class="tag-chip">Bedrock Edition</span><span class="tag-chip soon" data-i18n="btn_coming_soon">Coming Soon</span>'
-        btn = '<span class="mc-btn mc-btn-secondary" style="cursor:default;opacity:0.78;" data-i18n="btn_coming_soon">Coming Soon</span>'
-    elif c["type"] == "texture":
-        ver_chip = '<span class="tag-chip">Resource Pack</span><span class="tag-chip">1.8 – 26.2+</span>'
-        btn = f'<a class="mc-btn" href="{c["url"]}" data-i18n="btn_card_download">Download</a>'
-    else:
-        ver_chip = '<span class="tag-chip">Datapack</span><span class="tag-chip">1.16 – 26.2+</span>'
-        btn = f'<a class="mc-btn" href="{c["url"]}" data-i18n="btn_card_download">Download</a>'
-
+    ver_label = f"{VERSION_STOPS[c['vmin']]} – {VERSION_STOPS[c['vmax']]}"
+    fmt_tag = "Resource Pack" if c["type"] == "texture" else "Datapack"
     return f"""
-    <article class="card filterable-card" data-type="{c['type']}" data-cat="{c['cat']}" data-vers="{vers_str}" data-search="{html.escape(c['search'])}">
+    <article class="card filterable-card" data-type="{c['type']}" data-edition="{c['edition']}" data-vmin="{c['vmin']}" data-vmax="{c['vmax']}" data-cat="{c['cat']}" data-search="{html.escape(c['search'])}">
       <div class="card-head">
         <img src="./assets/icons/{c['icon']}" alt="{html.escape(c['name'])}">
         <div>
           <h3><a href="{c['url']}">{html.escape(c['name'])}</a></h3>
-          <div class="badge-row">{ver_chip}</div>
+          <div class="badge-row">
+            <span class="tag-chip">{fmt_tag}</span>
+            <span class="tag-chip">{ver_label}</span>
+          </div>
         </div>
       </div>
       <p data-item-desc="{c['id']}">{html.escape(c['desc']['en'])}</p>
-      <div class="card-actions">{btn}</div>
+      <a class="card-dl-btn" href="{c['url']}" data-i18n="btn_card_download">Download</a>
     </article>"""
 
 
@@ -1762,7 +2043,6 @@ def build_index_html() -> str:
     catalog = _catalog_items()
     dp_cards = "".join(render_card(c) for c in catalog if c["type"] == "datapack")
     tx_cards = "".join(render_card(c) for c in catalog if c["type"] == "texture")
-    bd_cards = "".join(render_card(c) for c in catalog if c["type"] == "bedrock")
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1778,41 +2058,32 @@ def build_index_html() -> str:
   <section class="hero">
     <div class="container">
       <h1 data-i18n="hero_title">UPGRADE YOUR MINECRAFT SURVIVAL</h1>
-      <p data-i18n="hero_sub">17 modular datapacks and 3 visual packs, lightweight and multiplayer-ready.</p>
+      <p data-i18n="hero_sub">Modular datapacks, crisp resource packs, and lightweight utilities crafted for solo and multiplayer survival.</p>
       <div class="hero-actions">
         <a href="#datapacks" class="mc-btn" data-i18n="hero_cta">Browse Datapacks</a>
         <a href="#textures" class="mc-btn mc-btn-secondary" data-i18n="hero_textures">Texture Packs</a>
-        <a href="#bedrock" class="mc-btn mc-btn-secondary" data-i18n="hero_bedrock">Bedrock (Soon)</a>
+        <a href="./search.html" class="mc-btn mc-btn-secondary" data-i18n="hero_all">Explore All</a>
       </div>
     </div>
   </section>
 
   <section id="datapacks" class="section container" data-section-grid>
     <div class="section-head">
-      <h2 data-i18n="dp_title">Java Edition Datapacks</h2>
-      <p data-i18n="dp_sub">17 conflict-free modular packs with automatic overlays from 1.16 to 26.2+.</p>
+      <h2 data-i18n="dp_title">Minecraft Datapacks</h2>
+      <p data-i18n="dp_sub">Clean, configurable survival packs with automatic overlays supporting 1.16 to 26.2+.</p>
     </div>
-    {render_filter_controls(show_type=True)}
+    {render_filter_controls(drawer_open_default=False)}
     <div class="grid">{dp_cards}</div>
-    <div class="empty-state" data-i18n="no_results" style="margin-top:16px;">No packs match the active filters.</div>
+    <div class="empty-state" data-i18n="no_results" style="margin-top:16px;">No content found matching these filters.</div>
   </section>
 
   <section id="textures" class="section container" data-section-grid>
     <div class="section-head">
       <h2 data-i18n="textures_title">Hyper Texture Packs</h2>
-      <p data-i18n="textures_sub">High-visibility companion resource packs for Minecraft Java Edition.</p>
+      <p data-i18n="textures_sub">High-visibility resource packs and crisp HD custom fonts.</p>
     </div>
     <div class="grid">{tx_cards}</div>
-    <div class="empty-state" data-i18n="no_results" style="margin-top:16px;">No packs match the active filters.</div>
-  </section>
-
-  <section id="bedrock" class="section container" data-section-grid>
-    <div class="section-head">
-      <h2 data-i18n="bedrock_title">Minecraft Bedrock &amp; Addons</h2>
-      <p data-i18n="bedrock_sub">Dedicated hub ready for upcoming Bedrock .mcaddon and .mcpack releases.</p>
-    </div>
-    <div class="grid">{bd_cards}</div>
-    <div class="empty-state" data-i18n="no_results" style="margin-top:16px;">No packs match the active filters.</div>
+    <div class="empty-state" data-i18n="no_results" style="margin-top:16px;">No content found matching these filters.</div>
   </section>
 </main>
 {render_footer()}
@@ -1840,13 +2111,13 @@ def build_search_html() -> str:
   <div class="section-head" style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;">
     <div>
       <h1 style="margin:0 0 6px;font-size:2rem;font-weight:900;" data-i18n="search_title">Search &amp; Filters</h1>
-      <p data-i18n="search_sub" style="margin:0;color:var(--muted);">Filter by format, version, or category.</p>
+      <p data-i18n="search_sub" style="margin:0;color:var(--muted);">Filter by format, edition, version range, and category.</p>
     </div>
     <div style="font-weight:800;color:var(--muted);"><span id="results-num">{len(catalog)}</span> <span data-i18n="results_count">results</span></div>
   </div>
-  {render_filter_controls(show_type=True)}
+  {render_filter_controls(drawer_open_default=True)}
   <div class="grid">{all_cards}</div>
-  <div id="global-empty" class="empty-state" data-i18n="no_results" style="margin-top:16px;">No packs match the active filters.</div>
+  <div id="global-empty" class="empty-state" data-i18n="no_results" style="margin-top:16px;">No content found matching these filters.</div>
 </main>
 {render_footer()}
 <script src="./data.js"></script>
@@ -1875,23 +2146,22 @@ def _build_product_page(item: dict, kind: str) -> str:
     )
 
     title = item["name"] if is_tex else item["id"]
-    ver_label = "1.8 – 26.2+" if is_tex else "1.16 – 26.2+"
+    ver_label = f"{VERSION_STOPS[item['vmin']]} – {VERSION_STOPS[item['vmax']]}"
     compat_key = "compat_tex_text" if is_tex else "compat_text"
     install_h_key = "tex_install_h" if is_tex else "install_h"
     fmt_label = "Resource Pack (.zip)" if is_tex else "Datapack (.zip)"
     cmds_html = "".join(f'<code class="cmd-code">{html.escape(c)}</code>' for c in item["cmds"])
     feat_html = "".join(f"<li>{html.escape(f)}</li>" for f in item["features"]["en"])
-    readme_html = load_readme_html(item)
+    readme_default = _build_localized_readme_html(item, "en")
 
     split_download = f"""
     <div class="split-dl" data-split-dl>
       <a href="{cf_url}" target="_blank" rel="noopener noreferrer" class="mc-btn split-main" data-i18n="btn_download_cf">Download on CurseForge</a>
-      <button type="button" class="mc-btn split-arrow" aria-haspopup="true" aria-expanded="false" aria-label="More download mirrors">▾</button>
+      <button type="button" class="mc-btn split-arrow" aria-haspopup="true" aria-expanded="false" aria-label="More platforms"><span>▾</span></button>
       <div class="split-menu" role="menu">
-        <a href="{cf_url}" target="_blank" rel="noopener noreferrer" role="menuitem"><span data-i18n="opt_curseforge">Download on CurseForge</span></a>
-        <a href="{mr_url}" target="_blank" rel="noopener noreferrer" role="menuitem"><span data-i18n="opt_modrinth">Download on Modrinth</span></a>
-        <a href="{gh_url}" target="_blank" rel="noopener noreferrer" role="menuitem"><span data-i18n="opt_github">Download on GitHub</span></a>
-        <span class="soon-item" data-i18n="opt_bedrock">Bedrock Addon (.mcaddon) — Coming Soon</span>
+        <a href="{cf_url}" target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['curseforge']}<span data-i18n="opt_curseforge">Download on CurseForge</span></a>
+        <a href="{mr_url}" target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['modrinth']}<span data-i18n="opt_modrinth">Download on Modrinth</span></a>
+        <a href="{gh_url}" target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['github']}<span data-i18n="opt_github">Download on GitHub</span></a>
       </div>
     </div>"""
 
@@ -1929,11 +2199,9 @@ def _build_product_page(item: dict, kind: str) -> str:
     <div>
       <section class="panel">
         <h2 data-i18n="overview_h">Documentation &amp; README</h2>
-        <div class="readme-body">
-          {readme_html}
+        <div id="detail-readme" class="readme-body">
+          {readme_default}
         </div>
-        {item.get("extra_html", "")}
-        {item.get("crafts_html", "")}
       </section>
       <section class="panel">
         <h2 data-i18n="commands_h">Commands &amp; Settings</h2>
@@ -1945,7 +2213,7 @@ def _build_product_page(item: dict, kind: str) -> str:
       <section class="panel">
         <h2 data-i18n="info_h">Package Info</h2>
         <div class="info-kv"><span class="info-k" data-i18n="platform_label">Format</span><span class="info-v">{fmt_label}</span></div>
-        <div class="info-kv"><span class="info-k" data-i18n="compat_label">Compatibility</span><span class="info-v" data-i18n="{compat_key}">{ver_label}</span></div>
+        <div class="info-kv"><span class="info-k" data-i18n="compat_label">Versions</span><span class="info-v" data-i18n="{compat_key}">{ver_label}</span></div>
         <div class="info-kv"><span class="info-k" data-i18n="category_label">Category</span><span class="info-v">{item['cat'].capitalize()}</span></div>
       </section>
       <section class="panel">
@@ -2015,7 +2283,7 @@ def main():
     (WS_ROOT / "index.html").write_text(REDIRECT_HTML + "\n", encoding="utf-8")
     (WS_ROOT / "404.html").write_text(REDIRECT_HTML + "\n", encoding="utf-8")
 
-    print(f"Generated site/index.html, site/search.html, {len(PACKS)} pack pages, {len(TEXTURES)} texture pages + root redirectors!")
+    print(f"Generated site/index.html, site/search.html, {len(PACKS)} pack pages ({len(LANGS)} langs), {len(TEXTURES)} texture pages!")
 
 
 if __name__ == "__main__":
