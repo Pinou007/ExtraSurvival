@@ -23,6 +23,7 @@ Clear one-line English summaries ready for [CurseForge Authors](https://authors.
 | **ExtraNoLocateBar** | Automatically disables the Minecraft 1.21.6+ multiplayer Locator Bar by default for SMP and PvP servers. |
 | **ExtraWorldHeight** | Expands Overworld build limits from Y=-2032 to Y=+2031 (4064 blocks) with configurable block placement reach. |
 | **ExtraCraftRecipes** | Adds 23 challenging endgame recipes (Elytra, Trident, Totem, Spawner, and more) unlocked directly in the recipe book. |
+| **ExtraLetterHeads** | Gives decorative alphabet letters, numbers, and symbol player heads across 52 Minecraft block themes via /function. |
 
 ## Resource Packs (Texture Packs)
 
@@ -30,4 +31,12 @@ Clear one-line English summaries ready for [CurseForge Authors](https://authors.
 | :--- | :--- |
 | **HyperXray** | High-visibility X-Ray resource pack featuring colored ore outlines, subtle cave wireframes, fullbright, and Sodium support. |
 | **HyperFonts** | Eight smoothed custom Minecraft fonts (MinecraftHD, Cyberpunk PvP, Roboto, Arial, Handwriting) with 4x HD server symbols. |
+| **HyperFonts-MinecraftHD** | Crisp HD Minecraft pixel font pack (Pixelify Sans by Stefie Justprince) keeping 4x Scale2x vanilla symbols intact. |
+| **HyperFonts-PvP** | Angular Cyberpunk PvP font pack (Oxanium by Severin Meyer) with 4x HD tintable server symbols. |
+| **HyperFonts-CyberHUD** | Futuristic sci-fi HUD font pack (Orbitron by Matt McInerney) preserving all vanilla server formatting and emojis. |
+| **HyperFonts-Roboto** | Clean modern Roboto typography pack (Christian Robertson, Apache 2.0) with 4x HD vanilla symbols. |
+| **HyperFonts-Arial** | Crisp sans-serif Arial-style font pack (Arimo by Steve Matteson, Apache 2.0) with 4x HD server symbols. |
+| **HyperFonts-Handwriting** | Readable handwritten notebook font pack (Patrick Hand by Patrick Wagesreiter) keeping vanilla symbols in 4x HD. |
+| **HyperFonts-Rounded** | Soft rounded typography pack (Fredoka by Milena Brandao) preserving multiplayer server symbols and colors. |
+| **HyperFonts-SpaceTech** | Geometric Space Tech font pack (Space Grotesk by Florian Karsten) with 4x Scale2x server symbols. |
 | **HyperBetterGrass** | Vanilla-friendly Fast Better Grass style extending top terrain and Nether Nylium textures seamlessly onto block sides. |
