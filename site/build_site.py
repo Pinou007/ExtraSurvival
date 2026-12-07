@@ -1018,7 +1018,8 @@ def md_to_html(md_text: str, pack_id: str) -> str:
                     out.append(f"</{in_list}>")
                 out.append("<ol>")
                 in_list = "ol"
-            out.append(f"<li>{_inline_md(re.sub(r'^\\d+\\.\\s+', '', s))}</li>")
+            item_txt = re.sub(r"^\d+\.\s+", "", s)
+            out.append(f"<li>{_inline_md(item_txt)}</li>")
         else:
             if in_list:
                 out.append(f"</{in_list}>")

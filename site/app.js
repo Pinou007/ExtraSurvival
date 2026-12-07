@@ -1,7 +1,7 @@
 (function() {
   const DATA = window.EXTRASURVIVAL_DATA;
-  const LANG_KEY = "extrasurvival_lang";
-  const THEME_KEY = "extrasurvival_theme";
+  const LANG_KEY = "extrasurvival_lang_pref";
+  const THEME_KEY = "extrasurvival_theme_pref";
 
   function norm(s) {
     return (s || "")
@@ -13,9 +13,8 @@
       .trim();
   }
 
-  function detectBrowserLang() {
-    const saved = localStorage.getItem(LANG_KEY);
-    if (saved && DATA.ui[saved]) return saved;
+  function resolveLang(pref) {
+    if (pref && pref !== "auto" && DATA.ui[pref]) return pref;
     const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
     for (const l of langs) {
       const code = String(l).slice(0, 2).toLowerCase();
@@ -24,23 +23,28 @@
     return "en";
   }
 
-  let currentLang = detectBrowserLang();
-  let currentTheme = localStorage.getItem(THEME_KEY) ||
-    (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  function resolveTheme(pref) {
+    if (pref === "light" || pref === "dark") return pref;
+    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark";
+  }
+
+  let langPref = localStorage.getItem(LANG_KEY) || "auto";
+  let themePref = localStorage.getItem(THEME_KEY) || "system";
+  let currentLang = resolveLang(langPref);
 
   function applyTheme() {
-    document.documentElement.setAttribute("data-theme", currentTheme);
-    const btn = document.getElementById("theme-toggle");
-    if (btn) {
-      const t = DATA.ui[currentLang] || DATA.ui.en;
-      const label = currentTheme === "dark" ? t.theme_light : t.theme_dark;
-      const sunSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
-      const moonSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>';
-      btn.innerHTML = (currentTheme === "dark" ? sunSvg : moonSvg) + "<span>" + label + "</span>";
-    }
+    document.documentElement.setAttribute("data-theme", resolveTheme(themePref));
+  }
+  applyTheme();
+
+  if (window.matchMedia) {
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      if (themePref === "system") applyTheme();
+    });
   }
 
   function applyTranslations() {
+    currentLang = resolveLang(langPref);
     const t = DATA.ui[currentLang] || DATA.ui.en;
     document.documentElement.lang = currentLang;
 
@@ -53,14 +57,12 @@
       if (t[k] !== undefined) el.setAttribute("placeholder", t[k]);
     });
 
-    // Pack & texture cards on index
-    document.querySelectorAll("[data-pack-desc]").forEach(el => {
-      const id = el.getAttribute("data-pack-desc");
-      const pk = DATA.packs.find(p => p.id === id) || DATA.textures.find(x => x.id === id);
-      if (pk && pk.desc[currentLang]) el.textContent = pk.desc[currentLang];
+    document.querySelectorAll("[data-item-desc]").forEach(el => {
+      const id = el.getAttribute("data-item-desc");
+      const item = DATA.catalog.find(x => x.id === id);
+      if (item && item.desc[currentLang]) el.textContent = item.desc[currentLang];
     });
 
-    // Product detail page
     const detailRoot = document.getElementById("pack-detail-root");
     if (detailRoot) {
       const id = detailRoot.getAttribute("data-pack-id");
@@ -69,13 +71,6 @@
       if (pk) {
         const descEl = document.getElementById("detail-desc");
         if (descEl) descEl.textContent = pk.desc[currentLang];
-        const longEl = document.getElementById("detail-long-desc");
-        if (longEl && pk.long_desc && pk.long_desc[currentLang]) {
-          longEl.innerHTML = pk.long_desc[currentLang]
-            .split("\n\n")
-            .map(par => "<p>" + par + "</p>")
-            .join("");
-        }
         const featEl = document.getElementById("detail-features");
         if (featEl && pk.features && pk.features[currentLang]) {
           featEl.innerHTML = pk.features[currentLang].map(f => "<li>" + f + "</li>").join("");
@@ -87,69 +82,141 @@
         instEl.innerHTML = steps.map(s => "<li>" + s + "</li>").join("");
       }
     }
-    applyTheme();
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    const sel = document.getElementById("lang-select");
-    if (sel) {
-      sel.value = currentLang;
-      sel.addEventListener("change", () => {
-        currentLang = sel.value;
-        localStorage.setItem(LANG_KEY, currentLang);
+    const langSel = document.getElementById("lang-select");
+    if (langSel) {
+      langSel.value = langPref;
+      langSel.addEventListener("change", () => {
+        langPref = langSel.value;
+        localStorage.setItem(LANG_KEY, langPref);
         applyTranslations();
       });
     }
 
-    const themeBtn = document.getElementById("theme-toggle");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        currentTheme = currentTheme === "dark" ? "light" : "dark";
-        localStorage.setItem(THEME_KEY, currentTheme);
+    const themeSel = document.getElementById("theme-select");
+    if (themeSel) {
+      themeSel.value = themePref;
+      themeSel.addEventListener("change", () => {
+        themePref = themeSel.value;
+        localStorage.setItem(THEME_KEY, themePref);
         applyTheme();
       });
     }
 
-    // Search & filter across both datapack cards & texture cards
-    const search = document.getElementById("pack-search");
-    const pills = document.querySelectorAll(".pill");
-    const dpEmpty = document.getElementById("dp-empty");
-    const txEmpty = document.getElementById("tx-empty");
-    let activeCat = "all";
+    // Split download dropdown menu(s)
+    document.querySelectorAll("[data-split-dl]").forEach(wrap => {
+      const btn = wrap.querySelector(".split-arrow");
+      const menu = wrap.querySelector(".split-menu");
+      if (btn && menu) {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = menu.classList.toggle("open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    });
+    document.addEventListener("click", () => {
+      document.querySelectorAll(".split-menu.open").forEach(m => m.classList.remove("open"));
+    });
 
-    function filterCards() {
-      const q = norm(search ? search.value : "");
-      let dpVisible = 0;
-      document.querySelectorAll(".dp-card").forEach(card => {
-        const cat = card.getAttribute("data-cat");
-        const hay = norm(card.getAttribute("data-search"));
-        const ok = (activeCat === "all" || cat === activeCat) && (!q || hay.includes(q));
-        card.style.display = ok ? "flex" : "none";
-        if (ok) dpVisible++;
+    // Filter drawer toggle
+    const filterBtn = document.getElementById("filter-toggle");
+    const filterDrawer = document.getElementById("filter-drawer");
+    if (filterBtn && filterDrawer) {
+      filterBtn.addEventListener("click", () => {
+        filterDrawer.classList.toggle("open");
+        filterBtn.classList.toggle("open");
       });
-      if (dpEmpty) dpEmpty.style.display = dpVisible === 0 ? "block" : "none";
-
-      let txVisible = 0;
-      document.querySelectorAll(".tx-card").forEach(card => {
-        const hay = norm(card.getAttribute("data-search"));
-        const ok = !q || hay.includes(q);
-        card.style.display = ok ? "flex" : "none";
-        if (ok) txVisible++;
-      });
-      if (txEmpty) txEmpty.style.display = txVisible === 0 ? "block" : "none";
     }
 
-    pills.forEach(p => p.addEventListener("click", () => {
-      pills.forEach(x => x.classList.remove("active"));
-      p.classList.add("active");
-      activeCat = p.getAttribute("data-filter");
-      filterCards();
-    }));
-    if (search) {
-      search.addEventListener("input", filterCards);
-      search.addEventListener("search", filterCards);
+    // Unified filtering for Home & Search page
+    const searchInput = document.getElementById("pack-search");
+    const cards = Array.from(document.querySelectorAll(".filterable-card"));
+    const params = new URLSearchParams(window.location.search);
+
+    let activeType = params.get("type") || "all";
+    let activeVer = params.get("ver") || "all";
+    let activeCat = params.get("cat") || "all";
+    if (searchInput && params.get("q")) {
+      searchInput.value = params.get("q");
+      if (filterDrawer && (activeType !== "all" || activeVer !== "all" || activeCat !== "all")) {
+        filterDrawer.classList.add("open");
+        if (filterBtn) filterBtn.classList.add("open");
+      }
     }
 
+    function syncPills(groupAttr, val) {
+      document.querySelectorAll(`[data-${groupAttr}]`).forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute(`data-${groupAttr}`) === val);
+      });
+    }
+
+    function runFilters() {
+      if (!cards.length) return;
+      const q = norm(searchInput ? searchInput.value : "");
+      let visibleTotal = 0;
+
+      cards.forEach(c => {
+        const cType = c.getAttribute("data-type");
+        const cCat = c.getAttribute("data-cat");
+        const cVers = (c.getAttribute("data-vers") || "").split(",");
+        const hay = norm(c.getAttribute("data-search"));
+
+        const okType = activeType === "all" || cType === activeType;
+        const okVer = activeVer === "all" || cVers.includes(activeVer);
+        const okCat = activeCat === "all" || cCat === activeCat;
+        const okQ = !q || hay.includes(q);
+        const show = okType && okVer && okCat && okQ;
+        c.style.display = show ? "flex" : "none";
+        if (show) visibleTotal++;
+      });
+
+      const countEl = document.getElementById("results-num");
+      if (countEl) countEl.textContent = String(visibleTotal);
+
+      document.querySelectorAll("[data-section-grid]").forEach(sec => {
+        const anyVis = Array.from(sec.querySelectorAll(".filterable-card")).some(c => c.style.display !== "none");
+        const empty = sec.querySelector(".empty-state");
+        if (empty) empty.style.display = anyVis ? "none" : "block";
+      });
+
+      const globalEmpty = document.getElementById("global-empty");
+      if (globalEmpty) globalEmpty.style.display = visibleTotal === 0 ? "block" : "none";
+    }
+
+    document.querySelectorAll("[data-type-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeType = btn.getAttribute("data-type-filter");
+        syncPills("type-filter", activeType);
+        runFilters();
+      });
+    });
+    document.querySelectorAll("[data-ver-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeVer = btn.getAttribute("data-ver-filter");
+        syncPills("ver-filter", activeVer);
+        runFilters();
+      });
+    });
+    document.querySelectorAll("[data-cat-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.getAttribute("data-cat-filter");
+        syncPills("cat-filter", activeCat);
+        runFilters();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener("input", runFilters);
+      searchInput.addEventListener("search", runFilters);
+    }
+
+    syncPills("type-filter", activeType);
+    syncPills("ver-filter", activeVer);
+    syncPills("cat-filter", activeCat);
     applyTranslations();
+    runFilters();
   });
 })();
