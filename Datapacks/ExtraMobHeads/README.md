@@ -19,24 +19,24 @@ Drop rates scale cleanly from 10% for common mobs up to 35% with Looting III on 
 
 | Mob | Head Item | Base | Looting I | Looting II | Looting III |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Ender Dragon | Dragon Head | 100% | 100% | 100% | 100% |
-| Wither | Wither Head | 100% | 100% | 100% | 100% |
-| Ghast | Ghast Head | 20% | 25% | 30% | 35% |
-| Iron Golem | Iron Golem Head | 20% | 25% | 30% | 35% |
-| Guardian | Guardian Head | 20% | 25% | 30% | 35% |
-| Mooshroom | Mooshroom Head | 15% | 19% | 23% | 27% |
-| Ocelot | Ocelot Head | 15% | 19% | 23% | 27% |
-| Villager | Villager Head | 15% | 19% | 23% | 27% |
-| Witch | Witch Head | 15% | 19% | 23% | 27% |
-| Blaze | Blaze Head | 12% | 15% | 18% | 21% |
-| Enderman | Enderman Head | 12% | 15% | 18% | 21% |
-| Cave Spider | Cave Spider Head | 12% | 15% | 18% | 21% |
-| Magma Cube | Magma Cube Head | 12% | 15% | 18% | 21% |
-| Wither Skeleton | Wither Skeleton Skull | 12% | 15% | 18% | 21% |
-| Piglin | Piglin Head | 12% | 15% | 18% | 21% |
-| Zombie / Skeleton / Creeper | Vanilla Skull / Head | 10% | 13% | 16% | 19% |
-| Cow / Pig / Sheep / Chicken | Animal Head | 10% | 13% | 16% | 19% |
-| Spider / Squid / Slime / Zombified Piglin | Mob Head | 10% | 13% | 16% | 19% |
+| 🐉 Ender Dragon | Dragon Head | 100% | 100% | 100% | 100% |
+| 💀 Wither | Wither Head | 100% | 100% | 100% | 100% |
+| 👻 Ghast | Ghast Head | 20% | 25% | 30% | 35% |
+| 🛡️ Iron Golem | Iron Golem Head | 20% | 25% | 30% | 35% |
+| 🐡 Guardian | Guardian Head | 20% | 25% | 30% | 35% |
+| 🍄 Mooshroom | Mooshroom Head | 15% | 19% | 23% | 27% |
+| 🐆 Ocelot | Ocelot Head | 15% | 19% | 23% | 27% |
+| 🧑‍🌾 Villager | Villager Head | 15% | 19% | 23% | 27% |
+| 🧙 Witch | Witch Head | 15% | 19% | 23% | 27% |
+| 🔥 Blaze | Blaze Head | 12% | 15% | 18% | 21% |
+| 🟣 Enderman | Enderman Head | 12% | 15% | 18% | 21% |
+| 🕷️ Cave Spider | Cave Spider Head | 12% | 15% | 18% | 21% |
+| 🟧 Magma Cube | Magma Cube Head | 12% | 15% | 18% | 21% |
+| 🖤 Wither Skeleton | Wither Skeleton Skull | 12% | 15% | 18% | 21% |
+| 🐷 Piglin | Piglin Head | 12% | 15% | 18% | 21% |
+| 🧟 Zombie / 💀 Skeleton / 💚 Creeper | Vanilla Skull / Head | 10% | 13% | 16% | 19% |
+| 🐮 Cow / 🐷 Pig / 🐑 Sheep / 🐔 Chicken | Animal Head | 10% | 13% | 16% | 19% |
+| 🕷️ Spider / 🦑 Squid / 🟢 Slime / 🐷 Zombified Piglin | Mob Head | 10% | 13% | 16% | 19% |
 
 ## Drop Probabilities
 

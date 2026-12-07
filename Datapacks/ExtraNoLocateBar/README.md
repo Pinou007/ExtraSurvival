@@ -1,3 +1,5 @@
+![ExtraNoLocateBar Overview](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraNoLocateBar/images/overview.png)
+
 # ExtraNoLocateBar
 
 ![ExtraNoLocateBar icon](./icon.png)

@@ -81,7 +81,7 @@
     if (detailRoot) {
       const id = detailRoot.getAttribute("data-pack-id");
       const kind = detailRoot.getAttribute("data-pack-kind");
-      const pk = DATA.packs.find(p => p.id === id) || DATA.textures.find(x => x.id === id);
+      const pk = DATA.packs.find(p => p.id === id) || DATA.textures.find(x => x.id === id) || (DATA.plugins || []).find(pl => pl.id === id);
       if (pk) {
         const descEl = document.getElementById("detail-desc");
         if (descEl && pk.desc[currentLang]) descEl.textContent = pk.desc[currentLang];
@@ -96,7 +96,7 @@
       }
       const instEl = document.getElementById("detail-install");
       if (instEl) {
-        const steps = kind === "texture" ? t.tex_install_steps : t.install_steps;
+        const steps = kind === "plugin" ? (t.plugin_install_steps || t.install_steps) : (kind === "texture" ? t.tex_install_steps : t.install_steps);
         instEl.innerHTML = steps.map(s => "<li>" + s + "</li>").join("");
       }
     }
@@ -299,9 +299,9 @@
         shuffled[j] = tmp;
       }
       carouselTrack.innerHTML = shuffled.map(item => {
-        const vMinStr = DATA.versionStops[item.vmin] || "1.16";
-        const vMaxStr = DATA.versionStops[item.vmax] || "26.2+";
-        const fmt = item.type === "texture" ? "Resource Pack" : "Datapack";
+        const vMinStr = DATA.versions[item.vmin] || "1.16";
+        const vMaxStr = DATA.versions[item.vmax] || "26.2+";
+        const fmt = item.type === "plugin" ? "Plugin" : (item.type === "texture" ? "Resource Pack" : "Datapack");
         return `<a class="carousel-card" href="${item.url}">` +
           `<img src="./assets/icons/${item.icon}" alt="${item.name}">` +
           `<div class="carousel-card-meta">` +
@@ -330,38 +330,41 @@
       carouselTrack.addEventListener("mouseleave", () => { autoTimer = setInterval(() => moveCarousel(1), 3800); });
     }
 
-    // Bug Report Form -> pre-filled GitHub Issue
+    // Bug Report Form -> pre-filled from URL params when coming from a product page
     const bugForm = document.getElementById("bug-report-form");
-    const bugItemSel = document.getElementById("bug-item");
-    if (bugItemSel && DATA.catalog) {
-      DATA.catalog.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = item.name;
-        opt.textContent = `${item.name} (${item.type === "texture" ? "Resource Pack" : "Datapack"})`;
-        bugItemSel.appendChild(opt);
-      });
+    const bugTypeInp = document.getElementById("bug-type");
+    const bugItemInp = document.getElementById("bug-item");
+    if (bugTypeInp && params.get("type")) {
+      bugTypeInp.value = params.get("type");
+    }
+    if (bugItemInp && params.get("pack")) {
+      bugItemInp.value = params.get("pack");
     }
     if (bugForm) {
       bugForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const bType = (document.getElementById("bug-type") || {}).value || "Datapack";
-        const bItem = (document.getElementById("bug-item") || {}).value || "General";
+        const bType = (bugTypeInp || {}).value || "Datapack";
+        const bItem = ((bugItemInp || {}).value || "").trim() || "General";
         const bVer = (document.getElementById("bug-ver") || {}).value || "";
         const bEnv = (document.getElementById("bug-env") || {}).value || "";
+        const bSev = (document.getElementById("bug-severity") || {}).value || "Normal";
+        const bAddons = ((document.getElementById("bug-addons") || {}).value || "").trim();
+        const bLogs = ((document.getElementById("bug-logs") || {}).value || "").trim();
         const bSum = ((document.getElementById("bug-summary") || {}).value || "").trim();
         const bDesc = ((document.getElementById("bug-desc") || {}).value || "").trim();
         const title = `[Bug][${bItem}] ${bSum || "Issue report"}`;
-        const body = [
+        const bodyLines = [
           `**Type:** ${bType}`,
-          `**Pack / Project:** ${bItem}`,
+          `**Pack / Plugin:** ${bItem}`,
           `**Minecraft Version:** ${bVer}`,
           `**Environment:** ${bEnv}`,
-          "",
-          "### Description",
-          bDesc,
-        ].join("\n");
+          `**Severity:** ${bSev}`,
+        ];
+        if (bAddons) bodyLines.push(`**Installed Addons / Mods / Plugins:** ${bAddons}`);
+        bodyLines.push("", "### Description & Steps to Reproduce", bDesc);
+        if (bLogs) bodyLines.push("", "### Error / Console Logs", "```", bLogs, "```");
         const ghUrl = "https://github.com/Pinou007/ExtraSurvival/issues/new?title=" +
-          encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+          encodeURIComponent(title) + "&body=" + encodeURIComponent(bodyLines.join("\n"));
         window.open(ghUrl, "_blank", "noopener");
       });
     }

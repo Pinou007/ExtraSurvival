@@ -11,7 +11,7 @@ WS_ROOT = ROOT.parent
 # 1. 6-LANGUAGE TRANSLATIONS (FR / EN / ES / DE / PT / IT)
 # ============================================================================
 
-VERSION_STOPS = ["1.8", "1.12", "1.16", "1.17", "1.18", "1.19", "1.20.2", "1.20.5", "1.21.6", "26.2+"]
+VERSION_STOPS = ["1.8", "1.12", "1.16", "1.17", "1.18", "1.19", "1.20.2", "1.20.5", "1.21.2", "1.21.6", "26.2+"]
 
 UI_I18N = {
     "fr": {
@@ -26,7 +26,20 @@ UI_I18N = {
         "bug_env": "Environnement / Serveur",
         "bug_summary": "Titre court du bug",
         "bug_desc": "Description détaillée & étapes pour reproduire",
+        "bug_severity": "Impact / Gravité",
+        "bug_addons": "Autres packs / plugins / mods installés (optionnel)",
+        "bug_logs": "Message d'erreur ou logs console (optionnel)",
         "bug_submit": "Envoyer sur GitHub",
+        "btn_report_pack": "Signaler un bug pour ce pack",
+        "plugins_title": "Plugins Bukkit / Paper / Folia",
+        "plugins_sub": "Plugins ultra-optimisés pour serveurs Spigot, Paper, Purpur, Folia et Leaf (1.8 – 26.2+).",
+        "plugin_install_h": "Installation (Plugin)",
+        "plugin_install_steps": [
+            "Téléchargez le fichier .jar depuis CurseForge.",
+            "Placez le .jar dans le dossier /plugins/ de votre serveur.",
+            "Redémarrez le serveur (Spigot, Paper, Purpur, Folia ou Leaf).",
+            "Configurez config.yml et utilisez la commande de rechargement."
+        ],
         "nav_datapacks": "Datapacks",
         "nav_textures": "Packs de textures",
         "nav_plugins": "Plugins",
@@ -118,7 +131,20 @@ UI_I18N = {
         "bug_env": "Environment / Loader",
         "bug_summary": "Short Bug Title",
         "bug_desc": "Detailed Description & Steps to Reproduce",
+        "bug_severity": "Severity / Impact",
+        "bug_addons": "Other packs / plugins / mods installed (optional)",
+        "bug_logs": "Error message or console logs (optional)",
         "bug_submit": "Submit on GitHub",
+        "btn_report_pack": "Report a bug for this pack",
+        "plugins_title": "Bukkit / Paper / Folia Plugins",
+        "plugins_sub": "Ultra-optimized server plugins for Spigot, Paper, Purpur, Folia & Leaf (1.8 – 26.2+).",
+        "plugin_install_h": "Installation (Plugin)",
+        "plugin_install_steps": [
+            "Download the .jar file from CurseForge.",
+            "Drop the .jar into your server's /plugins/ folder.",
+            "Restart your server (Spigot, Paper, Purpur, Folia, or Leaf).",
+            "Edit config.yml and run the plugin reload command."
+        ],
         "nav_datapacks": "Datapacks",
         "nav_textures": "Texture Packs",
         "nav_plugins": "Plugins",
@@ -602,7 +628,7 @@ def _d(fr: str, en: str, es: str, de: str, pt: str, it: str) -> dict:
 
 PACKS = [
     {
-        "id": "ExtraHyperSurvival", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "survival",
+        "id": "ExtraHyperSurvival", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "survival",
         "desc": _d(
             "Le pack tout-en-un combinant les modules ExtraSurvival sans aucun conflit de loot tables.",
             "All-in-one bundle combining all ExtraSurvival modules with zero loot table conflicts.",
@@ -630,7 +656,7 @@ PACKS = [
         "cmds": ["/function extranophantoms:enable", "/function extraantimobgrief:settings", "/function extracraftrecipes:list", "/function extramultitool:give_diamond"],
     },
     {
-        "id": "ExtraNoPhantoms", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "survival",
+        "id": "ExtraNoPhantoms", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "survival",
         "desc": _d(
             "Désactive le spawn naturel et manuel des fantômes avec avertissement dans le chat.",
             "Disables natural and manual phantom spawning with a clear chat warning on spawn egg use.",
@@ -658,7 +684,7 @@ PACKS = [
         "cmds": ["/function extranophantoms:disable", "/function extranophantoms:enable", "/function extranophantoms:status"],
     },
     {
-        "id": "ExtraAntiMobGrief", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "survival",
+        "id": "ExtraAntiMobGrief", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "survival",
         "desc": _d(
             "Empêche Creepers, Endermen, Ghasts, Withers et Zombies de détruire vos blocs, avec option fantômes.",
             "Prevents Creepers, Endermen, Ghasts, Withers, and Zombies from griefing blocks, with optional phantom toggle.",
@@ -686,7 +712,7 @@ PACKS = [
         "cmds": ["/function extraantimobgrief:settings", "/function extraantimobgrief:phantoms_on", "/function extraantimobgrief:phantoms_off", "/function extraantimobgrief:disable", "/function extraantimobgrief:enable"],
     },
     {
-        "id": "ExtraMobHeads", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "drops",
+        "id": "ExtraMobHeads", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "drops",
         "desc": _d(
             "Chance équilibrée de drop de tête sur les mobs tués, augmentée par Butin (Looting).",
             "Balanced mob head drops on player kills boosted by Looting while keeping vanilla drops.",
@@ -724,7 +750,7 @@ PACKS = [
         ),
     },
     {
-        "id": "ExtraMobEggDrops", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "drops",
+        "id": "ExtraMobEggDrops", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "drops",
         "desc": _d(
             "Permet d'obtenir l'œuf de spawn officiel de n'importe quel mob avec un taux rare.",
             "Grants a rare chance to drop the official spawn egg for every mob on player kills.",
@@ -760,7 +786,7 @@ PACKS = [
         ),
     },
     {
-        "id": "ExtraPlayerHeadDrop", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "drops",
+        "id": "ExtraPlayerHeadDrop", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "drops",
         "desc": _d(
             "Fait tomber la tête du joueur vaincu avec son skin exact lors d'un combat PvP.",
             "Drops the defeated player's head with their live skin during PvP combat.",
@@ -788,7 +814,7 @@ PACKS = [
         "cmds": ["/function extraplayerheaddrop:disable", "/function extraplayerheaddrop:enable", "/function extraplayerheaddrop:status"],
     },
     {
-        "id": "ExtraOldPvP", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "combat",
+        "id": "ExtraOldPvP", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "combat",
         "desc": _d(
             "Restaure le PvP spam-click façon Minecraft 1.8 en supprimant le cooldown d'attaque.",
             "Restores 1.8-style spam-click PvP by removing the weapon attack cooldown.",
@@ -816,7 +842,7 @@ PACKS = [
         "cmds": ["/function extraoldpvp:disable", "/function extraoldpvp:enable", "/function extraoldpvp:status"],
     },
     {
-        "id": "ExtraMobHealthBar", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "combat",
+        "id": "ExtraMobHealthBar", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "combat",
         "desc": _d(
             "Affiche des cœurs ❤ au-dessus des mobs frappés puis restaure leur état normal après 5 secondes.",
             "Displays dynamic heart emojis ❤ above damaged mobs and hides cleanly after 5 seconds.",
@@ -844,7 +870,7 @@ PACKS = [
         "cmds": ["/function extramobhealthbar:disable", "/function extramobhealthbar:enable", "/function extramobhealthbar:status"],
     },
     {
-        "id": "ExtraDeathBan", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "combat",
+        "id": "ExtraDeathBan", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "combat",
         "desc": _d(
             "Verrouille les joueurs morts 30 min (configurable) en Spectateur sur leur bloc de mort avec Title.",
             "Locks dead players in Spectator on their death block with a live MM:SS countdown title.",
@@ -872,7 +898,7 @@ PACKS = [
         "cmds": ["/function extradeathban:set_30m", "/function extradeathban:set_10m", "/function extradeathban:set_5m", "/function extradeathban:unban_all"],
     },
     {
-        "id": "ExtraMultitool", "type": "datapack", "edition": "java", "vmin": 3, "vmax": 9, "cat": "utility",
+        "id": "ExtraMultitool", "type": "datapack", "edition": "java", "vmin": 3, "vmax": 10, "cat": "utility",
         "desc": _d(
             "OmniTool (Pierre à Netherite) qui s'adapte en Pioche, Hache, Pelle, Houe ou Épée en gardant les enchants.",
             "Adaptive OmniTool (Stone to Netherite) switching cleanly between Pickaxe, Axe, Shovel, Hoe & Sword keeping enchants.",
@@ -900,7 +926,7 @@ PACKS = [
         "cmds": ["/function extramultitool:give_stone", "/function extramultitool:give_iron", "/function extramultitool:give_diamond", "/function extramultitool:give_netherite"],
     },
     {
-        "id": "ExtraEnderPocket", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "utility",
+        "id": "ExtraEnderPocket", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "utility",
         "desc": _d(
             "Objet Ender Pocket non-posable pour ouvrir un stockage portable partout, y compris Nether et End.",
             "Non-placeable Ender Pocket item opening portable storage anywhere, including Nether & End.",
@@ -928,7 +954,7 @@ PACKS = [
         "cmds": ["/function extraenderpocket:give", "/function extraenderpocket:disable", "/function extraenderpocket:enable"],
     },
     {
-        "id": "ExtraStackUnlocker", "type": "datapack", "edition": "java", "vmin": 7, "vmax": 9, "cat": "utility",
+        "id": "ExtraStackUnlocker", "type": "datapack", "edition": "java", "vmin": 7, "vmax": 10, "cat": "utility",
         "desc": _d(
             "Débloque les stacks jusqu'à 64 ou 99 pour perles d'ender, potions, livres enchantés, totems, etc.",
             "Unlocks stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books & Totems.",
@@ -956,7 +982,7 @@ PACKS = [
         "cmds": ["/function extrastackunlocker:set_64", "/function extrastackunlocker:set_99", "/function extrastackunlocker:set_16"],
     },
     {
-        "id": "ExtraMineableSpawner", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "utility",
+        "id": "ExtraMineableSpawner", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "utility",
         "desc": _d(
             "Permet de miner les spawners à la pioche en conservant le type de mob.",
             "Allows mining Monster Spawners while keeping their exact mob type when placed back.",
@@ -984,7 +1010,7 @@ PACKS = [
         "cmds": ["/function extramineablespawner:disable", "/function extramineablespawner:enable", "/function extramineablespawner:status"],
     },
     {
-        "id": "ExtraSleepAnytime", "type": "datapack", "edition": "java", "vmin": 3, "vmax": 9, "cat": "survival",
+        "id": "ExtraSleepAnytime", "type": "datapack", "edition": "java", "vmin": 3, "vmax": 10, "cat": "survival",
         "desc": _d(
             "Cliquez sur un lit à tout moment (même en plein jour) pour passer directement une journée.",
             "Click a bed anytime (even in daytime) to skip a full day (+24000 ticks) and clear weather.",
@@ -1012,7 +1038,7 @@ PACKS = [
         "cmds": ["/function extrasleepanytime:disable", "/function extrasleepanytime:enable", "/function extrasleepanytime:status"],
     },
     {
-        "id": "ExtraNoLocateBar", "type": "datapack", "edition": "java", "vmin": 8, "vmax": 9, "cat": "survival",
+        "id": "ExtraNoLocateBar", "type": "datapack", "edition": "java", "vmin": 9, "vmax": 10, "cat": "survival",
         "desc": _d(
             "Désactive automatiquement la Locator Bar multijoueur ajoutée en 1.21.6+.",
             "Automatically disables the 1.21.6+ multiplayer Locator Bar gamerule by default.",
@@ -1040,7 +1066,7 @@ PACKS = [
         "cmds": ["/function extranolocatebar:disable", "/function extranolocatebar:enable", "/function extranolocatebar:status"],
     },
     {
-        "id": "ExtraWorldHeight", "type": "datapack", "edition": "java", "vmin": 4, "vmax": 9, "cat": "world",
+        "id": "ExtraWorldHeight", "type": "datapack", "edition": "java", "vmin": 4, "vmax": 10, "cat": "world",
         "desc": _d(
             "Étend la hauteur de construction de Y=-2032 à Y=+2031 avec portée de pose réglable.",
             "Expands Overworld build height from Y=-2032 to Y=+2031 (4064 blocks) with configurable reach.",
@@ -1068,7 +1094,7 @@ PACKS = [
         "cmds": ["/function extraworldheight:reach_8", "/function extraworldheight:reach_12", "/function extraworldheight:reach_20", "/function extraworldheight:reach_default"],
     },
     {
-        "id": "ExtraCraftRecipes", "type": "datapack", "edition": "java", "vmin": 5, "vmax": 9, "cat": "world",
+        "id": "ExtraCraftRecipes", "type": "datapack", "edition": "java", "vmin": 5, "vmax": 10, "cat": "world",
         "desc": _d(
             "Ajoute 23 recettes endgame exigeantes (Élytres, Trident, Totem, Spawner...) dans le livre de recettes.",
             "Adds 23 challenging endgame recipes (Elytra, Trident, Totem, Spawner...) unlocked in the recipe book.",
@@ -1096,7 +1122,7 @@ PACKS = [
         "cmds": ["/function extracraftrecipes:list", "/function extracraftrecipes:enable", "/function extracraftrecipes:disable"],
     },
     {
-        "id": "ExtraLetterHeads", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "world",
+        "id": "ExtraLetterHeads", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "world",
         "desc": _d(
             "Têtes décoratives de lettres (A–Z), chiffres (0–9) et symboles sur 52 thèmes Minecraft via /function.",
             "Decorative alphabet letters (A–Z), numbers (0–9), and symbol player heads across 52 themes via /function.",
@@ -1136,7 +1162,7 @@ PACKS = [
 TEXTURES = [
     {
         "id": "HyperXray", "name": "HyperXray", "slug": "hyperxray", "repo": "HyperXray",
-        "type": "texture", "edition": "java", "vmin": 0, "vmax": 9, "cat": "utility",
+        "type": "texture", "edition": "java", "vmin": 0, "vmax": 10, "cat": "utility",
         "desc": _d(
             "X-Ray haute visibilité : minerais détourés en couleur, grottes wireframe, fullbright et support Sodium.",
             "High-visibility X-Ray with colored ore outlines, subtle cave wireframes, fullbright & Sodium support.",
@@ -1176,7 +1202,7 @@ TEXTURES = [
     },
     {
         "id": "HyperFonts", "name": "HyperFonts", "slug": "hyperfonts", "repo": "HyperFonts",
-        "type": "texture", "edition": "java", "vmin": 0, "vmax": 9, "cat": "utility",
+        "type": "texture", "edition": "java", "vmin": 0, "vmax": 10, "cat": "utility",
         "desc": _d(
             "8 polices lissées (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) avec symboles serveurs 4x HD.",
             "8 smoothed custom fonts (MinecraftHD, Cyberpunk PvP, Roboto, Arial...) with 4x HD server symbols.",
@@ -1219,7 +1245,7 @@ TEXTURES = [
     },
     {
         "id": "HyperBetterGrass", "name": "HyperBetterGrass", "slug": "hyperbettergrass", "repo": "HyperBetterGrass",
-        "type": "texture", "edition": "java", "vmin": 0, "vmax": 9, "cat": "world",
+        "type": "texture", "edition": "java", "vmin": 0, "vmax": 10, "cat": "world",
         "desc": _d(
             "Style Fast Better Grass étendu à l'Overworld et au Nether (Nylium) avec textures 100 % vanilla.",
             "Fast Better Grass style extended to Overworld terrain and Nether Nylium using pure vanilla textures.",
@@ -1254,6 +1280,155 @@ TEXTURES = [
                 ["Crimson & Warped Nylium", "Nylium top texture extended down sides", "Netherrack"],
             ],
         ),
+    },
+    {
+        "id": "HyperFullbright+", "name": "HyperFullbright+", "slug": "hyperfullbright", "repo": "HyperFullbright",
+        "icon_file": "hyperfullbright.png",
+        "type": "texture", "edition": "java", "vmin": 8, "vmax": 10, "cat": "utility",
+        "desc": _d(
+            "Éclaire les grottes sombres et détoure chaque minerai pour miner sans effort (1.21.2+).",
+            "Make mining effortless! Light up the dark and outline every ore so you can spot them from a distance (1.21.2+).",
+            "Ilumina cuevas oscuras y resalta cada mineral para minar sin esfuerzo (1.21.2+).",
+            "Erhellt dunkle Höhlen und umrandet jedes Erz für müheloses Mining (1.21.2+).",
+            "Ilumina cavernas escuras e destaca cada minério para minerar com facilidade (1.21.2+).",
+            "Illumina le grotte buie ed evidenzia ogni minerale per scavare senza sforzo (1.21.2+).",
+        ),
+        "long_desc": _d(
+            "HyperFullbright+ transforme votre monde Minecraft en un environnement clair et lumineux sans mod requis : vision de plein jour dans les grottes, minerais détourés, menus lisibles et compatibilité totale Vanilla, OptiFine, Fabric, Iris, Sodium et Lunar (1.21.2 et plus récent).",
+            "HyperFullbright+ transforms your Minecraft world into a bright and clear environment with no mods required: daylight-like cave vision, outlined ores, readable UI/fonts, and full compatibility with Vanilla, OptiFine, Fabric, Iris, Sodium, and Lunar across 1.21.2+.",
+            "Transforma tu mundo en un entorno luminoso sin mods: visión diurna en cuevas y minerales con bordes claros en 1.21.2+.",
+            "Macht Höhlen taghell ganz ohne Mods: klare Erzumrisse, lesbare Menüs und kompatibel mit Vanilla, Sodium, OptiFine und Iris ab 1.21.2+.",
+            "Transforma cavernas escuras em ambientes claros sem mods, com minérios destacados em 1.21.2+.",
+            "Rende ogni grotta luminosa senza mod con minerali evidenziati e piena compatibilità 1.21.2+.",
+        ),
+        "features": _d(
+            ["Minerais détourés haute visibilité", "Vision pleine lumière sans mod (Vanilla 1.21.2+)", "Compatible OptiFine, Sodium, Iris, Fabric & Lunar", "Menus et polices parfaitement lisibles"],
+            ["Every valuable ore outlined", "Daylight-like cave vision (Vanilla 1.21.2+)", "Works with OptiFine, Fabric, Iris, Sodium & Lunar", "Clean readable UI and fonts"],
+            ["Minerales con contorno", "Visión diurna sin mods (1.21.2+)", "Compatible Sodium, Iris y OptiFine", "Interfaz clara"],
+            ["Klare Erzumrisse", "Taghelle Höhlen ohne Mods (1.21.2+)", "OptiFine, Sodium, Iris & Lunar", "Saubere Menüs"],
+            ["Minérios contornados", "Visão clara sem mods (1.21.2+)", "Compatível Sodium, Iris e OptiFine", "Interface legível"],
+            ["Minerali evidenziati", "Visione chiara senza mod (1.21.2+)", "Compatibile Sodium, Iris e OptiFine", "Interfaccia leggibile"],
+        ),
+        "cmds": ["Options → Resource Packs → Activate HyperFullbright+ (1.21.2+)"],
+    },
+]
+
+PLUGINS = [
+    {
+        "id": "pReport", "name": "pReport", "slug": "preport", "icon_file": "periport.png",
+        "type": "plugin", "edition": "java", "vmin": 0, "vmax": 10, "cat": "utility",
+        "desc": _d(
+            "Suite complète de signalements, sanctions (Warn/Mute/Ban), casier judiciaire et bot Discord JDA (1.8 – 26.2+).",
+            "Ultra-optimized cross-version report suite featuring player sanctions, interactive GUIs, criminal history & Discord JDA sync (1.8 – 26.2+).",
+            "Sistema optimizado de reportes, sanciones, historial y bot de Discord JDA (1.8 – 26.2+).",
+            "Hochoptimierte Report-, Sanktions-, Strafregister- und Discord-JDA-Suite für 1.8 – 26.2+.",
+            "Suite completa de denúncias, sanções, histórico e bot Discord JDA (1.8 – 26.2+).",
+            "Suite completa per segnalazioni, sanzioni, storico e bot Discord JDA (1.8 – 26.2+).",
+        ),
+        "long_desc": _d(
+            "pReport offre une gestion complète des signalements joueurs/bugs, sanctions (Warn/Mute/Ban) avec écran de ban personnalisable, filtre anti-insultes, GUIs interactives, base SQLite/MySQL (HikariCP) et synchronisation bidirectionnelle avec un bot Discord JDA 5.0 (logs de chat .txt, avatars 3D, slash commands) sur Spigot, Paper, Purpur, Leaf et Folia de la 1.8 à la 26.2+.",
+            "pReport provides complete control over player & bug reports, automated Warn/Mute/Ban sanctions, criminal history GUI (/preport history), forbidden-word auto-warn filters, HikariCP SQLite/MySQL storage, PlaceholderAPI support, and two-way Discord JDA bot synchronization across Spigot, Paper, Purpur, Leaf, and Folia from 1.8 through 26.2+.",
+            "Control completo de reportes, sanciones, historial en GUI, filtro automático de chat y sincronización con Discord JDA en Spigot/Paper/Folia.",
+            "Vollständiges Report- & Sanktionssystem mit GUI, Schimpfwortfilter, SQLite/MySQL und Discord-JDA-Bot für Spigot, Paper, Purpur, Leaf & Folia.",
+            "Controle completo de reports, sanções, histórico, filtro de palavras e bot Discord JDA.",
+            "Gestione completa di segnalazioni, sanzioni, storico GUI, filtro chat e bot Discord JDA.",
+        ),
+        "features": _d(
+            ["Support 1.8 – 26.2+ (Spigot, Paper, Purpur, Folia, Leaf)", "Workflow Claim-First & rapports clôturés immuables", "Bot Discord JDA bidirectionnel + logs chat .txt", "Casier joueur (/preport history), SQLite/MySQL & PlaceholderAPI"],
+            ["Cross-version 1.8 – 26.2+ (Spigot, Paper, Purpur, Folia, Leaf)", "Claim-First & immutable closed reports workflow", "Two-way Discord JDA bot + chat_logs .txt", "Criminal history GUI, SQLite/MySQL & PlaceholderAPI"],
+            ["Compatible 1.8 – 26.2+", "Bot Discord JDA", "Historial y filtro automático", "SQLite/MySQL & PlaceholderAPI"],
+            ["1.8 – 26.2+ kompatibel", "Discord JDA Bot", "Strafregister-GUI", "SQLite/MySQL & PlaceholderAPI"],
+            ["Compatível 1.8 – 26.2+", "Bot Discord JDA", "Histórico em GUI", "SQLite/MySQL & PlaceholderAPI"],
+            ["Compatibile 1.8 – 26.2+", "Bot Discord JDA", "Storico in GUI", "SQLite/MySQL & PlaceholderAPI"],
+        ),
+        "cmds": ["/report <user|bug> <reason>", "/preport", "/preport history <player>", "/preport warn|mute|ban <player>", "/preport reload"],
+    },
+    {
+        "id": "pTabs", "name": "pTabs", "slug": "ptabs", "icon_file": "ptab.png",
+        "type": "plugin", "edition": "java", "vmin": 0, "vmax": 10, "cat": "utility",
+        "desc": _d(
+            "Tablist animée 80 slots, Scoreboard sans clignotement, BossBars individuelles, ActionBar et MOTD avec support Folia & Bedrock.",
+            "All-in-one display suite: smooth animated tablists, flicker-free scoreboards, per-player bossbars, actionbars & native Folia/Bedrock support.",
+            "Tablist animada de 80 slots, scoreboard sin parpadeo, bossbars y soporte Folia/Bedrock.",
+            "Animierte 80-Slot-Tablist, flimmerfreies Scoreboard, BossBars, ActionBars & Folia/Bedrock.",
+            "Tablist animada 80 slots, scoreboard, bossbars individuais e suporte Folia/Bedrock.",
+            "Tablist animata 80 slot, scoreboard, bossbar individuali e supporto Folia/Bedrock.",
+        ),
+        "long_desc": _d(
+            "pTabs gère tout l'affichage serveur de la 1.8 à la 26.2+ (Spigot, Paper, Purpur, Folia, Leaf) : animations inline 20 FPS (<animate gradient...>), 80 slots de Tablist avec tri par poids (weight.<number>), Scoreboards multi-conditions sans numéros rouges (Paper NumberFormat), BossBars 100 % individuelles, détection Bedrock/Geyser et importateur automatique depuis TAB (/ptabs import all).",
+            "pTabs handles all server display elements from 1.8 through 26.2+ on Spigot, Paper, Purpur, Folia, and Leaf: smooth 20FPS inline color/gradient animations, 80-slot custom tablist layouts sorted by weight, flicker-free conditional scoreboards, per-player BossBars, Floodgate/Geyser Bedrock integration, and a 1-command TAB config importer (/ptabs import all).",
+            "Suite completa de visualización con animaciones 20FPS, tablist 80 slots, soporte Bedrock e importador de TAB.",
+            "Komplette Display-Suite mit 20FPS-Animationen, 80-Slot-Tablist, Floodgate-Bedrock-Support & TAB-Importer.",
+            "Suite visual completa com animações 20FPS, suporte Bedrock e importador de configurações TAB.",
+            "Suite grafica completa con animazioni 20FPS, supporto Bedrock e importatore TAB.",
+        ),
+        "features": _d(
+            ["Tablist 80 slots & animations 20 FPS", "Scoreboard sans clignotement + masquage des numéros", "BossBars individuelles, ActionBar, MOTD & Welcome", "Importateur TAB (/ptabs import all) + Folia & Bedrock"],
+            ["80-slot Tablist & 20FPS inline animations", "Flicker-free Scoreboard + blank numbers", "Per-player BossBars, ActionBar, MOTD & Welcome", "TAB importer (/ptabs import all) + Folia & Bedrock"],
+            ["Tablist 80 slots y animaciones 20FPS", "Scoreboard sin parpadeo", "BossBars individuales y MOTD", "Importador TAB + Folia/Bedrock"],
+            ["80-Slot-Tablist & 20FPS-Animationen", "Flimmerfreies Scoreboard", "Individuelle BossBars", "TAB-Importer + Folia/Bedrock"],
+            ["Tablist 80 slots e animações", "Scoreboard sem flicker", "BossBars individuais", "Importador TAB + Folia/Bedrock"],
+            ["Tablist 80 slot e animazioni", "Scoreboard fluido", "BossBar individuali", "Importatore TAB + Folia/Bedrock"],
+        ),
+        "cmds": ["/ptabs", "/ptabs import all", "/ptabs toggle <tb|sb|bs> [player]", "/ptabs reload"],
+    },
+    {
+        "id": "pCPS", "name": "pCPS", "slug": "pcps", "icon_file": "pcps.png",
+        "type": "plugin", "edition": "java", "vmin": 0, "vmax": 10, "cat": "combat",
+        "desc": _d(
+            "Limiteur de CPS fair-play avec BossBars fluides, plafonnement strict, multiplicateurs de clics et Top 10 (1.8 – 26.2+).",
+            "Fair-play CPS limitation plugin with smooth BossBars, hard click rate capping, contextual limits, click multipliers & Top 10 leaderboards.",
+            "Limitador de CPS justo con BossBars fluidas, límites contextuales y Top 10.",
+            "Fairplay-CPS-Limiter mit BossBars, Kontextlimits, Multiplikatoren und Top-10-Rangliste.",
+            "Limitador de CPS justo com BossBars, limites contextuais e ranking Top 10.",
+            "Limitatore CPS fair-play con BossBar, limiti contestuali e classifica Top 10.",
+        ),
+        "long_desc": _d(
+            "pCPS garantit le fair-play de la 1.8 à la 26.2+ sur Spigot, Paper, Purpur, Folia et Leaf : contrôle séparé clic gauche/droit, BossBars temps réel, limites contextuelles (sneak, eau, pose de blocs), multiplicateurs Double-CPS, Top 10 en GUI 54 slots, webhooks Discord avec avatars 3D et intégration PlaceholderAPI.",
+            "pCPS enforces fair click limits from 1.8 through 26.2+ on Spigot, Paper, Purpur, Folia, and Leaf: separate Left/Right CPS capping with burst allowance, real-time smooth BossBars, contextual overrides (sneaking, water, block placing), Double-CPS bonus multipliers, 54-slot Top 10 Leaderboard GUI, Discord Webhooks, and PlaceholderAPI.",
+            "Control preciso de CPS izquierdo y derecho con BossBars, multiplicadores, Top 10 y webhooks Discord.",
+            "Präzises Links-/Rechtsklick-Limit mit BossBars, Double-CPS-Boni, Top-10-GUI und Discord-Webhooks.",
+            "Controle separado de CPS esquerdo/direito com BossBars, bônus e ranking Top 10.",
+            "Controllo preciso CPS sinistro/destro con BossBar, bonus, Top 10 e webhook Discord.",
+        ),
+        "features": _d(
+            ["Plafond CPS gauche/droit + tolérance de burst", "Limites contextuelles (sneak, eau, pose de blocs)", "Classement Top 10 en GUI 54 slots & Double-CPS", "BossBars fluides, Webhooks Discord & PlaceholderAPI"],
+            ["Hard Left/Right CPS cap + burst allowance", "Contextual overrides (sneak, water, placing)", "54-slot Top 10 GUI & Double-CPS multipliers", "Smooth BossBars, Discord Webhooks & PlaceholderAPI"],
+            ["Límite estricto izquierda/derecha", "Límites contextuales", "Top 10 GUI y Double-CPS", "Discord Webhooks y PAPI"],
+            ["Links/Rechts CPS-Limit", "Kontext-Regeln", "Top-10-GUI & Double-CPS", "Discord-Webhooks & PAPI"],
+            ["Limite esquerdo/direito", "Regras contextuais", "Ranking Top 10 e bônus", "Discord Webhooks e PAPI"],
+            ["Limite sinistro/destro", "Regole contestuali", "Classifica Top 10 e bonus", "Discord Webhook e PAPI"],
+        ),
+        "cmds": ["/cps", "/pcps", "/pcps leaderboard <LEFT|RIGHT|TOTAL>", "/pcps add-double-cps <player> <mult> <LEFT|RIGHT|BOTH>", "/pcps reload"],
+    },
+    {
+        "id": "pThrone", "name": "pThrone", "slug": "pthrone", "icon_file": "pthrone.png",
+        "type": "plugin", "edition": "java", "vmin": 0, "vmax": 10, "cat": "combat",
+        "desc": _d(
+            "Plugin King of the Hill (KOTH) & conquête de Trône avec récompenses, 28 niveaux, affichages 3D et BossBars (1.8 – 26.2+).",
+            "King of the Hill & Throne Conquest plugin with configurable rewards, 28-level progression, 3D displays, team bonuses & anti-AFK.",
+            "Plugin KOTH y conquista de tronos con recompensas, 28 niveles, displays 3D y anti-AFK.",
+            "KOTH- & Thron-Eroberungs-Plugin mit 28 Leveln, 3D-Displays, Team-Boni und Anti-AFK.",
+            "Plugin KOTH e conquista de trono com recompensas, 28 níveis, displays 3D e anti-AFK.",
+            "Plugin KOTH e conquista del trono con ricompense, 28 livelli, display 3D e anti-AFK.",
+        ),
+        "long_desc": _d(
+            "pThrone anime vos Warzones, Factions, Towny ou Survie : un seul joueur (ou équipe) peut occuper le trône pour remporter des récompenses progressives sur 28 niveaux, avec affichages 3D modernes (1.19.4+) ou ArmorStand (1.8–1.12), éditeur GUI (/pthrone), items flottants, BossBars, anti-AFK et compatibilité Vault/PlaceholderAPI.",
+            "pThrone brings Warzone, Factions, Towny, and Survival servers to life: capture and hold Thrones for configurable rewards, climb a 28-level progression system, use modern 3D Display Entities (1.19.4+) with legacy ArmorStand fallback (1.8–1.12), edit everything via /pthrone GUI, plus Team/Faction speedups, BossBars, and Anti-AFK.",
+            "Anima tu Warzone con tronos capturables, 28 niveles de progresión, editor GUI y soporte Vault/PAPI.",
+            "Bringt Action in Warzones: 28 Level, Ingame-GUI-Editor (/pthrone), 3D-Displays und Anti-AFK.",
+            "Movimenta sua Warzone com tronos capturáveis, 28 níveis, editor GUI e suporte Vault/PAPI.",
+            "Anima la tua Warzone con troni conquistabili, 28 livelli, editor GUI e supporto Vault/PAPI.",
+        ),
+        "features": _d(
+            ["Capture de trône KOTH solo ou en équipe", "Progression sur 28 niveaux & récompenses YML", "Affichages 3D (1.19.4+) & fallback ArmorStand (1.8+)", "Éditeur GUI (/pthrone), BossBars & Anti-AFK"],
+            ["Solo or Team/Faction Throne conquest", "28-level progression & per-throne YML config", "3D Display Entities (1.19.4+) & ArmorStand (1.8+)", "GUI Editor (/pthrone), BossBars & Anti-AFK"],
+            ["Conquista KOTH solo o en equipo", "Progresión de 28 niveles", "Displays 3D y ArmorStand", "Editor GUI y Anti-AFK"],
+            ["Solo- oder Team-Eroberung", "28-Level-Fortschritt", "3D-Displays & ArmorStand", "GUI-Editor & Anti-AFK"],
+            ["Conquista solo ou em equipe", "Sistema de 28 níveis", "Displays 3D e ArmorStand", "Editor GUI e Anti-AFK"],
+            ["Conquista solo o in team", "Sistema a 28 livelli", "Display 3D e ArmorStand", "Editor GUI e Anti-AFK"],
+        ),
+        "cmds": ["/pthrone", "/pthrone level", "/pthrone create <name>", "/pthrone set pos1|pos2 <name>", "/pthrone reload"],
     },
 ]
 
@@ -1563,6 +1738,11 @@ a { color: inherit; text-decoration: none; }
 .mc-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 420px; }
 .mc-table th, .mc-table td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; }
 .mc-table th { background: var(--surface-2); font-weight: 800; }
+.mini-mob-icon {
+  width: 22px; height: 22px; border-radius: 4px; vertical-align: middle;
+  margin-right: 8px; image-rendering: pixelated; border: 1px solid var(--border);
+}
+.bug-btn-row { margin-top: 20px; display: flex; justify-content: flex-start; }
 .craft-overview-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); margin: 14px 0; }
 .craft-inline-img { width: 100%; max-width: 290px; border-radius: 6px; border: 1px solid var(--border); margin: 8px 0 14px; display: block; }
 .info-kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
@@ -1690,23 +1870,67 @@ def _build_localized_readme_html(item: dict, lang: str) -> str:
     t = UI_I18N[lang]
     pid = item["id"]
     is_tex = item["type"] == "texture"
+    is_plug = item["type"] == "plugin"
     desc = item["long_desc"][lang]
     feats = "".join(f"<li>{html.escape(f)}</li>" for f in item["features"][lang])
     cmds = "".join(f"<li><code class='inline-code'>{html.escape(c)}</code></li>" for c in item["cmds"])
-    steps = t["tex_install_steps"] if is_tex else t["install_steps"]
+    steps = (
+        t.get("plugin_install_steps", t["install_steps"])
+        if is_plug
+        else (t["tex_install_steps"] if is_tex else t["install_steps"])
+    )
     install_li = "".join(f"<li>{html.escape(s)}</li>" for s in steps)
+
+    def _cell_with_icon(cell: str, row_idx: int) -> str:
+        esc = html.escape(cell)
+        if pid == "ExtraMobHeads" and row_idx >= 0:
+            icon_map = [
+                "zombie", "blaze", "mooshroom", "ghast", "ender_dragon",
+            ]
+            if row_idx < len(icon_map):
+                return f'<img src="../assets/mobs/{icon_map[row_idx]}.png" class="mini-mob-icon" alt="">{esc}'
+        elif pid == "ExtraMobEggDrops" and row_idx >= 0:
+            icon_map = ["egg_passive", "egg_hostile", "egg_rare"]
+            if row_idx < len(icon_map):
+                return f'<img src="../assets/mobs/{icon_map[row_idx]}.png" class="mini-mob-icon" alt="">{esc}'
+        return esc
 
     table_html = ""
     if "table" in item:
         headers, rows = item["table"]
         th = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
-        tb = "".join("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>" for r in rows)
+        tb = "".join(
+            "<tr>"
+            + "".join(
+                f"<td>{_cell_with_icon(c, idx) if ci == 0 else html.escape(c)}</td>"
+                for ci, c in enumerate(r)
+            )
+            + "</tr>"
+            for idx, r in enumerate(rows)
+        )
         table_html = f'<div class="table-scroll"><table class="mc-table"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
 
     compat_table = ""
     min_ver = VERSION_STOPS[item["vmin"]]
-    if is_tex:
+    if is_plug:
         compat_table = f"""
+        <div class="table-scroll"><table class="mc-table">
+          <thead><tr><th>Platform</th><th>Minecraft Java</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline-code">Spigot / Paper / Purpur / Folia / Leaf (.jar)</code></td><td>{min_ver} – 26.2+</td></tr>
+          </tbody>
+        </table></div>"""
+    elif is_tex:
+        if item["vmin"] >= 6:
+            compat_table = f"""
+        <div class="table-scroll"><table class="mc-table">
+          <thead><tr><th>Archive</th><th>Minecraft Java</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline-code">{pid}-{min_ver}+.zip</code></td><td>{min_ver} – 26.2+</td></tr>
+          </tbody>
+        </table></div>"""
+        else:
+            compat_table = f"""
         <div class="table-scroll"><table class="mc-table">
           <thead><tr><th>Archive</th><th>Minecraft Java</th></tr></thead>
           <tbody>
@@ -1764,14 +1988,19 @@ def _build_localized_readme_html(item: dict, lang: str) -> str:
 
     if pid == "ExtraMobHeads":
         mob_rows = [
-            ("Ender Dragon", "Dragon Head", "100%", "100%", "100%", "100%"),
-            ("Wither", "Wither Head", "100%", "100%", "100%", "100%"),
-            ("Ghast / Iron Golem / Guardian", "Mob Head", "20%", "25%", "30%", "35%"),
-            ("Mooshroom / Ocelot / Villager / Witch", "Mob Head", "15%", "19%", "23%", "27%"),
-            ("Blaze / Enderman / Cave Spider / Magma Cube / Wither Skeleton / Piglin", "Head / Skull", "12%", "15%", "18%", "21%"),
-            ("Zombie / Skeleton / Creeper / Cow / Pig / Sheep / Chicken / Spider / Squid / Slime / Zombified Piglin", "Head / Skull", "10%", "13%", "16%", "19%"),
+            ("ender_dragon", "Ender Dragon", "Dragon Head", "100%", "100%", "100%", "100%"),
+            ("wither", "Wither", "Wither Head", "100%", "100%", "100%", "100%"),
+            ("ghast", "Ghast / Iron Golem / Guardian", "Mob Head", "20%", "25%", "30%", "35%"),
+            ("mooshroom", "Mooshroom / Ocelot / Villager / Witch", "Mob Head", "15%", "19%", "23%", "27%"),
+            ("blaze", "Blaze / Enderman / Cave Spider / Magma Cube / Wither Skeleton / Piglin", "Head / Skull", "12%", "15%", "18%", "21%"),
+            ("zombie", "Zombie / Skeleton / Creeper / Cow / Pig / Sheep / Chicken / Spider / Squid / Slime", "Head / Skull", "10%", "13%", "16%", "19%"),
         ]
-        m_tb = "".join("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>" for r in mob_rows)
+        m_tb = "".join(
+            f'<tr><td><img src="../assets/mobs/{ico}.png" class="mini-mob-icon" alt="">{html.escape(mob)}</td>'
+            + "".join(f"<td>{html.escape(c)}</td>" for c in rest)
+            + "</tr>"
+            for ico, mob, *rest in mob_rows
+        )
         table_html += (
             '<div class="table-scroll" style="margin-top:14px;"><table class="mc-table">'
             "<thead><tr><th>Mob</th><th>Head Item</th><th>Base</th><th>Looting I</th><th>Looting II</th><th>Looting III</th></tr></thead>"
@@ -1795,9 +2024,15 @@ def _build_localized_readme_html(item: dict, lang: str) -> str:
 
 def _catalog_items() -> list[dict]:
     items = []
-    for item in PACKS + TEXTURES:
-        is_tex = item["type"] == "texture"
-        url = f"./textures/{item['slug']}.html" if is_tex else f"./packs/{item['id'].lower()}.html"
+    for item in PACKS + TEXTURES + PLUGINS:
+        t_kind = item["type"]
+        if t_kind == "texture":
+            url = f"./textures/{item['slug']}.html"
+        elif t_kind == "plugin":
+            url = f"./plugins/{item['slug']}.html"
+        else:
+            url = f"./packs/{item['id'].lower()}.html"
+        icon_file = item.get("icon_file", f"{item['id']}.png")
         search_txt = " ".join(
             [item["id"], item["type"], item["edition"], item["cat"]]
             + [item["desc"][l] for l in LANGS]
@@ -1805,13 +2040,13 @@ def _catalog_items() -> list[dict]:
         )
         items.append({
             "id": item["id"],
-            "name": item["id"],
+            "name": item.get("name", item["id"]),
             "type": item["type"],
             "edition": item["edition"],
             "vmin": item["vmin"],
             "vmax": item["vmax"],
             "cat": item["cat"],
-            "icon": f"{item['id']}.png",
+            "icon": icon_file,
             "url": url,
             "desc": item["desc"],
             "search": search_txt,
@@ -1821,13 +2056,14 @@ def _catalog_items() -> list[dict]:
 
 def build_data_js() -> str:
     readmes = {}
-    for item in PACKS + TEXTURES:
+    for item in PACKS + TEXTURES + PLUGINS:
         readmes[item["id"]] = {lang: _build_localized_readme_html(item, lang) for lang in LANGS}
     payload = {
         "ui": UI_I18N,
         "versions": VERSION_STOPS,
         "packs": PACKS,
         "textures": TEXTURES,
+        "plugins": PLUGINS,
         "catalog": _catalog_items(),
         "readmes": readmes,
     }
@@ -1918,7 +2154,7 @@ APP_JS = r"""
     if (detailRoot) {
       const id = detailRoot.getAttribute("data-pack-id");
       const kind = detailRoot.getAttribute("data-pack-kind");
-      const pk = DATA.packs.find(p => p.id === id) || DATA.textures.find(x => x.id === id);
+      const pk = DATA.packs.find(p => p.id === id) || DATA.textures.find(x => x.id === id) || (DATA.plugins || []).find(pl => pl.id === id);
       if (pk) {
         const descEl = document.getElementById("detail-desc");
         if (descEl && pk.desc[currentLang]) descEl.textContent = pk.desc[currentLang];
@@ -1933,7 +2169,7 @@ APP_JS = r"""
       }
       const instEl = document.getElementById("detail-install");
       if (instEl) {
-        const steps = kind === "texture" ? t.tex_install_steps : t.install_steps;
+        const steps = kind === "plugin" ? (t.plugin_install_steps || t.install_steps) : (kind === "texture" ? t.tex_install_steps : t.install_steps);
         instEl.innerHTML = steps.map(s => "<li>" + s + "</li>").join("");
       }
     }
@@ -2136,9 +2372,9 @@ APP_JS = r"""
         shuffled[j] = tmp;
       }
       carouselTrack.innerHTML = shuffled.map(item => {
-        const vMinStr = DATA.versionStops[item.vmin] || "1.16";
-        const vMaxStr = DATA.versionStops[item.vmax] || "26.2+";
-        const fmt = item.type === "texture" ? "Resource Pack" : "Datapack";
+        const vMinStr = DATA.versions[item.vmin] || "1.16";
+        const vMaxStr = DATA.versions[item.vmax] || "26.2+";
+        const fmt = item.type === "plugin" ? "Plugin" : (item.type === "texture" ? "Resource Pack" : "Datapack");
         return `<a class="carousel-card" href="${item.url}">` +
           `<img src="./assets/icons/${item.icon}" alt="${item.name}">` +
           `<div class="carousel-card-meta">` +
@@ -2167,38 +2403,41 @@ APP_JS = r"""
       carouselTrack.addEventListener("mouseleave", () => { autoTimer = setInterval(() => moveCarousel(1), 3800); });
     }
 
-    // Bug Report Form -> pre-filled GitHub Issue
+    // Bug Report Form -> pre-filled from URL params when coming from a product page
     const bugForm = document.getElementById("bug-report-form");
-    const bugItemSel = document.getElementById("bug-item");
-    if (bugItemSel && DATA.catalog) {
-      DATA.catalog.forEach(item => {
-        const opt = document.createElement("option");
-        opt.value = item.name;
-        opt.textContent = `${item.name} (${item.type === "texture" ? "Resource Pack" : "Datapack"})`;
-        bugItemSel.appendChild(opt);
-      });
+    const bugTypeInp = document.getElementById("bug-type");
+    const bugItemInp = document.getElementById("bug-item");
+    if (bugTypeInp && params.get("type")) {
+      bugTypeInp.value = params.get("type");
+    }
+    if (bugItemInp && params.get("pack")) {
+      bugItemInp.value = params.get("pack");
     }
     if (bugForm) {
       bugForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const bType = (document.getElementById("bug-type") || {}).value || "Datapack";
-        const bItem = (document.getElementById("bug-item") || {}).value || "General";
+        const bType = (bugTypeInp || {}).value || "Datapack";
+        const bItem = ((bugItemInp || {}).value || "").trim() || "General";
         const bVer = (document.getElementById("bug-ver") || {}).value || "";
         const bEnv = (document.getElementById("bug-env") || {}).value || "";
+        const bSev = (document.getElementById("bug-severity") || {}).value || "Normal";
+        const bAddons = ((document.getElementById("bug-addons") || {}).value || "").trim();
+        const bLogs = ((document.getElementById("bug-logs") || {}).value || "").trim();
         const bSum = ((document.getElementById("bug-summary") || {}).value || "").trim();
         const bDesc = ((document.getElementById("bug-desc") || {}).value || "").trim();
         const title = `[Bug][${bItem}] ${bSum || "Issue report"}`;
-        const body = [
+        const bodyLines = [
           `**Type:** ${bType}`,
-          `**Pack / Project:** ${bItem}`,
+          `**Pack / Plugin:** ${bItem}`,
           `**Minecraft Version:** ${bVer}`,
           `**Environment:** ${bEnv}`,
-          "",
-          "### Description",
-          bDesc,
-        ].join("\n");
+          `**Severity:** ${bSev}`,
+        ];
+        if (bAddons) bodyLines.push(`**Installed Addons / Mods / Plugins:** ${bAddons}`);
+        bodyLines.push("", "### Description & Steps to Reproduce", bDesc);
+        if (bLogs) bodyLines.push("", "### Error / Console Logs", "```", bLogs, "```");
         const ghUrl = "https://github.com/Pinou007/ExtraSurvival/issues/new?title=" +
-          encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+          encodeURIComponent(title) + "&body=" + encodeURIComponent(bodyLines.join("\n"));
         window.open(ghUrl, "_blank", "noopener");
       });
     }
@@ -2216,8 +2455,7 @@ def render_header(prefix: str) -> str:
       <a class="nav-link" href="{prefix}search.html?type=texture">{SVGS['texture']}<span data-i18n="nav_textures">Texture Packs</span></a>
       <a class="nav-link" href="{prefix}search.html?type=plugin">{SVGS['plugin']}<span data-i18n="nav_plugins">Plugins</span></a>
       <a class="nav-link" href="{prefix}search.html?type=mod">{SVGS['mod']}<span data-i18n="nav_mods">Mods</span></a>
-      <a class="nav-link" href="{prefix}search.html?type=addon">{SVGS['addon']}<span data-i18n="nav_addons">Addons</span></a>
-      <a class="nav-link nav-link-bug" href="{prefix}bug-report.html">{SVGS['bug']}<span data-i18n="nav_bug">Report a Bug</span></a>"""
+      <a class="nav-link" href="{prefix}search.html?type=addon">{SVGS['addon']}<span data-i18n="nav_addons">Addons</span></a>"""
     return f"""
 <header class="site-header">
   <div class="container header-inner">
@@ -2239,7 +2477,7 @@ def render_header(prefix: str) -> str:
 </header>"""
 
 
-def render_footer() -> str:
+def render_footer(prefix: str = "./") -> str:
     socials = [
         ("Instagram", "https://www.instagram.com/pinou007/", SVGS["instagram"]),
         ("TikTok", "https://www.tiktok.com/@pinou007yt", SVGS["tiktok"]),
@@ -2267,6 +2505,7 @@ def render_footer() -> str:
     <div class="footer-bottom">
       <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.</p>
       <div class="footer-controls">
+        <a href="{prefix}bug-report.html" class="nav-link" style="padding:6px 10px;">{SVGS['bug']}<span data-i18n="nav_bug">Report a Bug</span></a>
         <button id="theme-cycle" type="button" class="theme-cycle-btn" aria-label="Theme"></button>
         <select id="lang-select" class="ctrl-select" aria-label="Language">
           <option value="fr">Français</option>
@@ -2353,7 +2592,7 @@ def render_filter_controls(drawer_open_default: bool = False) -> str:
 
 def render_card(c: dict) -> str:
     ver_label = f"{VERSION_STOPS[c['vmin']]} – {VERSION_STOPS[c['vmax']]}"
-    fmt_tag = "Resource Pack" if c["type"] == "texture" else "Datapack"
+    fmt_tag = "Plugin" if c["type"] == "plugin" else ("Resource Pack" if c["type"] == "texture" else "Datapack")
     return f"""
     <article class="card filterable-card" data-type="{c['type']}" data-edition="{c['edition']}" data-vmin="{c['vmin']}" data-vmax="{c['vmax']}" data-cat="{c['cat']}" data-search="{html.escape(c['search'])}">
       <div class="card-head">
@@ -2375,6 +2614,7 @@ def build_index_html() -> str:
     catalog = _catalog_items()
     dp_cards = "".join(render_card(c) for c in catalog if c["type"] == "datapack")
     tx_cards = "".join(render_card(c) for c in catalog if c["type"] == "texture")
+    pl_cards = "".join(render_card(c) for c in catalog if c["type"] == "plugin")
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -2432,6 +2672,15 @@ def build_index_html() -> str:
     <div class="grid">{tx_cards}</div>
     <div class="empty-state" data-i18n="no_results" style="margin-top:16px;">No content found matching these filters.</div>
   </section>
+
+  <section id="plugins" class="section container" data-section-grid>
+    <div class="section-head">
+      <h2 data-i18n="plugins_title">Bukkit / Paper / Folia Plugins</h2>
+      <p data-i18n="plugins_sub">Ultra-optimized server plugins for Spigot, Paper, Purpur, Folia &amp; Leaf (1.8 – 26.2+).</p>
+    </div>
+    <div class="grid">{pl_cards}</div>
+    <div class="empty-state" data-i18n="no_results" style="margin-top:16px;">No content found matching these filters.</div>
+  </section>
 </main>
 {render_footer()}
 <script src="./data.js"></script>
@@ -2474,32 +2723,39 @@ def build_search_html() -> str:
 
 
 def _build_product_page(item: dict, kind: str) -> str:
+    from urllib.parse import quote
     is_tex = kind == "texture"
-    slug_cf = item["slug"] if is_tex else item["id"].lower()
-    cf_url = (
-        f"https://www.curseforge.com/minecraft/texture-packs/{slug_cf}"
-        if is_tex
-        else f"https://www.curseforge.com/minecraft/data-packs/{slug_cf}"
-    )
-    mr_url = (
-        f"https://modrinth.com/resourcepack/{slug_cf}"
-        if is_tex
-        else f"https://modrinth.com/datapack/{slug_cf}"
-    )
-    gh_url = (
-        f"https://github.com/Pinou007/{item['repo']}/releases/latest"
-        if is_tex
-        else "https://github.com/Pinou007/ExtraSurvival/releases/latest"
-    )
+    is_plug = kind == "plugin"
+    slug_cf = item["slug"] if (is_tex or is_plug) else item["id"].lower()
+    if is_plug:
+        cf_url = f"https://www.curseforge.com/minecraft/bukkit-plugins/{slug_cf}"
+        mr_url = f"https://modrinth.com/plugin/{slug_cf}"
+        gh_url = "https://github.com/Pinou007"
+        install_h_key = "plugin_install_h"
+        fmt_label = "Plugin (.jar)"
+        bug_type_param = "Plugin"
+    elif is_tex:
+        cf_url = f"https://www.curseforge.com/minecraft/texture-packs/{slug_cf}"
+        mr_url = f"https://modrinth.com/resourcepack/{slug_cf}"
+        gh_url = f"https://github.com/Pinou007/{item['repo']}/releases/latest"
+        install_h_key = "tex_install_h"
+        fmt_label = "Resource Pack (.zip)"
+        bug_type_param = "Resource Pack"
+    else:
+        cf_url = f"https://www.curseforge.com/minecraft/data-packs/{slug_cf}"
+        mr_url = f"https://modrinth.com/datapack/{slug_cf}"
+        gh_url = "https://github.com/Pinou007/ExtraSurvival/releases/latest"
+        install_h_key = "install_h"
+        fmt_label = "Datapack (.zip)"
+        bug_type_param = "Datapack"
 
-    title = item["name"] if is_tex else item["id"]
+    title = item.get("name", item["id"])
+    icon_file = item.get("icon_file", f"{item['id']}.png")
     ver_label = f"{VERSION_STOPS[item['vmin']]} – {VERSION_STOPS[item['vmax']]}"
-    compat_key = "compat_tex_text" if is_tex else "compat_text"
-    install_h_key = "tex_install_h" if is_tex else "install_h"
-    fmt_label = "Resource Pack (.zip)" if is_tex else "Datapack (.zip)"
     cmds_html = "".join(f'<code class="cmd-code">{html.escape(c)}</code>' for c in item["cmds"])
     feat_html = "".join(f"<li>{html.escape(f)}</li>" for f in item["features"]["en"])
     readme_default = _build_localized_readme_html(item, "en")
+    bug_href = f"../bug-report.html?pack={quote(title)}&type={quote(bug_type_param)}"
 
     split_download = f"""
     <div class="split-dl" data-split-dl>
@@ -2528,7 +2784,7 @@ def _build_product_page(item: dict, kind: str) -> str:
       <a href="../index.html" data-i18n="back_home" style="color:var(--mc-green-hi);font-weight:700;display:inline-block;margin-bottom:14px;">← Back to home</a>
       <div class="pack-hero-inner">
         <div class="pack-title-row">
-          <img src="../assets/icons/{item['id']}.png" alt="{title}">
+          <img src="../assets/icons/{icon_file}" alt="{title}">
           <div>
             <h1>{title}</h1>
             <p id="detail-desc" class="pack-tagline">{html.escape(item['desc']['en'])}</p>
@@ -2553,6 +2809,9 @@ def _build_product_page(item: dict, kind: str) -> str:
       <section class="panel">
         <h2 data-i18n="commands_h">Commands &amp; Settings</h2>
         <div class="cmd-list">{cmds_html}</div>
+        <div class="bug-btn-row">
+          <a href="{bug_href}" class="mc-btn mc-btn-secondary">{SVGS['bug']}<span data-i18n="btn_report_pack">Report a bug for this pack</span></a>
+        </div>
       </section>
     </div>
 
@@ -2560,7 +2819,7 @@ def _build_product_page(item: dict, kind: str) -> str:
       <section class="panel">
         <h2 data-i18n="info_h">Package Info</h2>
         <div class="info-kv"><span class="info-k" data-i18n="platform_label">Format</span><span class="info-v">{fmt_label}</span></div>
-        <div class="info-kv"><span class="info-k" data-i18n="compat_label">Versions</span><span class="info-v" data-i18n="{compat_key}">{ver_label}</span></div>
+        <div class="info-kv"><span class="info-k" data-i18n="compat_label">Versions</span><span class="info-v">Java {ver_label}</span></div>
         <div class="info-kv"><span class="info-k" data-i18n="category_label">Category</span><span class="info-v">{item['cat'].capitalize()}</span></div>
       </section>
       <section class="panel">
@@ -2574,7 +2833,7 @@ def _build_product_page(item: dict, kind: str) -> str:
     </aside>
   </main>
 </div>
-{render_footer()}
+{render_footer("../")}
 <script src="../data.js"></script>
 <script src="../app.js"></script>
 </body>
@@ -2629,14 +2888,13 @@ def build_bug_report_html() -> str:
       <select id="bug-type" class="bug-select" required>
         <option value="Datapack">Datapack</option>
         <option value="Resource Pack">Resource Pack</option>
+        <option value="Plugin">Plugin</option>
         <option value="Website">Website</option>
       </select>
     </div>
     <div class="bug-field">
-      <label for="bug-item" data-i18n="bug_item">Affected Pack / Page</label>
-      <select id="bug-item" class="bug-select" required>
-        <option value="Website">Website / ExtraSurvival Site</option>
-      </select>
+      <label for="bug-item" data-i18n="bug_item">Affected Pack / Plugin</label>
+      <input id="bug-item" class="bug-input" type="text" placeholder="e.g. HyperXray, ExtraMobHeads, pReport, ExtraSurvival Site..." required>
     </div>
     <div class="bug-field">
       <label for="bug-ver" data-i18n="bug_ver">Minecraft Version</label>
@@ -2647,9 +2905,21 @@ def build_bug_report_html() -> str:
       <select id="bug-env" class="bug-select" required>
         <option value="Singleplayer (Vanilla)">Singleplayer (Vanilla)</option>
         <option value="Dedicated Server (Vanilla)">Dedicated Server (Vanilla)</option>
-        <option value="Paper / Purpur / Spigot">Paper / Purpur / Spigot</option>
-        <option value="Fabric / Forge / NeoForge">Fabric / Forge / NeoForge</option>
+        <option value="Paper / Purpur / Spigot / Folia">Paper / Purpur / Spigot / Folia</option>
+        <option value="Fabric / Forge / NeoForge / Sodium">Fabric / Forge / NeoForge / Sodium</option>
       </select>
+    </div>
+    <div class="bug-field">
+      <label for="bug-severity" data-i18n="bug_severity">Severity / Impact</label>
+      <select id="bug-severity" class="bug-select" required>
+        <option value="Normal (Gameplay bug / visual glitch)">Normal (Gameplay bug / visual glitch)</option>
+        <option value="Minor (Typo / UI / suggestion)">Minor (Typo / UI / suggestion)</option>
+        <option value="Major (Feature broken / crash / console error)">Major (Feature broken / crash / console error)</option>
+      </select>
+    </div>
+    <div class="bug-field">
+      <label for="bug-addons" data-i18n="bug_addons">Other packs / plugins / mods installed (optional)</label>
+      <input id="bug-addons" class="bug-input" type="text" placeholder="e.g. Sodium 0.6, Iris, LuckPerms, PlaceholderAPI...">
     </div>
     <div class="bug-field">
       <label for="bug-summary" data-i18n="bug_summary">Short Summary</label>
@@ -2658,6 +2928,10 @@ def build_bug_report_html() -> str:
     <div class="bug-field">
       <label for="bug-desc" data-i18n="bug_desc">Steps to Reproduce &amp; Details</label>
       <textarea id="bug-desc" class="bug-textarea" placeholder="What happened? What did you expect?" required></textarea>
+    </div>
+    <div class="bug-field">
+      <label for="bug-logs" data-i18n="bug_logs">Error message or console logs (optional)</label>
+      <textarea id="bug-logs" class="bug-textarea" style="min-height:80px;" placeholder="Paste any error or console snippet here..."></textarea>
     </div>
     <div>
       <button type="submit" class="mc-btn" data-i18n="bug_submit">Open Bug Report on GitHub</button>
@@ -2675,6 +2949,7 @@ def main():
     ROOT.mkdir(parents=True, exist_ok=True)
     (ROOT / "packs").mkdir(parents=True, exist_ok=True)
     (ROOT / "textures").mkdir(parents=True, exist_ok=True)
+    (ROOT / "plugins").mkdir(parents=True, exist_ok=True)
     (ROOT / "assets").mkdir(parents=True, exist_ok=True)
 
     hf_prev = WS_ROOT / "HyperFonts" / "preview.png"
@@ -2692,11 +2967,13 @@ def main():
         (ROOT / "packs" / f"{p['id'].lower()}.html").write_text(_build_product_page(p, "datapack"), encoding="utf-8")
     for t in TEXTURES:
         (ROOT / "textures" / f"{t['slug']}.html").write_text(_build_product_page(t, "texture"), encoding="utf-8")
+    for pl in PLUGINS:
+        (ROOT / "plugins" / f"{pl['slug']}.html").write_text(_build_product_page(pl, "plugin"), encoding="utf-8")
 
     (WS_ROOT / "index.html").write_text(REDIRECT_HTML + "\n", encoding="utf-8")
     (WS_ROOT / "404.html").write_text(REDIRECT_HTML + "\n", encoding="utf-8")
 
-    print(f"Generated site/index.html, site/search.html, {len(PACKS)} pack pages ({len(LANGS)} langs), {len(TEXTURES)} texture pages!")
+    print(f"Generated site/index.html, site/search.html, site/bug-report.html, {len(PACKS)} pack pages, {len(TEXTURES)} texture pages, {len(PLUGINS)} plugin pages ({len(LANGS)} langs)!")
 
 
 if __name__ == "__main__":

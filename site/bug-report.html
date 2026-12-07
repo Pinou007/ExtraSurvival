@@ -18,7 +18,6 @@
       <a class="nav-link" href="./search.html?type=plugin"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 01-8 0V5zM8 12v2.5"/></svg><span data-i18n="nav_plugins">Plugins</span></a>
       <a class="nav-link" href="./search.html?type=mod"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg><span data-i18n="nav_mods">Mods</span></a>
       <a class="nav-link" href="./search.html?type=addon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v3H2zm1 4h10v6H3zm2 1.5v3h6v-3z"/></svg><span data-i18n="nav_addons">Addons</span></a>
-      <a class="nav-link nav-link-bug" href="./bug-report.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M5 7H2M11 7h3M5 10H2M11 10h3M6.5 3.5L5 2M9.5 3.5L11 2"/></svg><span data-i18n="nav_bug">Report a Bug</span></a>
     </nav>
     <div class="header-actions">
       <form class="header-search-form" action="./search.html" method="get" role="search">
@@ -35,7 +34,6 @@
       <a class="nav-link" href="./search.html?type=plugin"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 01-8 0V5zM8 12v2.5"/></svg><span data-i18n="nav_plugins">Plugins</span></a>
       <a class="nav-link" href="./search.html?type=mod"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg><span data-i18n="nav_mods">Mods</span></a>
       <a class="nav-link" href="./search.html?type=addon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v3H2zm1 4h10v6H3zm2 1.5v3h6v-3z"/></svg><span data-i18n="nav_addons">Addons</span></a>
-      <a class="nav-link nav-link-bug" href="./bug-report.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M5 7H2M11 7h3M5 10H2M11 10h3M6.5 3.5L5 2M9.5 3.5L11 2"/></svg><span data-i18n="nav_bug">Report a Bug</span></a>
   </nav>
 </header>
 <main class="section container">
@@ -50,14 +48,13 @@
       <select id="bug-type" class="bug-select" required>
         <option value="Datapack">Datapack</option>
         <option value="Resource Pack">Resource Pack</option>
+        <option value="Plugin">Plugin</option>
         <option value="Website">Website</option>
       </select>
     </div>
     <div class="bug-field">
-      <label for="bug-item" data-i18n="bug_item">Affected Pack / Page</label>
-      <select id="bug-item" class="bug-select" required>
-        <option value="Website">Website / ExtraSurvival Site</option>
-      </select>
+      <label for="bug-item" data-i18n="bug_item">Affected Pack / Plugin</label>
+      <input id="bug-item" class="bug-input" type="text" placeholder="e.g. HyperXray, ExtraMobHeads, pReport, ExtraSurvival Site..." required>
     </div>
     <div class="bug-field">
       <label for="bug-ver" data-i18n="bug_ver">Minecraft Version</label>
@@ -68,9 +65,21 @@
       <select id="bug-env" class="bug-select" required>
         <option value="Singleplayer (Vanilla)">Singleplayer (Vanilla)</option>
         <option value="Dedicated Server (Vanilla)">Dedicated Server (Vanilla)</option>
-        <option value="Paper / Purpur / Spigot">Paper / Purpur / Spigot</option>
-        <option value="Fabric / Forge / NeoForge">Fabric / Forge / NeoForge</option>
+        <option value="Paper / Purpur / Spigot / Folia">Paper / Purpur / Spigot / Folia</option>
+        <option value="Fabric / Forge / NeoForge / Sodium">Fabric / Forge / NeoForge / Sodium</option>
       </select>
+    </div>
+    <div class="bug-field">
+      <label for="bug-severity" data-i18n="bug_severity">Severity / Impact</label>
+      <select id="bug-severity" class="bug-select" required>
+        <option value="Normal (Gameplay bug / visual glitch)">Normal (Gameplay bug / visual glitch)</option>
+        <option value="Minor (Typo / UI / suggestion)">Minor (Typo / UI / suggestion)</option>
+        <option value="Major (Feature broken / crash / console error)">Major (Feature broken / crash / console error)</option>
+      </select>
+    </div>
+    <div class="bug-field">
+      <label for="bug-addons" data-i18n="bug_addons">Other packs / plugins / mods installed (optional)</label>
+      <input id="bug-addons" class="bug-input" type="text" placeholder="e.g. Sodium 0.6, Iris, LuckPerms, PlaceholderAPI...">
     </div>
     <div class="bug-field">
       <label for="bug-summary" data-i18n="bug_summary">Short Summary</label>
@@ -79,6 +88,10 @@
     <div class="bug-field">
       <label for="bug-desc" data-i18n="bug_desc">Steps to Reproduce &amp; Details</label>
       <textarea id="bug-desc" class="bug-textarea" placeholder="What happened? What did you expect?" required></textarea>
+    </div>
+    <div class="bug-field">
+      <label for="bug-logs" data-i18n="bug_logs">Error message or console logs (optional)</label>
+      <textarea id="bug-logs" class="bug-textarea" style="min-height:80px;" placeholder="Paste any error or console snippet here..."></textarea>
     </div>
     <div>
       <button type="submit" class="mc-btn" data-i18n="bug_submit">Open Bug Report on GitHub</button>
@@ -100,6 +113,7 @@
     <div class="footer-bottom">
       <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.</p>
       <div class="footer-controls">
+        <a href="./bug-report.html" class="nav-link" style="padding:6px 10px;"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M5 7H2M11 7h3M5 10H2M11 10h3M6.5 3.5L5 2M9.5 3.5L11 2"/></svg><span data-i18n="nav_bug">Report a Bug</span></a>
         <button id="theme-cycle" type="button" class="theme-cycle-btn" aria-label="Theme"></button>
         <select id="lang-select" class="ctrl-select" aria-label="Language">
           <option value="fr">Français</option>

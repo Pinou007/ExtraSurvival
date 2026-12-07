@@ -131,17 +131,106 @@ def main():
         ("Interactive /settings", "Toggle Phantom protection", load_jar_tex("assets/minecraft/textures/item/comparator.png")),
     ], ROOT / "ExtraAntiMobGrief/images/overview.png")
 
-    make_banner("ExtraDeathBan & ExtraOldPvP", "Competitive survival & 1.8 spam-click combat", [
-        ("DeathBan (5m / 10m / 30m)", "Spectator Lock + Title MM:SS", load_jar_tex("assets/minecraft/textures/item/clock_00.png")),
-        ("1.8 Spam-Click PvP", "attack_speed = 1024", load_jar_tex("assets/minecraft/textures/item/diamond_sword.png")),
-        ("Player Head Tropies", "Live Skin via fill_player_head", make_mob_face("assets/minecraft/textures/entity/player/wide/steve.png")),
+    make_banner("ExtraDeathBan (1.16 – 26.2+)", "Spectator lock at death block + live MM:SS countdown title", [
+        ("DeathBan (5m / 10m / 30m)", "Configurable via /function", load_jar_tex("assets/minecraft/textures/item/clock_00.png")),
+        ("Exact Death Block Lock", "Spectator Mode in Place", load_jar_tex("assets/minecraft/textures/block/soul_sand.png")),
+        ("Live MM:SS Screen Title", "Instant Admin unban_all", load_jar_tex("assets/minecraft/textures/item/totem_of_undying.png")),
     ], ROOT / "ExtraDeathBan/images/overview.png")
 
-    make_banner("ExtraEnderPocket & ExtraMineableSpawner", "Portable Ender storage & silk-mined dungeon spawners", [
-        ("Non-Placeable Item", "Works Overworld, Nether & End", load_jar_tex("assets/minecraft/textures/item/ender_eye.png")),
-        ("Mineable Spawners", "Keeps Exact SpawnData Mob", load_jar_tex("assets/minecraft/textures/block/spawner.png")),
-        ("Sleep Anytime", "Daytime +24000 ticks + clear", load_jar_tex("assets/minecraft/textures/item/red_bed.png")),
+    make_banner("ExtraEnderPocket (1.16 – 26.2+)", "Non-placeable portable Ender Chest item for every dimension", [
+        ("Non-Placeable Item", "Never places against walls", load_jar_tex("assets/minecraft/textures/item/ender_eye.png")),
+        ("Overworld, Nether & End", "Right-click anywhere to open", load_jar_tex("assets/minecraft/textures/block/obsidian.png")),
+        ("Direct Give Command", "/function extraenderpocket:give", load_jar_tex("assets/minecraft/textures/item/ender_pearl.png")),
     ], ROOT / "ExtraEnderPocket/images/overview.png")
+
+    # 6. Dedicated banners for all remaining datapacks
+    make_banner("ExtraNoPhantoms (1.16 – 26.2+)", "Disables natural & manual Phantom spawning with chat notice", [
+        ("No Night Phantoms", "Disables doInsomnia spawning", make_mob_face("assets/minecraft/textures/entity/phantom.png", (0, 0, 8, 8)) or load_jar_tex("assets/minecraft/textures/item/phantom_membrane.png")),
+        ("Spawn Eggs Blocked", "Cancels manual phantom eggs", load_jar_tex("assets/minecraft/textures/item/phantom_spawn_egg.png") or load_jar_tex("assets/minecraft/textures/item/phantom_membrane.png")),
+        ("Toggleable Anytime", "enable / disable / status", load_jar_tex("assets/minecraft/textures/item/red_bed.png")),
+    ], ROOT / "ExtraNoPhantoms/images/overview.png")
+
+    make_banner("ExtraPlayerHeadDrop (1.16 – 26.2+)", "Rewards PvP kills with the defeated player's live skin head", [
+        ("Live Player Skin", "Uses native fill_player_head", make_mob_face("assets/minecraft/textures/entity/player/wide/steve.png")),
+        ("PvP Eliminations Only", "Clean player-vs-player drop", load_jar_tex("assets/minecraft/textures/item/diamond_sword.png")),
+        ("Hot Toggle Commands", "enable / disable / status", load_jar_tex("assets/minecraft/textures/item/comparator.png")),
+    ], ROOT / "ExtraPlayerHeadDrop/images/overview.png")
+
+    make_banner("ExtraOldPvP (1.16 – 26.2+)", "Classic 1.8 spam-click combat without weapon cooldown", [
+        ("attack_speed = 1024", "Instant 1.8 swing speed", load_jar_tex("assets/minecraft/textures/item/diamond_sword.png")),
+        ("Clean Restore to 4.0", "Safe toggle on disable", load_jar_tex("assets/minecraft/textures/item/golden_apple.png")),
+        ("All Weapons Supported", "Swords, Axes & Tools", load_jar_tex("assets/minecraft/textures/item/netherite_sword.png")),
+    ], ROOT / "ExtraOldPvP/images/overview.png")
+
+    make_banner("ExtraMobHealthBar (1.16 – 26.2+)", "Dynamic ❤ heart bar above damaged mobs for 5 seconds", [
+        ("Heart Emojis ❤", "Reflects exact remaining HP", load_jar_tex("assets/minecraft/textures/item/glistering_melon_slice.png")),
+        ("Named Pets Protected", "Never overwrites nametags", load_jar_tex("assets/minecraft/textures/item/name_tag.png")),
+        ("Auto-Hides After 5s", "Zero permanent clutter", load_jar_tex("assets/minecraft/textures/item/clock_00.png")),
+    ], ROOT / "ExtraMobHealthBar/images/overview.png")
+
+    make_banner("ExtraMineableSpawner (1.16 – 26.2+)", "Mine dungeon spawners and preserve their exact mob SpawnData", [
+        ("Mine With Any Pickaxe", "Drops ready-to-place spawner", load_jar_tex("assets/minecraft/textures/item/diamond_pickaxe.png")),
+        ("Exact Mob Preserved", "Zombie, Skeleton, Blaze, Spider", load_jar_tex("assets/minecraft/textures/block/spawner.png")),
+        ("Base Farm Friendly", "Re-place anywhere safely", load_jar_tex("assets/minecraft/textures/item/iron_bars.png")),
+    ], ROOT / "ExtraMineableSpawner/images/overview.png")
+
+    make_banner("ExtraSleepAnytime (1.17 – 26.2+)", "Click any bed day or night to skip +24000 ticks & clear rain", [
+        ("Daytime Bed Skip", "Works even at high noon", load_jar_tex("assets/minecraft/textures/item/red_bed.png")),
+        ("Clears Rain & Storms", "Instant sunny weather reset", load_jar_tex("assets/minecraft/textures/item/sunflower.png")),
+        ("1-Player Sleep Ready", "playersSleepingPercentage = 0", load_jar_tex("assets/minecraft/textures/item/clock_00.png")),
+    ], ROOT / "ExtraSleepAnytime/images/overview.png")
+
+    make_banner("ExtraNoLocateBar (1.21.6 – 26.2+)", "Automatically disables the 1.21.6+ multiplayer Locator Bar", [
+        ("Disables locatorBar", "Default OFF on world load", load_jar_tex("assets/minecraft/textures/item/compass_00.png")),
+        ("Secret Bases & UHC", "Keeps player positions private", load_jar_tex("assets/minecraft/textures/item/spyglass.png")),
+        ("1.21.6+ Native Rule", "Toggleable anytime by command", load_jar_tex("assets/minecraft/textures/item/comparator.png")),
+    ], ROOT / "ExtraNoLocateBar/images/overview.png")
+
+    make_banner("ExtraHyperSurvival (1.16 – 26.2+)", "All-in-one bundle uniting all Extra* modules cleanly", [
+        ("Zero Loot Conflicts", "MobHeads + EggDrops merged", load_jar_tex("assets/minecraft/textures/item/nether_star.png")),
+        ("Every Module Toggleable", "Control each feature live", load_jar_tex("assets/minecraft/textures/item/command_block_minecart.png") or load_jar_tex("assets/minecraft/textures/item/redstone.png")),
+        ("1.16 – 26.2+ Ready", "Multi-version overlays built-in", load_jar_tex("assets/minecraft/textures/block/grass_block_side.png")),
+    ], ROOT / "ExtraHyperSurvival/images/overview.png")
+
+    make_banner("ExtraLetterHeads (1.16 – 26.2+)", "2,748+ verified A-Z, 0-9 & symbol heads across 52 themes", [
+        ("52 Block Themes", "Oak, Quartz, Gold, Rainbow...", load_jar_tex("assets/minecraft/textures/block/oak_planks.png")),
+        ("Theme, Letter & Char", "/function extraletterheads:*", load_jar_tex("assets/minecraft/textures/item/name_tag.png")),
+        ("Instant Shulker Kits", "give_all & give_tout commands", load_jar_tex("assets/minecraft/textures/block/shulker_box.png")),
+    ], ROOT / "ExtraLetterHeads/images/overview.png")
+
+    # Export small crisp 32x32 mini-icons for website tables
+    mob_icon_dir = ROOT.parent / "site" / "assets" / "mobs"
+    mob_icon_dir.mkdir(parents=True, exist_ok=True)
+    mini_icons = {
+        "ender_dragon": load_jar_tex("assets/minecraft/textures/item/nether_star.png", 32),
+        "wither": make_mob_face("assets/minecraft/textures/entity/wither/wither.png", (8, 8, 16, 16), 32),
+        "ghast": make_mob_face("assets/minecraft/textures/entity/ghast/ghast.png", (16, 16, 32, 32), 32),
+        "iron_golem": make_mob_face("assets/minecraft/textures/entity/iron_golem/iron_golem.png", (8, 8, 16, 16), 32),
+        "guardian": make_mob_face("assets/minecraft/textures/entity/guardian.png", (16, 16, 32, 32), 32),
+        "mooshroom": make_mob_face("assets/minecraft/textures/entity/cow/red_mooshroom.png", (6, 6, 14, 14), 32),
+        "villager": make_mob_face("assets/minecraft/textures/entity/villager/villager.png", (8, 8, 16, 16), 32),
+        "witch": make_mob_face("assets/minecraft/textures/entity/witch.png", (8, 8, 16, 16), 32),
+        "blaze": make_mob_face("assets/minecraft/textures/entity/blaze.png", (8, 8, 16, 16), 32),
+        "enderman": make_mob_face("assets/minecraft/textures/entity/enderman/enderman.png", (8, 8, 16, 16), 32),
+        "wither_skeleton": make_mob_face("assets/minecraft/textures/entity/skeleton/wither_skeleton.png", (8, 8, 16, 16), 32),
+        "piglin": make_mob_face("assets/minecraft/textures/entity/piglin/piglin.png", (8, 8, 16, 16), 32),
+        "zombie": make_mob_face("assets/minecraft/textures/entity/zombie/zombie.png", (8, 8, 16, 16), 32),
+        "skeleton": make_mob_face("assets/minecraft/textures/entity/skeleton/skeleton.png", (8, 8, 16, 16), 32),
+        "creeper": make_mob_face("assets/minecraft/textures/entity/creeper/creeper.png", (8, 8, 16, 16), 32),
+        "spider": make_mob_face("assets/minecraft/textures/entity/spider/spider.png", (40, 12, 48, 20), 32),
+        "cow": make_mob_face("assets/minecraft/textures/entity/cow/cow.png", (6, 6, 14, 14), 32),
+        "pig": make_mob_face("assets/minecraft/textures/entity/pig/pig.png", (8, 8, 16, 16), 32),
+        "sheep": make_mob_face("assets/minecraft/textures/entity/sheep/sheep.png", (8, 8, 16, 16), 32),
+        "slime": make_mob_face("assets/minecraft/textures/entity/slime/slime.png", (8, 8, 16, 16), 32),
+        "phantom": make_mob_face("assets/minecraft/textures/entity/phantom.png", (0, 0, 8, 8), 32) or load_jar_tex("assets/minecraft/textures/item/phantom_membrane.png", 32),
+        "steve": make_mob_face("assets/minecraft/textures/entity/player/wide/steve.png", (8, 8, 16, 16), 32),
+        "egg_passive": load_jar_tex("assets/minecraft/textures/item/cow_spawn_egg.png", 32) or load_jar_tex("assets/minecraft/textures/item/egg.png", 32),
+        "egg_hostile": load_jar_tex("assets/minecraft/textures/item/creeper_spawn_egg.png", 32) or load_jar_tex("assets/minecraft/textures/item/gunpowder.png", 32),
+        "egg_rare": load_jar_tex("assets/minecraft/textures/item/warden_spawn_egg.png", 32) or load_jar_tex("assets/minecraft/textures/item/echo_shard.png", 32),
+    }
+    for k, im in mini_icons.items():
+        if im is not None:
+            im.save(mob_icon_dir / f"{k}.png", format="PNG")
 
     # Copy all Datapacks/*/images/*.png into site/assets/packs/<pack>/
     site_packs_img = ROOT.parent / "site" / "assets" / "packs"
