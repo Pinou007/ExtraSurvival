@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExtraMobEggDrops — ExtraSurvival</title>
+  <link rel="icon" type="image/png" href="../assets/icons/ExtraMobEggDrops.png">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="../index.html" class="brand">
+      <img src="../assets/icons/ExtraHyperSurvival.png" alt="ExtraSurvival logo">
+      <span>ExtraSurvival</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html" data-i18n="nav_home">Home</a>
+      <a href="../index.html#datapacks" data-i18n="nav_packs">Datapacks</a>
+      <a href="../index.html#textures" data-i18n="nav_textures">Texture Packs</a>
+    </nav>
+    <div class="lang-wrap">
+      <label for="lang-select" data-i18n="lang_label" style="font-size:0.85rem;color:var(--muted);">Language</label>
+      <select id="lang-select" class="lang-select" aria-label="Select language">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </div>
+  </div>
+</header>
+<main id="pack-detail-root" data-pack-id="ExtraMobEggDrops">
+  <section class="pack-hero">
+    <div class="container pack-hero-inner">
+      <div>
+        <a href="../index.html" data-i18n="back_home" style="color:#9be87e;font-weight:700;display:inline-block;margin-bottom:14px;">← Back to Datapacks</a>
+        <div class="pack-title-row">
+          <img src="../assets/icons/ExtraMobEggDrops.png" alt="ExtraMobEggDrops icon">
+          <div>
+            <h1>ExtraMobEggDrops</h1>
+            <p id="detail-desc" style="color:var(--muted);margin:6px 0 0;max-width:650px;">Grants a rare chance to drop the official spawn egg for every mob in Minecraft when killed by a player.</p>
+          </div>
+        </div>
+      </div>
+      <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMobEggDrops" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+    </div>
+  </section>
+
+  <section class="container detail-grid">
+    <div>
+      <article class="panel">
+        <h2 data-i18n="features_h">Key Features</h2>
+        <ul id="detail-features"><li>Covers all 88 mobs with official spawn eggs</li><li>12% base chance on classic farm mobs (cow, chicken, pig, sheep)</li><li>Boosted by Looting enchantment</li></ul>
+      </article>
+      <section class="panel"><h2>Drop Probabilities</h2>
+        <table class="mc-table">
+          <thead><tr><th>Mob Tier</th><th>Base</th><th>Looting I</th><th>Looting II</th><th>Looting III</th></tr></thead>
+          <tbody>
+            <tr><td>Classic Passive & Farm Mobs (Cow, Chicken, Pig, Sheep, Rabbit, Horse, Wolf, Fox, Bee, Villager...)</td><td>12%</td><td>15%</td><td>18%</td><td>21%</td></tr>
+            <tr><td>Standard Hostile Mobs (Creeper, Zombie, Skeleton, Spider, Blaze, Enderman, Phantom...)</td><td>6%</td><td>8%</td><td>10%</td><td>12%</td></tr>
+            <tr><td>Rare & Elite Mobs (Warden, Elder Guardian, Evoker, Ravager, Wither Skeleton...)</td><td>3%</td><td>4%</td><td>5%</td><td>6%</td></tr>
+          </tbody>
+        </table></section>
+      <article class="panel">
+        <h2 data-i18n="commands_h">In-Game Commands</h2>
+        <div class="cmd-list"><code class="cmd-code">Automatic on player kill (see probability table below)</code></div>
+      </article>
+    </div>
+    <aside>
+      <article class="panel">
+        <h2 data-i18n="compat_h">Compatibility</h2>
+        <p data-i18n="compat_text">Supports Minecraft Java Edition 1.16 – 1.20.1 and 1.20.2 – 26.2+ (automatic version overlays included).</p>
+      </article>
+      <article class="panel">
+        <h2 data-i18n="install_h">Quick Installation</h2>
+        <ol id="detail-install" style="padding-left:20px;color:var(--muted);"></ol>
+      </article>
+    </aside>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p data-i18n="footer_note">ExtraSurvival • Built for Minecraft Java Edition. Not affiliated with Mojang or Microsoft.</p>
+  </div>
+</footer>
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -3,6 +3,6 @@ __pycache__/
 HyperXray/
 HyperFonts/
 HyperBetterGrass/
+Mods/
+Plugins/
 Datapacks/*/versions/
-Plugins/_lib/
-Plugins/*/_classes/

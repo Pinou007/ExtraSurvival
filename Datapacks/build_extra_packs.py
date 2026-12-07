@@ -37,75 +37,125 @@ def zip_dir(src_dir: Path, out_file: Path):
 # ============================================================================
 
 def make_pictogram(symbol: str, accent: tuple[int, int, int], size: int = 128) -> Image.Image:
-    img = Image.new("RGBA", (size, size), (22, 26, 34, 255))
+    """Create a sleek Lithium/Sodium-style rounded dark-black icon with a crisp white pictogram."""
+    # Render at 512x512 then downsample with LANCZOS for silky-smooth vector-like curves
+    S = 512
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rectangle([4, 4, size - 5, size - 5], outline=(*accent, 255), width=4)
 
-    cx, cy = size // 2, size // 2
-    col = (*accent, 255)
-    wht = (235, 240, 248, 255)
+    # Rounded square solid black background (#0B0C10) with subtle thin dark-gray edge
+    pad = 16
+    rad = 96
+    d.rounded_rectangle([pad, pad, S - pad, S - pad], radius=rad, fill=(11, 12, 16, 255), outline=(36, 40, 48, 255), width=6)
+
+    cx, cy = S // 2, S // 2
+    wht = (255, 255, 255, 255)
+    blk = (11, 12, 16, 255)
 
     if symbol == "phantom":
-        d.polygon([(cx, 32), (96, 62), (76, 62), (76, 92), (52, 92), (52, 62), (32, 62)], fill=col)
-        d.line([(34, 34), (94, 94)], fill=(235, 70, 80, 255), width=8)
+        # Stylized wings + slash
+        d.polygon([(cx, 168), (392, 232), (324, 278), (288, 260), (cx, 320), (224, 260), (188, 278), (120, 232)], fill=wht)
+        d.polygon([(cx - 32, 310), (cx + 32, 310), (cx + 18, 366), (cx - 18, 366)], fill=wht)
+        d.line([(132, 380), (380, 132)], fill=blk, width=42)
+        d.line([(132, 380), (380, 132)], fill=wht, width=22)
     elif symbol == "shield":
-        d.polygon([(36, 30), (92, 30), (92, 68), (cx, 100), (36, 68)], outline=col, fill=(32, 42, 58, 255))
-        d.line([(cx, 36), (cx, 92)], fill=col, width=4)
-        d.line([(42, 58), (86, 58)], fill=col, width=4)
+        # Clean minimalist shield
+        d.polygon([(144, 124), (368, 124), (368, 264), (cx, 396), (144, 264)], fill=wht)
+        d.polygon([(176, 156), (336, 156), (336, 252), (cx, 354), (176, 252)], fill=blk)
+        d.polygon([(cx, 174), (314, 174), (314, 244), (cx, 326)], fill=wht)
     elif symbol == "head":
-        d.rectangle([34, 34, 94, 94], fill=col, outline=wht, width=3)
-        d.rectangle([44, 52, 56, 64], fill=(22, 26, 34, 255))
-        d.rectangle([72, 52, 84, 64], fill=(22, 26, 34, 255))
-        d.rectangle([54, 74, 74, 84], fill=(22, 26, 34, 255))
+        # Minimalist skull / mob head
+        d.rounded_rectangle([140, 128, 372, 340], radius=48, fill=wht)
+        d.rounded_rectangle([192, 316, 320, 380], radius=18, fill=wht)
+        d.ellipse([178, 200, 232, 254], fill=blk)
+        d.ellipse([280, 200, 334, 254], fill=blk)
+        d.polygon([(cx, 262), (cx - 18, 298), (cx + 18, 298)], fill=blk)
+        for tx in (224, 256, 288):
+            d.line([(tx, 344), (tx, 382)], fill=blk, width=10)
     elif symbol == "egg":
-        d.ellipse([38, 26, 90, 98], fill=col, outline=wht, width=3)
-        d.ellipse([50, 44, 62, 56], fill=wht)
-        d.ellipse([68, 66, 78, 76], fill=wht)
+        # Smooth egg silhouette with classic spots
+        d.ellipse([156, 108, 356, 396], fill=wht)
+        d.ellipse([204, 184, 250, 230], fill=blk)
+        d.ellipse([272, 258, 312, 298], fill=blk)
+        d.ellipse([206, 296, 236, 326], fill=blk)
     elif symbol == "sword":
-        d.line([(34, 94), (94, 34)], fill=wht, width=8)
-        d.line([(42, 68), (60, 86)], fill=col, width=8)
+        # Clean crossed swords (1.8 PvP)
+        d.line([(144, 368), (360, 152)], fill=wht, width=30)
+        d.polygon([(368, 144), (324, 152), (360, 188)], fill=wht)
+        d.line([(152, 292), (220, 360)], fill=wht, width=26)
+        d.line([(368, 368), (152, 152)], fill=wht, width=30)
+        d.polygon([(144, 144), (188, 152), (152, 188)], fill=wht)
+        d.line([(360, 292), (292, 360)], fill=wht, width=26)
     elif symbol == "height":
-        d.line([(cx, 26), (cx, 102)], fill=col, width=6)
-        d.polygon([(cx, 22), (44, 42), (84, 42)], fill=col)
-        d.polygon([(cx, 106), (44, 86), (84, 86)], fill=col)
+        # Vertical double arrow + boundary bars
+        d.rounded_rectangle([136, 104, 376, 128], radius=10, fill=wht)
+        d.rounded_rectangle([136, 384, 376, 408], radius=10, fill=wht)
+        d.line([(cx, 174), (cx, 338)], fill=wht, width=28)
+        d.polygon([(cx, 142), (192, 212), (320, 212)], fill=wht)
+        d.polygon([(cx, 370), (192, 300), (320, 300)], fill=wht)
     elif symbol == "stack":
-        for i, off in enumerate((12, 0, -12)):
-            d.rectangle([38 + off // 2, 42 + off, 84 + off // 2, 82 + off], fill=(32, 38, 52, 255), outline=col if i == 2 else wht, width=3)
+        # Three stacked isometric layers
+        for dy in (-68, 0, 68):
+            y0 = cy + dy
+            d.polygon([(cx, y0 - 44), (376, y0), (cx, y0 + 44), (136, y0)], fill=wht if dy == -68 else blk, outline=wht, width=16)
     elif symbol == "heart":
-        d.polygon([(cx, 94), (30, 56), (42, 36), (cx, 48), (86, 36), (98, 56)], fill=col)
+        # Crisp bold heart
+        d.ellipse([116, 134, 262, 280], fill=wht)
+        d.ellipse([250, 134, 396, 280], fill=wht)
+        d.polygon([(126, 232), (386, 232), (cx, 392)], fill=wht)
     elif symbol == "tool":
-        d.line([(36, 92), (88, 40)], fill=(175, 130, 80, 255), width=7)
-        d.arc([48, 24, 104, 80], 290, 70, fill=col, width=8)
+        # Sleek pickaxe/multitool
+        d.line([(144, 368), (332, 180)], fill=wht, width=28)
+        d.arc([168, 92, 412, 336], 295, 65, fill=wht, width=34)
+        d.ellipse([130, 354, 164, 388], fill=wht)
     elif symbol == "ender":
-        d.rectangle([32, 32, 96, 96], fill=(24, 44, 46, 255), outline=col, width=4)
-        d.ellipse([52, 52, 76, 76], fill=col)
+        # Minimalist Eye of Ender inside chest frame
+        d.rounded_rectangle([124, 124, 388, 388], radius=40, outline=wht, width=24)
+        d.ellipse([180, 200, 332, 312], fill=wht)
+        d.rounded_rectangle([240, 216, 272, 296], radius=12, fill=blk)
     elif symbol == "player":
-        d.ellipse([46, 30, 82, 66], fill=col)
-        d.pieslice([32, 68, 96, 114], 180, 360, fill=col)
+        # Minimalist player bust
+        d.ellipse([190, 114, 322, 246], fill=wht)
+        d.pieslice([128, 256, 384, 464], 180, 360, fill=wht)
     elif symbol == "ban":
-        d.ellipse([30, 30, 98, 98], outline=col, width=7)
-        d.line([(42, 42), (86, 86)], fill=col, width=7)
+        # Minimalist hourglass / ban symbol
+        d.ellipse([122, 122, 390, 390], outline=wht, width=30)
+        d.line([(164, 164), (348, 348)], fill=wht, width=30)
     elif symbol == "spawner":
-        d.rectangle([32, 32, 96, 96], outline=col, width=5)
-        d.line([(32, 64), (96, 64)], fill=col, width=3)
-        d.line([(64, 32), (64, 96)], fill=col, width=3)
-        d.ellipse([52, 52, 76, 76], fill=wht)
+        # Clean spawner cage + core
+        d.rounded_rectangle([126, 126, 386, 386], radius=28, outline=wht, width=22)
+        d.line([(126, 212), (386, 212)], fill=wht, width=14)
+        d.line([(126, 300), (386, 300)], fill=wht, width=14)
+        d.line([(212, 126), (212, 386)], fill=wht, width=14)
+        d.line([(300, 126), (300, 386)], fill=wht, width=14)
+        d.ellipse([214, 214, 298, 298], fill=wht)
     elif symbol == "bed":
-        d.rectangle([26, 60, 102, 84], fill=col)
-        d.rectangle([28, 46, 52, 60], fill=wht)
-        d.rectangle([26, 84, 34, 96], fill=wht)
-        d.rectangle([94, 84, 102, 96], fill=wht)
+        # Clean minimalist bed + crescent moon
+        d.rounded_rectangle([112, 260, 400, 326], radius=16, fill=wht)
+        d.rounded_rectangle([122, 206, 204, 252], radius=16, fill=wht)
+        d.rounded_rectangle([112, 326, 144, 382], radius=8, fill=wht)
+        d.rounded_rectangle([368, 326, 400, 382], radius=8, fill=wht)
+        d.ellipse([296, 112, 388, 204], fill=wht)
+        d.ellipse([322, 104, 404, 186], fill=blk)
     elif symbol == "locate":
-        d.line([(28, 64), (100, 64)], fill=wht, width=6)
-        d.line([(34, 34), (94, 94)], fill=col, width=8)
+        # Crossed compass / bar disabled
+        d.rounded_rectangle([108, 232, 404, 280], radius=20, outline=wht, width=18)
+        d.polygon([(cx, 194), (cx - 26, 232), (cx + 26, 232)], fill=wht)
+        d.line([(144, 368), (368, 144)], fill=blk, width=42)
+        d.line([(144, 368), (368, 144)], fill=wht, width=24)
     elif symbol == "craft":
-        d.rectangle([30, 30, 98, 98], outline=col, width=4)
-        for p in (52, 76):
-            d.line([(p, 30), (p, 98)], fill=col, width=2)
-            d.line([(30, p), (98, p)], fill=col, width=2)
+        # Clean 3x3 crafting grid
+        d.rounded_rectangle([124, 124, 388, 388], radius=24, outline=wht, width=22)
+        for p in (212, 300):
+            d.line([(p, 134), (p, 378)], fill=wht, width=14)
+            d.line([(134, p), (378, p)], fill=wht, width=14)
     else:
-        d.polygon([(cx, 26), (98, cx), (cx, 102), (30, cx)], fill=col)
-    return img
+        # ExtraHyperSurvival bold diamond/star emblem
+        d.polygon([(cx, 110), (398, cy), (cx, 402), (114, cy)], fill=wht)
+        d.polygon([(cx, 186), (322, cy), (cx, 326), (190, cy)], fill=blk)
+        d.polygon([(cx, 224), (284, cy), (cx, 288), (228, cy)], fill=wht)
+
+    return img.resize((size, size), Image.Resampling.LANCZOS)
 
 
 # ============================================================================

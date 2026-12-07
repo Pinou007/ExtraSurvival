@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExtraSurvival — Minecraft Datapacks &amp; Resource Packs</title>
+  <link rel="icon" type="image/png" href="./assets/icons/ExtraHyperSurvival.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="./index.html" class="brand">
+      <img src="./assets/icons/ExtraHyperSurvival.png" alt="ExtraSurvival logo">
+      <span>ExtraSurvival</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="./index.html" data-i18n="nav_home">Home</a>
+      <a href="./index.html#datapacks" data-i18n="nav_packs">Datapacks</a>
+      <a href="./index.html#textures" data-i18n="nav_textures">Texture Packs</a>
+    </nav>
+    <div class="lang-wrap">
+      <label for="lang-select" data-i18n="lang_label" style="font-size:0.85rem;color:var(--muted);">Language</label>
+      <select id="lang-select" class="lang-select" aria-label="Select language">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge" data-i18n="hero_badge">MINECRAFT JAVA EDITION • 1.16 TO 26.2+</span>
+      <h1 data-i18n="hero_title">UPGRADE YOUR MINECRAFT SURVIVAL</h1>
+      <p data-i18n="hero_sub">17 modular, clean, and lightweight datapacks crafted for survival, PvP, and multiplayer servers while keeping the vanilla feel.</p>
+      <div class="hero-actions">
+        <a href="#datapacks" class="mc-btn" data-i18n="hero_cta">Browse Datapacks</a>
+        <a href="https://www.curseforge.com/minecraft/data-packs/ExtraHyperSurvival" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-secondary" data-i18n="hero_bundle">Download ExtraHyperSurvival</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="datapacks" class="section container">
+    <div class="controls-bar">
+      <input id="pack-search" class="search-input" type="search" data-i18n-placeholder="search_placeholder" placeholder="Search a datapack..." aria-label="Search datapacks">
+      <div class="filter-pills" role="group" aria-label="Category filters">
+        <button class="pill active" data-filter="all" data-i18n="filter_all">All</button>
+        <button class="pill" data-filter="survival" data-i18n="filter_survival">Survival</button>
+        <button class="pill" data-filter="combat" data-i18n="filter_combat">Combat</button>
+        <button class="pill" data-filter="drops" data-i18n="filter_drops">Drops &amp; Loot</button>
+        <button class="pill" data-filter="utility" data-i18n="filter_utility">Utility</button>
+        <button class="pill" data-filter="world" data-i18n="filter_world">World &amp; Crafting</button>
+      </div>
+    </div>
+    <div class="grid">
+      
+        <article class="card pack-card" data-cat="survival">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraHyperSurvival.png" alt="ExtraHyperSurvival icon">
+            <div>
+              <h3>ExtraHyperSurvival</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraHyperSurvival">The all-in-one bundle combining all 16 ExtraSurvival datapacks with zero loot table conflicts.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extrahypersurvival.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraHyperSurvival" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="survival">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraNoPhantoms.png" alt="ExtraNoPhantoms icon">
+            <div>
+              <h3>ExtraNoPhantoms</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraNoPhantoms">Disables natural and manual phantom spawning with an English chat warning on spawn egg use.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extranophantoms.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraNoPhantoms" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="survival">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraAntiMobGrief.png" alt="ExtraAntiMobGrief icon">
+            <div>
+              <h3>ExtraAntiMobGrief</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraAntiMobGrief">Prevents all mobs from griefing blocks, plus an optional Phantom toggle (OFF by default) in settings.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extraantimobgrief.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraAntiMobGrief" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="drops">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraMobHeads.png" alt="ExtraMobHeads icon">
+            <div>
+              <h3>ExtraMobHeads</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraMobHeads">Adds balanced mob head drops on player kills, boosted by Looting while preserving all vanilla drops.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extramobheads.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMobHeads" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="drops">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraMobEggDrops.png" alt="ExtraMobEggDrops icon">
+            <div>
+              <h3>ExtraMobEggDrops</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraMobEggDrops">Grants a rare chance to drop the official spawn egg for every mob in Minecraft when killed by a player.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extramobeggdrops.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMobEggDrops" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="drops">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraPlayerHeadDrop.png" alt="ExtraPlayerHeadDrop icon">
+            <div>
+              <h3>ExtraPlayerHeadDrop</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraPlayerHeadDrop">Drops the defeated player&#x27;s head with their skin during PvP combat.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extraplayerheaddrop.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraPlayerHeadDrop" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="combat">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraOldPvP.png" alt="ExtraOldPvP icon">
+            <div>
+              <h3>ExtraOldPvP</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraOldPvP">Restores 1.8-style spam-click PvP by removing the attack cooldown.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extraoldpvp.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraOldPvP" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="combat">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraMobHealthBar.png" alt="ExtraMobHealthBar icon">
+            <div>
+              <h3>ExtraMobHealthBar</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraMobHealthBar">Displays heart emojis ❤ above damaged mobs and restores normal nametags after 5 seconds.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extramobhealthbar.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMobHealthBar" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="combat">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraDeathBan.png" alt="ExtraDeathBan icon">
+            <div>
+              <h3>ExtraDeathBan</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraDeathBan">Locks dead players in Spectator mode on their exact death block for 30 minutes (configurable) with a live countdown title.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extradeathban.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraDeathBan" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="utility">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraMultitool.png" alt="ExtraMultitool icon">
+            <div>
+              <h3>ExtraMultitool</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraMultitool">Colored OmniTool (Stone, Iron, Diamond, Netherite) that auto-switches between Pickaxe, Axe, Shovel, Hoe, and Sword while keeping durability and enchants.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extramultitool.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMultitool" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="utility">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraEnderPocket.png" alt="ExtraEnderPocket icon">
+            <div>
+              <h3>ExtraEnderPocket</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraEnderPocket">Non-placeable Ender Pocket item (styled as an Ender Chest) to access portable storage anywhere, including the Nether and End.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extraenderpocket.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraEnderPocket" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="utility">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraStackUnlocker.png" alt="ExtraStackUnlocker icon">
+            <div>
+              <h3>ExtraStackUnlocker</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraStackUnlocker">Unlocks stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books, Totems, and more.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extrastackunlocker.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraStackUnlocker" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="utility">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraMineableSpawner.png" alt="ExtraMineableSpawner icon">
+            <div>
+              <h3>ExtraMineableSpawner</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraMineableSpawner">Allows mining Monster Spawners and keeping their mob type when placed back down.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extramineablespawner.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraMineableSpawner" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="survival">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraSleepAnytime.png" alt="ExtraSleepAnytime icon">
+            <div>
+              <h3>ExtraSleepAnytime</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraSleepAnytime">Click a bed at any time (even during the day) to skip a full Minecraft day (+24000 ticks) and clear weather.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extrasleepanytime.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraSleepAnytime" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="survival">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraNoLocateBar.png" alt="ExtraNoLocateBar icon">
+            <div>
+              <h3>ExtraNoLocateBar</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraNoLocateBar">Automatically disables the 1.21.6+ multiplayer Locator Bar by default.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extranolocatebar.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraNoLocateBar" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="world">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraWorldHeight.png" alt="ExtraWorldHeight icon">
+            <div>
+              <h3>ExtraWorldHeight</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraWorldHeight">Expands Overworld build height from Y=-2032 to Y=+2031 (4064 blocks) with configurable block reach.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extraworldheight.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraWorldHeight" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card pack-card" data-cat="world">
+          <div class="card-head">
+            <img src="./assets/icons/ExtraCraftRecipes.png" alt="ExtraCraftRecipes icon">
+            <div>
+              <h3>ExtraCraftRecipes</h3>
+              <span class="ver-tag">1.16 – 26.2+</span>
+            </div>
+          </div>
+          <p data-pack-desc="ExtraCraftRecipes">Adds 23 challenging endgame recipes (Elytra, Trident, Totem, Spawner, Music Discs...) unlocked directly in the Crafting Table recipe book.</p>
+          <div class="card-actions">
+            <a class="mc-btn mc-btn-secondary" href="./packs/extracraftrecipes.html" data-i18n="btn_details">View Details</a>
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/data-packs/ExtraCraftRecipes" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+    </div>
+  </section>
+
+  <section id="textures" class="section container">
+    <h2 data-i18n="textures_title" style="font-size:1.8rem;margin-bottom:6px;">Hyper Texture Packs</h2>
+    <p data-i18n="textures_sub" style="color:var(--muted);margin-bottom:24px;">Companion visual resource packs for Minecraft Java Edition.</p>
+    <div class="grid">
+      
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>HyperXray</h3>
+              <span class="ver-tag">1.8 – 26.2+</span>
+            </div>
+          </div>
+          <p data-tex-desc="HyperXray">Clean X-Ray with outlined ores, cave wireframes, clear water, and Sodium compatibility.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/texture-packs/hyperxray" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>HyperFonts</h3>
+              <span class="ver-tag">1.8 – 26.2+</span>
+            </div>
+          </div>
+          <p data-tex-desc="HyperFonts">8 smoothed custom fonts (MinecraftHD, Cyberpunk PvP, Roboto, Arial, Handwriting...) with 4x HD server symbols.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/texture-packs/hyperfonts" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>HyperBetterGrass</h3>
+              <span class="ver-tag">1.8 – 26.2+</span>
+            </div>
+          </div>
+          <p data-tex-desc="HyperBetterGrass">Fast Better Grass style using pure vanilla textures for Overworld and Nether.</p>
+          <div class="card-actions">
+            <a class="mc-btn" href="https://www.curseforge.com/minecraft/texture-packs/hyperbettergrass" target="_blank" rel="noopener noreferrer" data-i18n="btn_download">Download on CurseForge</a>
+          </div>
+        </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p data-i18n="footer_note">ExtraSurvival • Built for Minecraft Java Edition. Not affiliated with Mojang or Microsoft.</p>
+  </div>
+</footer>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
