@@ -21,7 +21,7 @@ UI_I18N = {
         "btn_back": "Retour",
         "hf_modal_title": "Choisissez votre police HyperFonts",
         "hf_modal_sub": "Sélectionnez le pack AllInOne ou la police individuelle à télécharger :",
-        "carousel_title": "✨ À découvrir",
+        "carousel_title": "À découvrir",
         "carousel_sub": "Explorez une sélection aléatoire de datapacks, packs de textures et plugins ExtraSurvival.",
         "bug_title": "Signaler un bug",
         "bug_sub": "Décrivez le problème rencontré : votre demande sera pré-remplie sur GitHub Issues.",
@@ -131,7 +131,7 @@ UI_I18N = {
         "btn_back": "Back",
         "hf_modal_title": "Choose Your HyperFonts Pack",
         "hf_modal_sub": "Select the AllInOne bundle or an individual font style to download:",
-        "carousel_title": "✨ Discover & Featured",
+        "carousel_title": "Discover & Featured",
         "carousel_sub": "Explore a randomized showcase of ExtraSurvival datapacks, resource packs & plugins.",
         "bug_title": "Report a Bug",
         "bug_sub": "Fill out the details below and submit directly to GitHub Issues.",
@@ -629,6 +629,7 @@ SVGS = {
     "discord": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0015.44 2.8a.08.08 0 00-.08.04c-.21.38-.45.88-.61 1.27a18.27 18.27 0 00-5.5 0c-.16-.4-.4-.89-.61-1.27a.08.08 0 00-.08-.04A19.74 19.74 0 003.68 4.37a.07.07 0 00-.03.03C.54 9.05-.32 13.58.1 18.06a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.08.08 0 00.09-.03c.46-.63.87-1.3 1.23-2a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 01.08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 01.08.01c.12.1.24.2.37.29a.08.08 0 01-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 00-.04.11c.36.7.77 1.37 1.23 2a.08.08 0 00.09.03 19.84 19.84 0 006-3.03.08.08 0 00.03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>',
     "youtube": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
     "email": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    "globe": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>',
     "bug": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M5 7H2M11 7h3M5 10H2M11 10h3M6.5 3.5L5 2M9.5 3.5L11 2"/></svg>',
 }
 
@@ -855,28 +856,28 @@ PACKS = [
     {
         "id": "ExtraMobHealthBar", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 10, "cat": "combat",
         "desc": _d(
-            "Affiche des cœurs ❤ au-dessus des mobs frappés puis restaure leur état normal après 5 secondes.",
-            "Displays dynamic heart emojis ❤ above damaged mobs and hides cleanly after 5 seconds.",
-            "Muestra corazones ❤ sobre los mobs golpeados durante 5 segundos.",
-            "Zeigt Herz-Emojis ❤ über getroffenen Mobs für 5 Sekunden an.",
-            "Exibe corações ❤ acima de mobs atingidos por 5 segundos.",
-            "Mostra cuori ❤ sopra i mob colpiti per 5 secondi.",
+            "Affiche des cœurs dynamiques au-dessus des mobs frappés puis restaure leur état normal après 5 secondes.",
+            "Displays dynamic heart bars above damaged mobs and hides cleanly after 5 seconds.",
+            "Muestra corazones de vida sobre los mobs golpeados durante 5 segundos.",
+            "Zeigt Lebensherzen über getroffenen Mobs für 5 Sekunden an.",
+            "Exibe corações de vida acima de mobs atingidos por 5 segundos.",
+            "Mostra cuori di vita sopra i mob colpiti per 5 secondi.",
         ),
         "long_desc": _d(
-            "Affiche une barre de cœurs ❤ colorés au-dessus des créatures en combat sans jamais modifier vos animaux déjà nommés par étiquette.",
-            "Renders dynamic heart symbols ❤ above struck enemies while never overwriting custom-named pets, disappearing cleanly 5 seconds after combat.",
-            "Muestra corazones ❤ dinámicos al golpear mobs sin alterar mascotas con etiqueta.",
-            "Zeigt farbige Herz-Symbole ❤ über Gegnern im Kampf, ohne benannte Haustiere zu verändern.",
-            "Mostra corações ❤ dinâmicos em combate sem sobrescrever animais nomeados.",
-            "Mostra cuori ❤ colorati sui nemici colpiti senza alterare animali già rinominati.",
+            "Affiche une barre de cœurs colorés au-dessus des créatures en combat sans jamais modifier vos animaux déjà nommés par étiquette.",
+            "Renders dynamic heart bars above struck enemies while never overwriting custom-named pets, disappearing cleanly 5 seconds after combat.",
+            "Muestra corazones dinámicos al golpear mobs sin alterar mascotas con etiqueta.",
+            "Zeigt farbige Herz-Leisten über Gegnern im Kampf, ohne benannte Haustiere zu verändern.",
+            "Mostra corações dinâmicos em combate sem sobrescrever animais nomeados.",
+            "Mostra barre di cuori colorati sui nemici colpiti senza alterare animali già rinominati.",
         ),
         "features": _d(
-            ["Cœurs ❤ reflétant la vie restante", "Respecte les animaux déjà renommés", "Disparition auto après 5 secondes"],
-            ["Hearts ❤ matching remaining HP", "Preserves named pets", "Auto-hides after 5 seconds"],
-            ["Corazones ❤ según la vida", "Respeta mascotas con nombre", "Ocultación tras 5 s"],
-            ["Herz-Emojis ❤ nach HP", "Schützt benannte Tiere", "Blendet nach 5 s aus"],
-            ["Corações ❤ conforme a vida", "Preserva pets nomeados", "Oculta após 5 s"],
-            ["Cuori ❤ in base agli HP", "Rispetta animali rinominati", "Scompare dopo 5 s"],
+            ["Cœurs reflétant la vie restante", "Respecte les animaux déjà renommés", "Disparition auto après 5 secondes"],
+            ["Heart bars matching remaining HP", "Preserves named pets", "Auto-hides after 5 seconds"],
+            ["Corazones según la vida", "Respeta mascotas con nombre", "Ocultación tras 5 s"],
+            ["Herzen nach verbleibenden HP", "Schützt benannte Tiere", "Blendet nach 5 s aus"],
+            ["Corações conforme a vida", "Preserva pets nomeados", "Oculta após 5 s"],
+            ["Cuori in base agli HP", "Rispetta animali rinominati", "Scompare dopo 5 s"],
         ),
         "cmds": ["/function extramobhealthbar:disable", "/function extramobhealthbar:enable", "/function extramobhealthbar:status"],
     },
@@ -1576,7 +1577,7 @@ a { color: inherit; text-decoration: none; }
   border-radius: 6px; cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.14s ease;
 }
-.card:hover .card-dl-btn, .card-dl-btn:hover {
+.card:hover .card-dl-btn, .card-dl-btn:hover, .carousel-card:hover .card-dl-btn {
   background: var(--mc-green); color: #ffffff;
   border-color: var(--mc-green-hi); border-bottom-color: var(--mc-green-lo);
 }
@@ -1585,19 +1586,19 @@ a { color: inherit; text-decoration: none; }
 .hero {
   background-color: var(--hero-bg);
   border-bottom: 1px solid var(--border);
-  padding: 74px 0 64px;
+  padding: 88px 0 76px;
   animation: fadeUp 0.38s ease both;
 }
 .hero h1 {
   font-size: clamp(2.1rem, 4.5vw, 3.4rem);
-  margin: 0 0 14px; line-height: 1.08; font-weight: 900; max-width: 820px;
+  margin: 0 0 16px; line-height: 1.08; font-weight: 900; max-width: 820px;
 }
-.hero p { max-width: 680px; color: var(--muted); font-size: 1.12rem; margin: 0 0 28px; }
+.hero p { max-width: 680px; color: var(--muted); font-size: 1.12rem; margin: 0 0 30px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Search Bar + Filter Drawer + Dual Version Range Slider */
-.section { padding: 48px 0; }
-.section-head { margin-bottom: 22px; }
+.section { padding: 64px 0; }
+.section-head { margin-bottom: 26px; }
 .section-head h2 { margin: 0 0 6px; font-size: 1.75rem; font-weight: 800; }
 .section-head p { margin: 0; color: var(--muted); }
 
@@ -1676,10 +1677,10 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Cards Grid */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 24px; }
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-  padding: 20px; display: flex; flex-direction: column; gap: 14px;
+  padding: 24px; display: flex; flex-direction: column; gap: 16px;
   transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
   animation: fadeUp 0.35s ease both;
 }
@@ -1729,11 +1730,11 @@ a { color: inherit; text-decoration: none; }
 .pack-tagline { margin: 6px 0 0; color: var(--muted); font-size: 1rem; max-width: 650px; }
 .pack-cta-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 
-.detail-grid { display: grid; grid-template-columns: 2.25fr 1fr; gap: 24px; margin-top: 28px; align-items: start; }
+.detail-grid { display: grid; grid-template-columns: 2.25fr 1fr; gap: 28px; margin-top: 34px; align-items: start; }
 @media (min-width: 861px) {
   .detail-grid aside { position: sticky; top: 84px; }
 }
-.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 26px; margin-bottom: 20px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 30px; margin-bottom: 24px; }
 .panel h2 { margin-top: 0; font-size: 1.28rem; font-weight: 800; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 16px; }
 .readme-body h2 { margin-top: 22px; font-size: 1.18rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
 .readme-body h3 { margin-top: 18px; font-size: 1.04rem; }
@@ -1757,7 +1758,7 @@ a { color: inherit; text-decoration: none; }
   margin-right: 8px; image-rendering: pixelated; border: 1px solid var(--border);
 }
 .bug-btn-row { margin-top: 20px; display: flex; justify-content: flex-start; }
-.craft-overview-img { width: 100%; border-radius: 8px; border: 1px solid var(--border); margin: 14px 0; }
+.craft-overview-img { width: 100%; border-radius: 8px; margin: 18px 0; background: transparent; }
 .craft-inline-img { width: 100%; max-width: 290px; border-radius: 6px; border: 1px solid var(--border); margin: 8px 0 14px; display: block; }
 .info-kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
 .info-kv:last-child { border-bottom: none; }
@@ -1858,7 +1859,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 0.78rem; font-weight: 800; text-transform: uppercase; flex-shrink: 0;
 }
 
-/* Random Featured Carousel Banner (Slow Smooth Marquee + Edge Fades + Big Rich Cards) */
+/* Random Featured Carousel Banner (Slow Smooth Marquee + Edge Fades + Big Sober Cards) */
 @keyframes carouselMarquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -1866,62 +1867,47 @@ a { color: inherit; text-decoration: none; }
 .carousel-section {
   border-bottom: 1px solid var(--border);
   background: var(--surface);
-  padding: 36px 0 42px;
+  padding: 44px 0 50px;
   overflow: hidden;
 }
 .carousel-header {
-  display: flex; flex-direction: column; gap: 4px; margin-bottom: 20px;
+  display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px;
 }
-.carousel-header h2 { margin: 0; font-size: 1.5rem; font-weight: 900; letter-spacing: 0.01em; }
-.carousel-header p { margin: 0; color: var(--muted); font-size: 0.96rem; }
-.carousel-viewport { overflow: hidden; width: 100%; position: relative; padding: 4px 0; }
+.carousel-header h2 { margin: 0; font-size: 1.6rem; font-weight: 900; letter-spacing: 0.01em; }
+.carousel-header p { margin: 0; color: var(--muted); font-size: 1rem; }
+.carousel-viewport { overflow: hidden; width: 100%; position: relative; padding: 6px 0; }
 .carousel-viewport::before,
 .carousel-viewport::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 92px; z-index: 4; pointer-events: none;
+  content: ""; position: absolute; top: 0; bottom: 0; width: 100px; z-index: 4; pointer-events: none;
 }
 .carousel-viewport::before { left: 0; background: linear-gradient(to right, var(--surface) 0%, transparent 100%); }
 .carousel-viewport::after { right: 0; background: linear-gradient(to left, var(--surface) 0%, transparent 100%); }
 .carousel-track {
-  display: flex; gap: 20px; width: max-content; will-change: transform;
-  animation: carouselMarquee 95s linear infinite;
+  display: flex; gap: 24px; width: max-content; will-change: transform;
+  animation: carouselMarquee 135s linear infinite;
 }
 .carousel-viewport:hover .carousel-track { animation-play-state: paused; }
 .carousel-card {
-  flex: 0 0 430px; min-height: 162px; border: 1px solid var(--border);
-  border-radius: 14px; padding: 20px 22px; display: flex; align-items: center; gap: 18px;
-  background: radial-gradient(circle at top right, rgba(82,165,53,0.14), transparent 62%), var(--surface-2);
+  flex: 0 0 500px; min-height: 205px; border: 1px solid var(--border);
+  border-radius: 12px; padding: 26px 28px; display: flex; align-items: center; gap: 22px;
+  background: var(--surface-2);
   transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
-.carousel-card[data-kind="texture"] {
-  background: radial-gradient(circle at top right, rgba(56,189,248,0.14), transparent 62%), var(--surface-2);
-}
-.carousel-card[data-kind="plugin"] {
-  background: radial-gradient(circle at top right, rgba(245,158,11,0.14), transparent 62%), var(--surface-2);
-}
-.carousel-card:hover { border-color: var(--mc-green-hi); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.22); }
-.carousel-card img { width: 90px; height: 90px; border-radius: 14px; flex-shrink: 0; }
-.carousel-card-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 7px; }
-.carousel-card-title { font-weight: 900; font-size: 1.14rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carousel-card:hover { border-color: var(--mc-green-hi); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.18); }
+.carousel-card img { width: 116px; height: 116px; border-radius: 14px; flex-shrink: 0; }
+.carousel-card-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 9px; }
+.carousel-card-title { font-weight: 900; font-size: 1.24rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .carousel-card-sub {
-  font-size: 0.86rem; color: var(--muted); line-height: 1.42;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 0.94rem; color: var(--muted); line-height: 1.5;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
-.carousel-card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.carousel-card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .carousel-card-badge {
-  display: inline-block; font-size: 0.72rem; font-weight: 700;
-  padding: 2px 8px; border-radius: 5px; background: var(--badge-bg); color: var(--text);
+  display: inline-block; font-size: 0.74rem; font-weight: 700;
+  padding: 3px 9px; border-radius: 5px; background: var(--badge-bg); color: var(--text);
 }
 .carousel-card-badge.accent { color: var(--mc-green-hi); }
-.carousel-dl-btn {
-  display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
-  margin-top: 2px; padding: 7px 14px; border-radius: 6px;
-  font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em;
-  background: var(--surface); color: var(--text); border: 1px solid var(--border);
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
-}
-.carousel-card:hover .carousel-dl-btn {
-  background: var(--mc-green); color: #ffffff; border-color: var(--mc-green-hi);
-}
+.carousel-card .card-dl-btn { margin-top: 4px; }
 
 /* Bug Report Questionnaire */
 .bug-form {
@@ -1950,9 +1936,9 @@ a { color: inherit; text-decoration: none; }
   .container { padding: 0 15px; }
   .header-search-form { width: 135px; }
   .header-search-form:focus-within { width: 165px; }
-  .carousel-card { flex: 0 0 330px; padding: 16px; gap: 14px; }
-  .carousel-card img { width: 72px; height: 72px; }
-  .carousel-viewport::before, .carousel-viewport::after { width: 40px; }
+  .carousel-card { flex: 0 0 340px; padding: 18px; gap: 16px; min-height: 170px; }
+  .carousel-card img { width: 84px; height: 84px; }
+  .carousel-viewport::before, .carousel-viewport::after { width: 42px; }
   .hero { padding: 48px 0 42px; }
   .grid { grid-template-columns: 1fr; }
   .pack-title-row { flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -2484,7 +2470,7 @@ APP_JS = r"""
               `<span class="carousel-card-badge">${ed}</span>` +
               `<span class="carousel-card-badge">${cat}</span>` +
             `</div>` +
-            `<span class="carousel-dl-btn" data-i18n="btn_card_download">${dlTxt}</span>` +
+            `<span class="card-dl-btn" data-i18n="btn_card_download">${dlTxt}</span>` +
           `</div></a>`;
       };
       const cardsMarkup = shuffled.map(renderCardHtml).join("");
@@ -2583,6 +2569,7 @@ def render_header(prefix: str) -> str:
 
 def render_footer(prefix: str = "./") -> str:
     socials = [
+        ("pinou007.fr", "https://pinou007.fr", SVGS["globe"]),
         ("Instagram", "https://www.instagram.com/pinou007/", SVGS["instagram"]),
         ("TikTok", "https://www.tiktok.com/@pinou007yt", SVGS["tiktok"]),
         ("Discord (@pinou007)", "https://discord.gg/Y3w3tBsqE6", SVGS["discord"]),
@@ -2599,7 +2586,7 @@ def render_footer(prefix: str = "./") -> str:
   <div class="container">
     <div class="footer-top">
       <div class="footer-author">
-        <h3>Pinou007</h3>
+        <h3><a href="https://pinou007.fr" target="_blank" rel="noopener noreferrer" style="color:var(--mc-green-hi);">Pinou007 — pinou007.fr</a></h3>
         <p data-i18n="author_bio">Creator of Minecraft datapacks, resource packs, and custom survival tools.</p>
       </div>
       <div class="social-links">
@@ -2747,7 +2734,7 @@ def build_index_html() -> str:
   <section class="carousel-section" aria-label="Featured">
     <div class="container">
       <div class="carousel-header">
-        <h2 data-i18n="carousel_title">✨ Discover &amp; Featured</h2>
+        <h2 data-i18n="carousel_title">Discover &amp; Featured</h2>
         <p data-i18n="carousel_sub">Explore a randomized showcase of ExtraSurvival datapacks, resource packs &amp; plugins.</p>
       </div>
       <div class="carousel-viewport">

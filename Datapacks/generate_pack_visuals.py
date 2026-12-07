@@ -47,26 +47,26 @@ def make_banner(title: str, subtitle: str, cards: list[tuple[str, str, Image.Ima
     cols = min(3, max(1, len(cards)))
     rows = (len(cards) + cols - 1) // cols
     cw, ch = 290, 74
-    pad_x, pad_top, gap = 24, 78, 14
+    pad_x, pad_top, gap = 8, 66, 14
     W = pad_x * 2 + cols * cw + (cols - 1) * gap
-    H = pad_top + rows * ch + (rows - 1) * gap + 24
+    H = pad_top + rows * ch + (rows - 1) * gap + 12
 
-    img = Image.new("RGBA", (W, H), (22, 24, 28, 255))
+    # Transparent canvas so it adapts seamlessly to both Light (white) and Dark themes
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([4, 4, W - 5, H - 5], radius=14, outline=(52, 57, 66, 255), width=2)
-    d.text((pad_x, 18), title, font=FONT_TITLE, fill=(245, 247, 250, 255))
-    d.text((pad_x, 46), subtitle, font=FONT_SM, fill=(155, 165, 180, 255))
+    d.text((pad_x, 6), title, font=FONT_TITLE, fill=(60, 145, 42, 255))
+    d.text((pad_x, 34), subtitle, font=FONT_SM, fill=(125, 134, 148, 255))
 
     for i, (head, desc, spr) in enumerate(cards):
         r, c = divmod(i, cols)
         x = pad_x + c * (cw + gap)
         y = pad_top + r * (ch + gap)
-        d.rounded_rectangle([x, y, x + cw, y + ch], radius=10, fill=(32, 35, 42, 255), outline=(62, 68, 80, 255), width=1)
-        d.rounded_rectangle([x + 10, y + 12, x + 60, y + 62], radius=8, fill=(20, 22, 26, 255))
+        d.rounded_rectangle([x, y, x + cw, y + ch], radius=10, fill=(28, 31, 37, 255), outline=(66, 72, 84, 255), width=1)
+        d.rounded_rectangle([x + 10, y + 12, x + 60, y + 62], radius=8, fill=(18, 20, 24, 255))
         if spr:
             spr_r = spr.resize((40, 40), Image.Resampling.NEAREST)
             img.alpha_composite(spr_r, (x + 15, y + 17))
-        d.text((x + 72, y + 14), head[:26], font=FONT_BOLD, fill=(240, 242, 245, 255))
+        d.text((x + 72, y + 14), head[:26], font=FONT_BOLD, fill=(242, 244, 247, 255))
         d.text((x + 72, y + 38), desc[:34], font=FONT_SM, fill=(130, 215, 110, 255))
 
     img.save(out_path, format="PNG")

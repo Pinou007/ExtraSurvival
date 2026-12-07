@@ -316,7 +316,7 @@
               `<span class="carousel-card-badge">${ed}</span>` +
               `<span class="carousel-card-badge">${cat}</span>` +
             `</div>` +
-            `<span class="carousel-dl-btn" data-i18n="btn_card_download">${dlTxt}</span>` +
+            `<span class="card-dl-btn" data-i18n="btn_card_download">${dlTxt}</span>` +
           `</div></a>`;
       };
       const cardsMarkup = shuffled.map(renderCardHtml).join("");
