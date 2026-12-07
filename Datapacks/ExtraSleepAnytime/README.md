@@ -2,17 +2,30 @@
 
 ![ExtraSleepAnytime icon](./icon.png)
 
-Allows sleeping in a bed at any time, advancing a full day (+24000 ticks) even during daytime.
+Skip ahead whenever you need without waiting for sunset. Clicking any bed—even in broad daylight—immediately advances the world clock by a full day (+24,000 ticks), clears rain and storms, and resets phantom insomnia.
+
+## Key Features
+
+- Advances +24000 ticks even during daytime
+- Automatically clears rain and thunderstorms
+- Sets playersSleepingPercentage to 0
 
 ## Commands
 
-- /function extrasleepanytime:disable — Disable the datapack
-- /function extrasleepanytime:enable — Enable the datapack
-- /function extrasleepanytime:status — Show current status
+- `/function extrasleepanytime:disable`
+- `/function extrasleepanytime:enable`
+- `/function extrasleepanytime:status`
 
 ## Compatibility
 
 | Archive | Supported Minecraft Versions |
 | :--- | :--- |
-| uilds/ExtraSleepAnytime-Modern-1.20.2+.zip | 1.20.2 through 26.2+ (automatic overlays) |
-| uilds/ExtraSleepAnytime-1.16-1.20.1.zip | 1.16 through 1.20.1 |
+| `builds/ExtraSleepAnytime-Modern-1.20.2+.zip` | 1.20.2 through 26.2+ (automatic overlays) |
+| `builds/ExtraSleepAnytime-1.16-1.20.1.zip` | 1.16 through 1.20.1 |
+
+## Installation
+
+1. Download the `.zip` archive matching your Minecraft version.
+2. Open `.minecraft/saves/<YourWorld>/datapacks`.
+3. Drop the `.zip` file inside without extracting it.
+4. Load your world or run `/reload`.

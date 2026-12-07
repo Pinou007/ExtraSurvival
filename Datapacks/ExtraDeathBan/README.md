@@ -2,17 +2,33 @@
 
 ![ExtraDeathBan icon](./icon.png)
 
-Locks out dead players at their exact death block in Spectator mode with a live countdown title (30 min default).
+Raise the survival stakes without kicking friends off the server. On death, ExtraDeathBan locks the player in Spectator mode right at their death block and displays a crisp countdown title (MM:SS).
+
+Default lockout is 30 minutes, with quick presets for 10m and 5m plus an instant admin unban command.
+
+## Key Features
+
+- Clean title showing remaining MM:SS
+- Locked in Spectator on exact death block
+- Configurable duration (5m, 10m, 30m) & instant unban
 
 ## Commands
 
-- /function extradeathban:disable — Disable the datapack
-- /function extradeathban:enable — Enable the datapack
-- /function extradeathban:status — Show current status
+- `/function extradeathban:set_30m`
+- `/function extradeathban:set_10m`
+- `/function extradeathban:set_5m`
+- `/function extradeathban:unban_all`
 
 ## Compatibility
 
 | Archive | Supported Minecraft Versions |
 | :--- | :--- |
-| uilds/ExtraDeathBan-Modern-1.20.2+.zip | 1.20.2 through 26.2+ (automatic overlays) |
-| uilds/ExtraDeathBan-1.16-1.20.1.zip | 1.16 through 1.20.1 |
+| `builds/ExtraDeathBan-Modern-1.20.2+.zip` | 1.20.2 through 26.2+ (automatic overlays) |
+| `builds/ExtraDeathBan-1.16-1.20.1.zip` | 1.16 through 1.20.1 |
+
+## Installation
+
+1. Download the `.zip` archive matching your Minecraft version.
+2. Open `.minecraft/saves/<YourWorld>/datapacks`.
+3. Drop the `.zip` file inside without extracting it.
+4. Load your world or run `/reload`.
