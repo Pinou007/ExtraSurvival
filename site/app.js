@@ -100,6 +100,11 @@
         instEl.innerHTML = steps.map(s => "<li>" + s + "</li>").join("");
       }
     }
+    document.querySelectorAll("[data-carousel-desc]").forEach(el => {
+      const id = el.getAttribute("data-carousel-desc");
+      const item = DATA.catalog.find(x => x.id === id);
+      if (item && item.desc[currentLang]) el.textContent = item.desc[currentLang];
+    });
     applyTheme();
   }
 
@@ -265,6 +270,102 @@
     syncPills("type-filter", activeType);
     syncPills("ed-filter", activeEd);
     syncPills("cat-filter", activeCat);
+
+    // Burger menu toggle
+    const burgerBtn = document.getElementById("burger-btn");
+    const mobileDrawer = document.getElementById("mobile-nav-drawer");
+    if (burgerBtn && mobileDrawer) {
+      burgerBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = mobileDrawer.classList.toggle("open");
+        burgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+      document.addEventListener("click", (e) => {
+        if (!mobileDrawer.contains(e.target) && e.target !== burgerBtn) {
+          mobileDrawer.classList.remove("open");
+          burgerBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    // Random Featured Carousel Banner
+    const carouselTrack = document.getElementById("featured-carousel-track");
+    if (carouselTrack && DATA.catalog && DATA.catalog.length) {
+      const shuffled = DATA.catalog.slice();
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = tmp;
+      }
+      carouselTrack.innerHTML = shuffled.map(item => {
+        const vMinStr = DATA.versionStops[item.vmin] || "1.16";
+        const vMaxStr = DATA.versionStops[item.vmax] || "26.2+";
+        const fmt = item.type === "texture" ? "Resource Pack" : "Datapack";
+        return `<a class="carousel-card" href="${item.url}">` +
+          `<img src="./assets/icons/${item.icon}" alt="${item.name}">` +
+          `<div class="carousel-card-meta">` +
+            `<div class="carousel-card-title">${item.name}</div>` +
+            `<div class="carousel-card-sub" data-carousel-desc="${item.id}">${item.desc[currentLang] || item.desc.en}</div>` +
+            `<span class="carousel-card-badge">${fmt} • ${vMinStr} – ${vMaxStr}</span>` +
+          `</div></a>`;
+      }).join("");
+
+      let cOffset = 0;
+      const stepPx = 304;
+      const moveCarousel = (dir) => {
+        const vp = carouselTrack.parentElement;
+        const maxScroll = Math.max(0, carouselTrack.scrollWidth - (vp ? vp.clientWidth : 300));
+        cOffset += dir * stepPx;
+        if (cOffset > maxScroll) cOffset = 0;
+        if (cOffset < 0) cOffset = maxScroll;
+        carouselTrack.style.transform = `translateX(-${cOffset}px)`;
+      };
+      const prevBtn = document.getElementById("carousel-prev");
+      const nextBtn = document.getElementById("carousel-next");
+      if (prevBtn) prevBtn.addEventListener("click", () => moveCarousel(-1));
+      if (nextBtn) nextBtn.addEventListener("click", () => moveCarousel(1));
+      let autoTimer = setInterval(() => moveCarousel(1), 3800);
+      carouselTrack.addEventListener("mouseenter", () => clearInterval(autoTimer));
+      carouselTrack.addEventListener("mouseleave", () => { autoTimer = setInterval(() => moveCarousel(1), 3800); });
+    }
+
+    // Bug Report Form -> pre-filled GitHub Issue
+    const bugForm = document.getElementById("bug-report-form");
+    const bugItemSel = document.getElementById("bug-item");
+    if (bugItemSel && DATA.catalog) {
+      DATA.catalog.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.name;
+        opt.textContent = `${item.name} (${item.type === "texture" ? "Resource Pack" : "Datapack"})`;
+        bugItemSel.appendChild(opt);
+      });
+    }
+    if (bugForm) {
+      bugForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const bType = (document.getElementById("bug-type") || {}).value || "Datapack";
+        const bItem = (document.getElementById("bug-item") || {}).value || "General";
+        const bVer = (document.getElementById("bug-ver") || {}).value || "";
+        const bEnv = (document.getElementById("bug-env") || {}).value || "";
+        const bSum = ((document.getElementById("bug-summary") || {}).value || "").trim();
+        const bDesc = ((document.getElementById("bug-desc") || {}).value || "").trim();
+        const title = `[Bug][${bItem}] ${bSum || "Issue report"}`;
+        const body = [
+          `**Type:** ${bType}`,
+          `**Pack / Project:** ${bItem}`,
+          `**Minecraft Version:** ${bVer}`,
+          `**Environment:** ${bEnv}`,
+          "",
+          "### Description",
+          bDesc,
+        ].join("\n");
+        const ghUrl = "https://github.com/Pinou007/ExtraSurvival/issues/new?title=" +
+          encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+        window.open(ghUrl, "_blank", "noopener");
+      });
+    }
+
     applyTranslations();
     runFilters();
   });

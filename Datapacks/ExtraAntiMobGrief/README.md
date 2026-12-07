@@ -1,6 +1,8 @@
 # ExtraAntiMobGrief
 
-![ExtraAntiMobGrief icon](./icon.png)
+![ExtraAntiMobGrief icon](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraAntiMobGrief/icon.png)
+
+![ExtraAntiMobGrief Overview](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraAntiMobGrief/images/overview.png)
 
 Protect builds and redstone contraptions without disabling standard gameplay. ExtraAntiMobGrief stops Creepers, Endermen, Ghasts, Withers, and door-breaking Zombies from destroying blocks across every dimension.
 

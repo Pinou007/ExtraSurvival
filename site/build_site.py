@@ -11,11 +11,22 @@ WS_ROOT = ROOT.parent
 # 1. 6-LANGUAGE TRANSLATIONS (FR / EN / ES / DE / PT / IT)
 # ============================================================================
 
-VERSION_STOPS = ["1.8", "1.12", "1.16", "1.18", "1.20", "1.20.2", "1.21", "26.2+"]
+VERSION_STOPS = ["1.8", "1.12", "1.16", "1.17", "1.18", "1.19", "1.20.2", "1.20.5", "1.21.6", "26.2+"]
 
 UI_I18N = {
     "fr": {
-        "nav_search": "Rechercher",
+        "nav_search": "Rechercher...",
+        "nav_bug": "Signaler un bug",
+        "carousel_title": "À découvrir aléatoirement",
+        "bug_title": "Signaler un bug",
+        "bug_sub": "Décrivez le problème rencontré : votre demande sera pré-remplie sur GitHub Issues.",
+        "bug_type": "Type de contenu",
+        "bug_item": "Pack / Extension concerné(e)",
+        "bug_ver": "Version Minecraft",
+        "bug_env": "Environnement / Serveur",
+        "bug_summary": "Titre court du bug",
+        "bug_desc": "Description détaillée & étapes pour reproduire",
+        "bug_submit": "Envoyer sur GitHub",
         "nav_datapacks": "Datapacks",
         "nav_textures": "Packs de textures",
         "nav_plugins": "Plugins",
@@ -96,7 +107,18 @@ UI_I18N = {
         "md_install": "Installation rapide",
     },
     "en": {
-        "nav_search": "Search",
+        "nav_search": "Search...",
+        "nav_bug": "Report a Bug",
+        "carousel_title": "Random Spotlight",
+        "bug_title": "Report a Bug",
+        "bug_sub": "Fill out the details below and submit directly to GitHub Issues.",
+        "bug_type": "Content Type",
+        "bug_item": "Affected Pack / Addon",
+        "bug_ver": "Minecraft Version",
+        "bug_env": "Environment / Loader",
+        "bug_summary": "Short Bug Title",
+        "bug_desc": "Detailed Description & Steps to Reproduce",
+        "bug_submit": "Submit on GitHub",
         "nav_datapacks": "Datapacks",
         "nav_textures": "Texture Packs",
         "nav_plugins": "Plugins",
@@ -177,7 +199,18 @@ UI_I18N = {
         "md_install": "Quick Installation",
     },
     "es": {
-        "nav_search": "Buscar",
+        "nav_search": "Buscar...",
+        "nav_bug": "Reportar bug",
+        "carousel_title": "Selección aleatoria",
+        "bug_title": "Reportar un bug",
+        "bug_sub": "Completa los datos para abrir la incidencia directamente en GitHub.",
+        "bug_type": "Tipo",
+        "bug_item": "Pack afectado",
+        "bug_ver": "Versión de Minecraft",
+        "bug_env": "Entorno / Servidor",
+        "bug_summary": "Título breve",
+        "bug_desc": "Descripción detallada",
+        "bug_submit": "Enviar a GitHub",
         "nav_datapacks": "Datapacks",
         "nav_textures": "Packs de Texturas",
         "nav_plugins": "Plugins",
@@ -258,7 +291,18 @@ UI_I18N = {
         "md_install": "Instalación rápida",
     },
     "de": {
-        "nav_search": "Suchen",
+        "nav_search": "Suchen...",
+        "nav_bug": "Bug melden",
+        "carousel_title": "Zufällige Auswahl",
+        "bug_title": "Bug melden",
+        "bug_sub": "Fülle das Formular aus, um direkt ein GitHub-Issue zu erstellen.",
+        "bug_type": "Typ",
+        "bug_item": "Betroffenes Paket",
+        "bug_ver": "Minecraft-Version",
+        "bug_env": "Umgebung / Server",
+        "bug_summary": "Kurztitel",
+        "bug_desc": "Beschreibung & Schritte",
+        "bug_submit": "Auf GitHub senden",
         "nav_datapacks": "Datapacks",
         "nav_textures": "Texturpakete",
         "nav_plugins": "Plugins",
@@ -339,7 +383,18 @@ UI_I18N = {
         "md_install": "Schnelle Installation",
     },
     "pt": {
-        "nav_search": "Pesquisar",
+        "nav_search": "Pesquisar...",
+        "nav_bug": "Reportar bug",
+        "carousel_title": "Destaque aleatório",
+        "bug_title": "Reportar um bug",
+        "bug_sub": "Preencha os detalhes para abrir o pedido diretamente no GitHub.",
+        "bug_type": "Tipo",
+        "bug_item": "Pacote afetado",
+        "bug_ver": "Versão do Minecraft",
+        "bug_env": "Ambiente / Servidor",
+        "bug_summary": "Título curto",
+        "bug_desc": "Descrição detalhada",
+        "bug_submit": "Enviar no GitHub",
         "nav_datapacks": "Datapacks",
         "nav_textures": "Texturas",
         "nav_plugins": "Plugins",
@@ -420,7 +475,18 @@ UI_I18N = {
         "md_install": "Instalação Rápida",
     },
     "it": {
-        "nav_search": "Cerca",
+        "nav_search": "Cerca...",
+        "nav_bug": "Segnala bug",
+        "carousel_title": "In evidenza casuale",
+        "bug_title": "Segnala un bug",
+        "bug_sub": "Compila i campi per inviare la segnalazione su GitHub Issues.",
+        "bug_type": "Tipo",
+        "bug_item": "Pacchetto interessato",
+        "bug_ver": "Versione Minecraft",
+        "bug_env": "Ambiente / Server",
+        "bug_summary": "Titolo breve",
+        "bug_desc": "Descrizione dettagliata",
+        "bug_submit": "Invia su GitHub",
         "nav_datapacks": "Datapack",
         "nav_textures": "Texture Pack",
         "nav_plugins": "Plugin",
@@ -526,6 +592,7 @@ SVGS = {
     "discord": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0015.44 2.8a.08.08 0 00-.08.04c-.21.38-.45.88-.61 1.27a18.27 18.27 0 00-5.5 0c-.16-.4-.4-.89-.61-1.27a.08.08 0 00-.08-.04A19.74 19.74 0 003.68 4.37a.07.07 0 00-.03.03C.54 9.05-.32 13.58.1 18.06a.08.08 0 00.03.06 19.9 19.9 0 005.99 3.03.08.08 0 00.09-.03c.46-.63.87-1.3 1.23-2a.08.08 0 00-.04-.11 13.1 13.1 0 01-1.87-.89.08.08 0 01-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 01.08-.01c3.93 1.79 8.18 1.79 12.07 0a.08.08 0 01.08.01c.12.1.24.2.37.29a.08.08 0 01-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 00-.04.11c.36.7.77 1.37 1.23 2a.08.08 0 00.09.03 19.84 19.84 0 006-3.03.08.08 0 00.03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 00-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>',
     "youtube": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.3 31.3 0 000 12a31.3 31.3 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31.3 31.3 0 0024 12a31.3 31.3 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
     "email": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    "bug": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M5 7H2M11 7h3M5 10H2M11 10h3M6.5 3.5L5 2M9.5 3.5L11 2"/></svg>',
 }
 
 
@@ -535,7 +602,7 @@ def _d(fr: str, en: str, es: str, de: str, pt: str, it: str) -> dict:
 
 PACKS = [
     {
-        "id": "ExtraHyperSurvival", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "survival",
+        "id": "ExtraHyperSurvival", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "survival",
         "desc": _d(
             "Le pack tout-en-un combinant les modules ExtraSurvival sans aucun conflit de loot tables.",
             "All-in-one bundle combining all ExtraSurvival modules with zero loot table conflicts.",
@@ -563,7 +630,7 @@ PACKS = [
         "cmds": ["/function extranophantoms:enable", "/function extraantimobgrief:settings", "/function extracraftrecipes:list", "/function extramultitool:give_diamond"],
     },
     {
-        "id": "ExtraNoPhantoms", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "survival",
+        "id": "ExtraNoPhantoms", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "survival",
         "desc": _d(
             "Désactive le spawn naturel et manuel des fantômes avec avertissement dans le chat.",
             "Disables natural and manual phantom spawning with a clear chat warning on spawn egg use.",
@@ -591,7 +658,7 @@ PACKS = [
         "cmds": ["/function extranophantoms:disable", "/function extranophantoms:enable", "/function extranophantoms:status"],
     },
     {
-        "id": "ExtraAntiMobGrief", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "survival",
+        "id": "ExtraAntiMobGrief", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "survival",
         "desc": _d(
             "Empêche Creepers, Endermen, Ghasts, Withers et Zombies de détruire vos blocs, avec option fantômes.",
             "Prevents Creepers, Endermen, Ghasts, Withers, and Zombies from griefing blocks, with optional phantom toggle.",
@@ -619,7 +686,7 @@ PACKS = [
         "cmds": ["/function extraantimobgrief:settings", "/function extraantimobgrief:phantoms_on", "/function extraantimobgrief:phantoms_off", "/function extraantimobgrief:disable", "/function extraantimobgrief:enable"],
     },
     {
-        "id": "ExtraMobHeads", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "drops",
+        "id": "ExtraMobHeads", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "drops",
         "desc": _d(
             "Chance équilibrée de drop de tête sur les mobs tués, augmentée par Butin (Looting).",
             "Balanced mob head drops on player kills boosted by Looting while keeping vanilla drops.",
@@ -657,7 +724,7 @@ PACKS = [
         ),
     },
     {
-        "id": "ExtraMobEggDrops", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "drops",
+        "id": "ExtraMobEggDrops", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "drops",
         "desc": _d(
             "Permet d'obtenir l'œuf de spawn officiel de n'importe quel mob avec un taux rare.",
             "Grants a rare chance to drop the official spawn egg for every mob on player kills.",
@@ -693,7 +760,7 @@ PACKS = [
         ),
     },
     {
-        "id": "ExtraPlayerHeadDrop", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "drops",
+        "id": "ExtraPlayerHeadDrop", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "drops",
         "desc": _d(
             "Fait tomber la tête du joueur vaincu avec son skin exact lors d'un combat PvP.",
             "Drops the defeated player's head with their live skin during PvP combat.",
@@ -721,7 +788,7 @@ PACKS = [
         "cmds": ["/function extraplayerheaddrop:disable", "/function extraplayerheaddrop:enable", "/function extraplayerheaddrop:status"],
     },
     {
-        "id": "ExtraOldPvP", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "combat",
+        "id": "ExtraOldPvP", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "combat",
         "desc": _d(
             "Restaure le PvP spam-click façon Minecraft 1.8 en supprimant le cooldown d'attaque.",
             "Restores 1.8-style spam-click PvP by removing the weapon attack cooldown.",
@@ -749,7 +816,7 @@ PACKS = [
         "cmds": ["/function extraoldpvp:disable", "/function extraoldpvp:enable", "/function extraoldpvp:status"],
     },
     {
-        "id": "ExtraMobHealthBar", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "combat",
+        "id": "ExtraMobHealthBar", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "combat",
         "desc": _d(
             "Affiche des cœurs ❤ au-dessus des mobs frappés puis restaure leur état normal après 5 secondes.",
             "Displays dynamic heart emojis ❤ above damaged mobs and hides cleanly after 5 seconds.",
@@ -777,7 +844,7 @@ PACKS = [
         "cmds": ["/function extramobhealthbar:disable", "/function extramobhealthbar:enable", "/function extramobhealthbar:status"],
     },
     {
-        "id": "ExtraDeathBan", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "combat",
+        "id": "ExtraDeathBan", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "combat",
         "desc": _d(
             "Verrouille les joueurs morts 30 min (configurable) en Spectateur sur leur bloc de mort avec Title.",
             "Locks dead players in Spectator on their death block with a live MM:SS countdown title.",
@@ -805,7 +872,7 @@ PACKS = [
         "cmds": ["/function extradeathban:set_30m", "/function extradeathban:set_10m", "/function extradeathban:set_5m", "/function extradeathban:unban_all"],
     },
     {
-        "id": "ExtraMultitool", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "utility",
+        "id": "ExtraMultitool", "type": "datapack", "edition": "java", "vmin": 3, "vmax": 9, "cat": "utility",
         "desc": _d(
             "OmniTool (Pierre à Netherite) qui s'adapte en Pioche, Hache, Pelle, Houe ou Épée en gardant les enchants.",
             "Adaptive OmniTool (Stone to Netherite) switching cleanly between Pickaxe, Axe, Shovel, Hoe & Sword keeping enchants.",
@@ -833,7 +900,7 @@ PACKS = [
         "cmds": ["/function extramultitool:give_stone", "/function extramultitool:give_iron", "/function extramultitool:give_diamond", "/function extramultitool:give_netherite"],
     },
     {
-        "id": "ExtraEnderPocket", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "utility",
+        "id": "ExtraEnderPocket", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "utility",
         "desc": _d(
             "Objet Ender Pocket non-posable pour ouvrir un stockage portable partout, y compris Nether et End.",
             "Non-placeable Ender Pocket item opening portable storage anywhere, including Nether & End.",
@@ -861,7 +928,7 @@ PACKS = [
         "cmds": ["/function extraenderpocket:give", "/function extraenderpocket:disable", "/function extraenderpocket:enable"],
     },
     {
-        "id": "ExtraStackUnlocker", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "utility",
+        "id": "ExtraStackUnlocker", "type": "datapack", "edition": "java", "vmin": 7, "vmax": 9, "cat": "utility",
         "desc": _d(
             "Débloque les stacks jusqu'à 64 ou 99 pour perles d'ender, potions, livres enchantés, totems, etc.",
             "Unlocks stack sizes up to 64 or 99 for Ender Pearls, Potions, Enchanted Books & Totems.",
@@ -889,7 +956,7 @@ PACKS = [
         "cmds": ["/function extrastackunlocker:set_64", "/function extrastackunlocker:set_99", "/function extrastackunlocker:set_16"],
     },
     {
-        "id": "ExtraMineableSpawner", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "utility",
+        "id": "ExtraMineableSpawner", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "utility",
         "desc": _d(
             "Permet de miner les spawners à la pioche en conservant le type de mob.",
             "Allows mining Monster Spawners while keeping their exact mob type when placed back.",
@@ -917,7 +984,7 @@ PACKS = [
         "cmds": ["/function extramineablespawner:disable", "/function extramineablespawner:enable", "/function extramineablespawner:status"],
     },
     {
-        "id": "ExtraSleepAnytime", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "survival",
+        "id": "ExtraSleepAnytime", "type": "datapack", "edition": "java", "vmin": 3, "vmax": 9, "cat": "survival",
         "desc": _d(
             "Cliquez sur un lit à tout moment (même en plein jour) pour passer directement une journée.",
             "Click a bed anytime (even in daytime) to skip a full day (+24000 ticks) and clear weather.",
@@ -945,7 +1012,7 @@ PACKS = [
         "cmds": ["/function extrasleepanytime:disable", "/function extrasleepanytime:enable", "/function extrasleepanytime:status"],
     },
     {
-        "id": "ExtraNoLocateBar", "type": "datapack", "edition": "java", "vmin": 6, "vmax": 7, "cat": "survival",
+        "id": "ExtraNoLocateBar", "type": "datapack", "edition": "java", "vmin": 8, "vmax": 9, "cat": "survival",
         "desc": _d(
             "Désactive automatiquement la Locator Bar multijoueur ajoutée en 1.21.6+.",
             "Automatically disables the 1.21.6+ multiplayer Locator Bar gamerule by default.",
@@ -973,7 +1040,7 @@ PACKS = [
         "cmds": ["/function extranolocatebar:disable", "/function extranolocatebar:enable", "/function extranolocatebar:status"],
     },
     {
-        "id": "ExtraWorldHeight", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "world",
+        "id": "ExtraWorldHeight", "type": "datapack", "edition": "java", "vmin": 4, "vmax": 9, "cat": "world",
         "desc": _d(
             "Étend la hauteur de construction de Y=-2032 à Y=+2031 avec portée de pose réglable.",
             "Expands Overworld build height from Y=-2032 to Y=+2031 (4064 blocks) with configurable reach.",
@@ -1001,7 +1068,7 @@ PACKS = [
         "cmds": ["/function extraworldheight:reach_8", "/function extraworldheight:reach_12", "/function extraworldheight:reach_20", "/function extraworldheight:reach_default"],
     },
     {
-        "id": "ExtraCraftRecipes", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "world",
+        "id": "ExtraCraftRecipes", "type": "datapack", "edition": "java", "vmin": 5, "vmax": 9, "cat": "world",
         "desc": _d(
             "Ajoute 23 recettes endgame exigeantes (Élytres, Trident, Totem, Spawner...) dans le livre de recettes.",
             "Adds 23 challenging endgame recipes (Elytra, Trident, Totem, Spawner...) unlocked in the recipe book.",
@@ -1029,7 +1096,7 @@ PACKS = [
         "cmds": ["/function extracraftrecipes:list", "/function extracraftrecipes:enable", "/function extracraftrecipes:disable"],
     },
     {
-        "id": "ExtraLetterHeads", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 7, "cat": "world",
+        "id": "ExtraLetterHeads", "type": "datapack", "edition": "java", "vmin": 2, "vmax": 9, "cat": "world",
         "desc": _d(
             "Têtes décoratives de lettres (A–Z), chiffres (0–9) et symboles sur 52 thèmes Minecraft via /function.",
             "Decorative alphabet letters (A–Z), numbers (0–9), and symbol player heads across 52 themes via /function.",
@@ -1069,7 +1136,7 @@ PACKS = [
 TEXTURES = [
     {
         "id": "HyperXray", "name": "HyperXray", "slug": "hyperxray", "repo": "HyperXray",
-        "type": "texture", "edition": "java", "vmin": 0, "vmax": 7, "cat": "utility",
+        "type": "texture", "edition": "java", "vmin": 0, "vmax": 9, "cat": "utility",
         "desc": _d(
             "X-Ray haute visibilité : minerais détourés en couleur, grottes wireframe, fullbright et support Sodium.",
             "High-visibility X-Ray with colored ore outlines, subtle cave wireframes, fullbright & Sodium support.",
@@ -1109,7 +1176,7 @@ TEXTURES = [
     },
     {
         "id": "HyperFonts", "name": "HyperFonts", "slug": "hyperfonts", "repo": "HyperFonts",
-        "type": "texture", "edition": "java", "vmin": 0, "vmax": 7, "cat": "utility",
+        "type": "texture", "edition": "java", "vmin": 0, "vmax": 9, "cat": "utility",
         "desc": _d(
             "8 polices lissées (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) avec symboles serveurs 4x HD.",
             "8 smoothed custom fonts (MinecraftHD, Cyberpunk PvP, Roboto, Arial...) with 4x HD server symbols.",
@@ -1152,7 +1219,7 @@ TEXTURES = [
     },
     {
         "id": "HyperBetterGrass", "name": "HyperBetterGrass", "slug": "hyperbettergrass", "repo": "HyperBetterGrass",
-        "type": "texture", "edition": "java", "vmin": 0, "vmax": 7, "cat": "world",
+        "type": "texture", "edition": "java", "vmin": 0, "vmax": 9, "cat": "world",
         "desc": _d(
             "Style Fast Better Grass étendu à l'Overworld et au Nether (Nylium) avec textures 100 % vanilla.",
             "Fast Better Grass style extended to Overworld terrain and Nether Nylium using pure vanilla textures.",
@@ -1248,28 +1315,52 @@ a { color: inherit; text-decoration: none; }
 }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; min-height: 66px; flex-wrap: wrap; padding: 8px 0;
+  gap: 14px; min-height: 66px; padding: 8px 0;
 }
 .brand {
   font-weight: 900; font-size: 1.26rem; letter-spacing: 0.09em; text-transform: uppercase;
+  flex-shrink: 0;
 }
-.nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
 .nav-link {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 12px; border-radius: 7px; font-weight: 700; font-size: 0.88rem; color: var(--muted);
+  padding: 7px 11px; border-radius: 7px; font-weight: 700; font-size: 0.86rem; color: var(--muted);
+  white-space: nowrap;
   transition: background 0.14s ease, color 0.14s ease;
 }
 .nav-link svg { width: 15px; height: 15px; flex-shrink: 0; }
 .nav-link:hover { background: var(--surface-2); color: var(--text); }
+.nav-link-bug { color: #f59e0b; }
+.nav-link-bug:hover { color: #fbbf24; }
 
-.header-search-btn {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-  border-radius: 8px; padding: 8px 14px; font-weight: 700; font-size: 0.88rem;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.header-search-form {
+  display: inline-flex; align-items: center; position: relative;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 0 10px; height: 36px; width: 185px;
+  transition: border-color 0.15s ease, width 0.18s ease;
 }
-.header-search-btn svg { width: 16px; height: 16px; }
-.header-search-btn:hover { border-color: var(--mc-green-hi); transform: translateY(-1px); }
+.header-search-form:focus-within { border-color: var(--mc-green-hi); width: 225px; }
+.header-search-form svg { width: 15px; height: 15px; color: var(--muted); flex-shrink: 0; margin-right: 7px; }
+.header-search-input {
+  width: 100%; border: none; background: transparent; color: var(--text);
+  font-size: 0.86rem; font-weight: 600; outline: none; padding: 0;
+}
+.header-search-input::placeholder { color: var(--muted); }
+.burger-btn {
+  display: none; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 8px;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  cursor: pointer; font-size: 1.2rem; line-height: 1;
+}
+.burger-btn:hover { border-color: var(--mc-green-hi); color: var(--mc-green-hi); }
+.mobile-nav-drawer {
+  display: none; flex-direction: column; gap: 6px;
+  padding: 12px 16px 16px; border-top: 1px solid var(--border);
+  background: var(--surface); animation: popMenu 0.16s ease both;
+}
+.mobile-nav-drawer.open { display: flex; }
+.mobile-nav-drawer .nav-link { padding: 10px 12px; font-size: 0.94rem; }
 
 /* Primary / Secondary Buttons */
 .mc-btn {
@@ -1521,6 +1612,62 @@ a { color: inherit; text-decoration: none; }
   border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
 }
 
+/* Random Featured Carousel Banner */
+.carousel-section {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  padding: 24px 0 28px;
+  overflow: hidden;
+}
+.carousel-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;
+}
+.carousel-header h2 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: 0.02em; }
+.carousel-controls { display: flex; gap: 6px; }
+.carousel-nav-btn {
+  width: 32px; height: 32px; border-radius: 7px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); cursor: pointer; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.carousel-nav-btn:hover { border-color: var(--mc-green-hi); color: var(--mc-green-hi); }
+.carousel-viewport { overflow: hidden; width: 100%; position: relative; }
+.carousel-track {
+  display: flex; gap: 14px; will-change: transform;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.carousel-card {
+  flex: 0 0 290px; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px; display: flex; align-items: center; gap: 12px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.carousel-card:hover { border-color: var(--mc-green-hi); transform: translateY(-2px); }
+.carousel-card img { width: 48px; height: 48px; border-radius: 8px; flex-shrink: 0; }
+.carousel-card-meta { min-width: 0; }
+.carousel-card-title { font-weight: 800; font-size: 0.96rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carousel-card-sub { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.carousel-card-badge {
+  display: inline-block; margin-top: 5px; font-size: 0.7rem; font-weight: 700;
+  padding: 2px 7px; border-radius: 5px; background: var(--badge-bg); color: var(--mc-green-hi);
+}
+
+/* Bug Report Questionnaire */
+.bug-form {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 24px; max-width: 720px; display: flex; flex-direction: column; gap: 16px;
+}
+.bug-field { display: flex; flex-direction: column; gap: 6px; }
+.bug-field label { font-size: 0.86rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.bug-input, .bug-select, .bug-textarea {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px; font-size: 0.95rem; font-family: inherit;
+}
+.bug-textarea { min-height: 130px; resize: vertical; }
+.bug-input:focus, .bug-select:focus, .bug-textarea:focus { outline: 2px solid var(--mc-green-hi); border-color: transparent; }
+
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .burger-btn { display: inline-flex; }
+}
 @media (max-width: 860px) {
   .detail-grid { grid-template-columns: 1fr; }
   .pack-cta-right { align-items: flex-start; }
@@ -1528,7 +1675,9 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 580px) {
   .container { padding: 0 15px; }
-  .nav-links { order: 3; width: 100%; justify-content: flex-start; }
+  .header-search-form { width: 135px; }
+  .header-search-form:focus-within { width: 165px; }
+  .carousel-card { flex: 0 0 250px; }
   .hero { padding: 48px 0 42px; }
   .grid { grid-template-columns: 1fr; }
   .pack-title-row { flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -1555,6 +1704,7 @@ def _build_localized_readme_html(item: dict, lang: str) -> str:
         table_html = f'<div class="table-scroll"><table class="mc-table"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
 
     compat_table = ""
+    min_ver = VERSION_STOPS[item["vmin"]]
     if is_tex:
         compat_table = f"""
         <div class="table-scroll"><table class="mc-table">
@@ -1565,13 +1715,21 @@ def _build_localized_readme_html(item: dict, lang: str) -> str:
             <tr><td><code class="inline-code">{pid}-Legacy-1.8-1.12.2.zip</code></td><td>1.8 – 1.12.2</td></tr>
           </tbody>
         </table></div>"""
+    elif item["vmin"] >= 6:
+        compat_table = f"""
+        <div class="table-scroll"><table class="mc-table">
+          <thead><tr><th>Archive</th><th>Minecraft Java</th></tr></thead>
+          <tbody>
+            <tr><td><code class="inline-code">{pid}-Modern-{min_ver}+.zip</code></td><td>{min_ver} – 26.2+</td></tr>
+          </tbody>
+        </table></div>"""
     else:
         compat_table = f"""
         <div class="table-scroll"><table class="mc-table">
           <thead><tr><th>Archive</th><th>Minecraft Java</th></tr></thead>
           <tbody>
             <tr><td><code class="inline-code">{pid}-Modern-1.20.2+.zip</code></td><td>1.20.2 – 26.2+</td></tr>
-            <tr><td><code class="inline-code">{pid}-1.16-1.20.1.zip</code></td><td>1.16 – 1.20.1</td></tr>
+            <tr><td><code class="inline-code">{pid}-{min_ver}-1.20.1.zip</code></td><td>{min_ver} – 1.20.1</td></tr>
           </tbody>
         </table></div>"""
 
@@ -1593,8 +1751,32 @@ def _build_localized_readme_html(item: dict, lang: str) -> str:
           <img src="../assets/crafts/cobweb.png" alt="Cobweb" class="craft-inline-img" style="margin:0;">
           <img src="../assets/crafts/music_disc_cat.png" alt="Music Discs" class="craft-inline-img" style="margin:0;">
         </div>"""
-    elif "extra_img" in item:
-        extra_media = f'<img src="{item["extra_img"]}" alt="{pid} preview" class="craft-overview-img">'
+    else:
+        pack_img_dir = ROOT / "assets" / "packs" / pid
+        if pack_img_dir.exists():
+            imgs = sorted(pack_img_dir.glob("*.png"))
+            extra_media = "".join(
+                f'<img src="../assets/packs/{pid}/{img.name}" alt="{pid} visual" class="craft-overview-img">'
+                for img in imgs
+            )
+        if not extra_media and "extra_img" in item:
+            extra_media = f'<img src="{item["extra_img"]}" alt="{pid} preview" class="craft-overview-img">'
+
+    if pid == "ExtraMobHeads":
+        mob_rows = [
+            ("Ender Dragon", "Dragon Head", "100%", "100%", "100%", "100%"),
+            ("Wither", "Wither Head", "100%", "100%", "100%", "100%"),
+            ("Ghast / Iron Golem / Guardian", "Mob Head", "20%", "25%", "30%", "35%"),
+            ("Mooshroom / Ocelot / Villager / Witch", "Mob Head", "15%", "19%", "23%", "27%"),
+            ("Blaze / Enderman / Cave Spider / Magma Cube / Wither Skeleton / Piglin", "Head / Skull", "12%", "15%", "18%", "21%"),
+            ("Zombie / Skeleton / Creeper / Cow / Pig / Sheep / Chicken / Spider / Squid / Slime / Zombified Piglin", "Head / Skull", "10%", "13%", "16%", "19%"),
+        ]
+        m_tb = "".join("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>" for r in mob_rows)
+        table_html += (
+            '<div class="table-scroll" style="margin-top:14px;"><table class="mc-table">'
+            "<thead><tr><th>Mob</th><th>Head Item</th><th>Base</th><th>Looting I</th><th>Looting II</th><th>Looting III</th></tr></thead>"
+            f"<tbody>{m_tb}</tbody></table></div>"
+        )
 
     return f"""
     <p>{html.escape(desc)}</p>
@@ -1755,6 +1937,11 @@ APP_JS = r"""
         instEl.innerHTML = steps.map(s => "<li>" + s + "</li>").join("");
       }
     }
+    document.querySelectorAll("[data-carousel-desc]").forEach(el => {
+      const id = el.getAttribute("data-carousel-desc");
+      const item = DATA.catalog.find(x => x.id === id);
+      if (item && item.desc[currentLang]) el.textContent = item.desc[currentLang];
+    });
     applyTheme();
   }
 
@@ -1920,6 +2107,102 @@ APP_JS = r"""
     syncPills("type-filter", activeType);
     syncPills("ed-filter", activeEd);
     syncPills("cat-filter", activeCat);
+
+    // Burger menu toggle
+    const burgerBtn = document.getElementById("burger-btn");
+    const mobileDrawer = document.getElementById("mobile-nav-drawer");
+    if (burgerBtn && mobileDrawer) {
+      burgerBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = mobileDrawer.classList.toggle("open");
+        burgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+      document.addEventListener("click", (e) => {
+        if (!mobileDrawer.contains(e.target) && e.target !== burgerBtn) {
+          mobileDrawer.classList.remove("open");
+          burgerBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    // Random Featured Carousel Banner
+    const carouselTrack = document.getElementById("featured-carousel-track");
+    if (carouselTrack && DATA.catalog && DATA.catalog.length) {
+      const shuffled = DATA.catalog.slice();
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = shuffled[i];
+        shuffled[i] = shuffled[j];
+        shuffled[j] = tmp;
+      }
+      carouselTrack.innerHTML = shuffled.map(item => {
+        const vMinStr = DATA.versionStops[item.vmin] || "1.16";
+        const vMaxStr = DATA.versionStops[item.vmax] || "26.2+";
+        const fmt = item.type === "texture" ? "Resource Pack" : "Datapack";
+        return `<a class="carousel-card" href="${item.url}">` +
+          `<img src="./assets/icons/${item.icon}" alt="${item.name}">` +
+          `<div class="carousel-card-meta">` +
+            `<div class="carousel-card-title">${item.name}</div>` +
+            `<div class="carousel-card-sub" data-carousel-desc="${item.id}">${item.desc[currentLang] || item.desc.en}</div>` +
+            `<span class="carousel-card-badge">${fmt} • ${vMinStr} – ${vMaxStr}</span>` +
+          `</div></a>`;
+      }).join("");
+
+      let cOffset = 0;
+      const stepPx = 304;
+      const moveCarousel = (dir) => {
+        const vp = carouselTrack.parentElement;
+        const maxScroll = Math.max(0, carouselTrack.scrollWidth - (vp ? vp.clientWidth : 300));
+        cOffset += dir * stepPx;
+        if (cOffset > maxScroll) cOffset = 0;
+        if (cOffset < 0) cOffset = maxScroll;
+        carouselTrack.style.transform = `translateX(-${cOffset}px)`;
+      };
+      const prevBtn = document.getElementById("carousel-prev");
+      const nextBtn = document.getElementById("carousel-next");
+      if (prevBtn) prevBtn.addEventListener("click", () => moveCarousel(-1));
+      if (nextBtn) nextBtn.addEventListener("click", () => moveCarousel(1));
+      let autoTimer = setInterval(() => moveCarousel(1), 3800);
+      carouselTrack.addEventListener("mouseenter", () => clearInterval(autoTimer));
+      carouselTrack.addEventListener("mouseleave", () => { autoTimer = setInterval(() => moveCarousel(1), 3800); });
+    }
+
+    // Bug Report Form -> pre-filled GitHub Issue
+    const bugForm = document.getElementById("bug-report-form");
+    const bugItemSel = document.getElementById("bug-item");
+    if (bugItemSel && DATA.catalog) {
+      DATA.catalog.forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = item.name;
+        opt.textContent = `${item.name} (${item.type === "texture" ? "Resource Pack" : "Datapack"})`;
+        bugItemSel.appendChild(opt);
+      });
+    }
+    if (bugForm) {
+      bugForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const bType = (document.getElementById("bug-type") || {}).value || "Datapack";
+        const bItem = (document.getElementById("bug-item") || {}).value || "General";
+        const bVer = (document.getElementById("bug-ver") || {}).value || "";
+        const bEnv = (document.getElementById("bug-env") || {}).value || "";
+        const bSum = ((document.getElementById("bug-summary") || {}).value || "").trim();
+        const bDesc = ((document.getElementById("bug-desc") || {}).value || "").trim();
+        const title = `[Bug][${bItem}] ${bSum || "Issue report"}`;
+        const body = [
+          `**Type:** ${bType}`,
+          `**Pack / Project:** ${bItem}`,
+          `**Minecraft Version:** ${bVer}`,
+          `**Environment:** ${bEnv}`,
+          "",
+          "### Description",
+          bDesc,
+        ].join("\n");
+        const ghUrl = "https://github.com/Pinou007/ExtraSurvival/issues/new?title=" +
+          encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+        window.open(ghUrl, "_blank", "noopener");
+      });
+    }
+
     applyTranslations();
     runFilters();
   });
@@ -1928,21 +2211,31 @@ APP_JS = r"""
 
 
 def render_header(prefix: str) -> str:
-    return f"""
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="{prefix}index.html" class="brand">EXTRASURVIVAL</a>
-    <nav class="nav-links" aria-label="Categories">
+    nav_items = f"""
       <a class="nav-link" href="{prefix}search.html?type=datapack">{SVGS['datapack']}<span data-i18n="nav_datapacks">Datapacks</span></a>
       <a class="nav-link" href="{prefix}search.html?type=texture">{SVGS['texture']}<span data-i18n="nav_textures">Texture Packs</span></a>
       <a class="nav-link" href="{prefix}search.html?type=plugin">{SVGS['plugin']}<span data-i18n="nav_plugins">Plugins</span></a>
       <a class="nav-link" href="{prefix}search.html?type=mod">{SVGS['mod']}<span data-i18n="nav_mods">Mods</span></a>
       <a class="nav-link" href="{prefix}search.html?type=addon">{SVGS['addon']}<span data-i18n="nav_addons">Addons</span></a>
+      <a class="nav-link nav-link-bug" href="{prefix}bug-report.html">{SVGS['bug']}<span data-i18n="nav_bug">Report a Bug</span></a>"""
+    return f"""
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="{prefix}index.html" class="brand">EXTRASURVIVAL</a>
+    <nav class="nav-links" aria-label="Categories">
+      {nav_items}
     </nav>
-    <a href="{prefix}search.html" class="header-search-btn" aria-label="Search">
-      {SVGS['search']}<span data-i18n="nav_search">Search</span>
-    </a>
+    <div class="header-actions">
+      <form class="header-search-form" action="{prefix}search.html" method="get" role="search">
+        {SVGS['search']}
+        <input class="header-search-input" type="search" name="q" data-i18n-placeholder="nav_search" placeholder="Search..." aria-label="Search">
+      </form>
+      <button id="burger-btn" type="button" class="burger-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
   </div>
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    {nav_items}
+  </nav>
 </header>"""
 
 
@@ -2102,6 +2395,21 @@ def build_index_html() -> str:
         <a href="#datapacks" class="mc-btn" data-i18n="hero_cta">Browse Datapacks</a>
         <a href="#textures" class="mc-btn mc-btn-secondary" data-i18n="hero_textures">Texture Packs</a>
         <a href="./search.html" class="mc-btn mc-btn-secondary" data-i18n="hero_all">Explore All</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="carousel-section" aria-label="Featured">
+    <div class="container">
+      <div class="carousel-header">
+        <h2 data-i18n="carousel_title">Featured Creations</h2>
+        <div class="carousel-controls">
+          <button id="carousel-prev" type="button" class="carousel-nav-btn" aria-label="Previous">‹</button>
+          <button id="carousel-next" type="button" class="carousel-nav-btn" aria-label="Next">›</button>
+        </div>
+      </div>
+      <div class="carousel-viewport">
+        <div id="featured-carousel-track" class="carousel-track"></div>
       </div>
     </div>
   </section>
@@ -2298,6 +2606,71 @@ REDIRECT_HTML = """<!DOCTYPE html>
 </html>"""
 
 
+def build_bug_report_html() -> str:
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report a Bug — ExtraSurvival</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+{render_header("./")}
+<main class="section container">
+  <a href="./index.html" data-i18n="back_home" style="color:var(--mc-green-hi);font-weight:700;display:inline-block;margin-bottom:14px;">← Back to home</a>
+  <div class="section-head">
+    <h1 style="margin:0 0 6px;font-size:2rem;font-weight:900;" data-i18n="bug_title">Report a Bug</h1>
+    <p data-i18n="bug_sub">Answer a few quick questions to open a pre-filled GitHub issue.</p>
+  </div>
+  <form id="bug-report-form" class="bug-form">
+    <div class="bug-field">
+      <label for="bug-type" data-i18n="bug_type">Content Type</label>
+      <select id="bug-type" class="bug-select" required>
+        <option value="Datapack">Datapack</option>
+        <option value="Resource Pack">Resource Pack</option>
+        <option value="Website">Website</option>
+      </select>
+    </div>
+    <div class="bug-field">
+      <label for="bug-item" data-i18n="bug_item">Affected Pack / Page</label>
+      <select id="bug-item" class="bug-select" required>
+        <option value="Website">Website / ExtraSurvival Site</option>
+      </select>
+    </div>
+    <div class="bug-field">
+      <label for="bug-ver" data-i18n="bug_ver">Minecraft Version</label>
+      <input id="bug-ver" class="bug-input" type="text" placeholder="e.g. 1.21.6, 1.20.1, 1.8.9" required>
+    </div>
+    <div class="bug-field">
+      <label for="bug-env" data-i18n="bug_env">Environment</label>
+      <select id="bug-env" class="bug-select" required>
+        <option value="Singleplayer (Vanilla)">Singleplayer (Vanilla)</option>
+        <option value="Dedicated Server (Vanilla)">Dedicated Server (Vanilla)</option>
+        <option value="Paper / Purpur / Spigot">Paper / Purpur / Spigot</option>
+        <option value="Fabric / Forge / NeoForge">Fabric / Forge / NeoForge</option>
+      </select>
+    </div>
+    <div class="bug-field">
+      <label for="bug-summary" data-i18n="bug_summary">Short Summary</label>
+      <input id="bug-summary" class="bug-input" type="text" placeholder="Short title of the bug" required>
+    </div>
+    <div class="bug-field">
+      <label for="bug-desc" data-i18n="bug_desc">Steps to Reproduce &amp; Details</label>
+      <textarea id="bug-desc" class="bug-textarea" placeholder="What happened? What did you expect?" required></textarea>
+    </div>
+    <div>
+      <button type="submit" class="mc-btn" data-i18n="bug_submit">Open Bug Report on GitHub</button>
+    </div>
+  </form>
+</main>
+{render_footer()}
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>"""
+
+
 def main():
     ROOT.mkdir(parents=True, exist_ok=True)
     (ROOT / "packs").mkdir(parents=True, exist_ok=True)
@@ -2313,6 +2686,7 @@ def main():
     (ROOT / "app.js").write_text(APP_JS.strip() + "\n", encoding="utf-8")
     (ROOT / "index.html").write_text(build_index_html(), encoding="utf-8")
     (ROOT / "search.html").write_text(build_search_html(), encoding="utf-8")
+    (ROOT / "bug-report.html").write_text(build_bug_report_html(), encoding="utf-8")
 
     for p in PACKS:
         (ROOT / "packs" / f"{p['id'].lower()}.html").write_text(_build_product_page(p, "datapack"), encoding="utf-8")

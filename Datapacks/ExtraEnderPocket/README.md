@@ -1,6 +1,8 @@
 # ExtraEnderPocket
 
-![ExtraEnderPocket icon](./icon.png)
+![ExtraEnderPocket icon](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraEnderPocket/icon.png)
+
+![ExtraEnderPocket Overview](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraEnderPocket/images/overview.png)
 
 Access your portable storage anywhere with zero accidental block placement. Unlike block-based portable chests that bug near walls or place endless copies, ExtraEnderPocket gives you a non-placeable custom item.
 

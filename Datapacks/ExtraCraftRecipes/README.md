@@ -73,11 +73,10 @@ All recipes are **automatically unlocked in your Crafting Table Recipe Book** wh
 | Archive | Supported Minecraft Versions |
 | :--- | :--- |
 | `builds/ExtraCraftRecipes-Modern-1.20.2+.zip` | 1.20.2 through 26.2+ (automatic overlays) |
-| `builds/ExtraCraftRecipes-1.16-1.20.1.zip` | 1.16 through 1.20.1 |
+| `builds/ExtraCraftRecipes-1.19-1.20.1.zip` | 1.19 through 1.20.1 |
 
 ## Installation
 
 1. Open `.minecraft/saves/<YourWorld>/datapacks`.
 2. Drop the matching `.zip` archive inside without extracting it.
 3. Reload or rejoin the world (`/reload`).
-

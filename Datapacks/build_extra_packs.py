@@ -1368,6 +1368,20 @@ PACK_DEFS = [
 ]
 
 
+PACK_VERSIONS = {
+    "ExtraNoLocateBar":     {"legacy": None,                        "mod_min_mc": "1.21.6", "mod_fmt": 80},
+    "ExtraStackUnlocker":   {"legacy": None,                        "mod_min_mc": "1.20.5", "mod_fmt": 41},
+    "ExtraWorldHeight":     {"legacy": ("1.18-1.20.1", 8, 15),      "mod_min_mc": "1.20.2", "mod_fmt": 18},
+    "ExtraMultitool":       {"legacy": ("1.17-1.20.1", 7, 15),      "mod_min_mc": "1.20.2", "mod_fmt": 18},
+    "ExtraSleepAnytime":    {"legacy": ("1.17-1.20.1", 7, 15),      "mod_min_mc": "1.20.2", "mod_fmt": 18},
+    "ExtraCraftRecipes":    {"legacy": ("1.19-1.20.1", 10, 15),     "mod_min_mc": "1.20.2", "mod_fmt": 18},
+}
+
+
+def get_pack_ver(name: str) -> dict:
+    return PACK_VERSIONS.get(name, {"legacy": ("1.16-1.20.1", 5, 15), "mod_min_mc": "1.20.2", "mod_fmt": 18})
+
+
 def make_readme_txt(name: str, ns: str, desc: str) -> str:
     extra = ""
     if name == "ExtraMobHeads":
@@ -1391,6 +1405,8 @@ def make_readme_txt(name: str, ns: str, desc: str) -> str:
             "- /function extraletterheads:char/<char>  (Get 0-9 or symbols across featured styles)\n"
             "- /function extraletterheads:<theme>/<char> (Give 1 specific head, e.g. oak/a, gold/star)\n"
         )
+    pv = get_pack_ver(name)
+    leg_line = f"- Legacy pack: Minecraft Java {pv['legacy'][0].replace('-', ' through ')}\n" if pv["legacy"] else ""
     return f"""{name}
 {'=' * len(name)}
 
@@ -1402,9 +1418,8 @@ Commands:
 - /function {ns}:status    (Check current status)
 {extra}
 Compatibility:
-- Modern pack: Minecraft Java 1.20.2 through 26.2+ (uses version overlays automatically)
-- Legacy pack: Minecraft Java 1.16 through 1.20.1
-"""
+- Modern pack: Minecraft Java {pv['mod_min_mc']} through 26.2+ (uses version overlays automatically)
+{leg_line}"""
 
 
 def build_single_pack(name: str, ns: str, plugin_name: str, sym: str, accent: tuple[int, int, int], desc: str, builder_fn):
@@ -1421,14 +1436,14 @@ def build_single_pack(name: str, ns: str, plugin_name: str, sym: str, accent: tu
     icon.save(mod_dir / "icon.png", format="PNG")
 
     readme_txt = make_readme_txt(name, ns, desc)
+    pv = get_pack_ver(name)
 
     v_old = dp_dir / "versions" / f"{name}-1.16-1.20.1"
     if name == "ExtraLetterHeads":
-        # Direct-to-ZIP fast generation avoids 15,000+ slow NTFS small-file writes
         old_zip = dp_dir / "builds" / f"{name}-1.16-1.20.1.zip"
         old_zip.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(old_zip, "w", zipfile.ZIP_DEFLATED) as zf:
-            zf.writestr("pack.mcmeta", json.dumps({"pack": {"pack_format": 15, "description": f"{name} (1.16 - 1.20.1)"}}, indent=2))
+            zf.writestr("pack.mcmeta", json.dumps({"pack": {"pack_format": 15, "supported_formats": {"min_inclusive": 5, "max_inclusive": 15}, "description": f"{name} (1.16 - 1.20.1)"}}, indent=2))
             zf.write(dp_dir / "icon.png", "pack.png")
             zf.writestr("readme.txt", readme_txt.lstrip("\n").rstrip() + "\n")
             write_letterheads_to_zip(zf, "", False, "1.16", include_load_tag=True)
@@ -1463,67 +1478,66 @@ def build_single_pack(name: str, ns: str, plugin_name: str, sym: str, accent: tu
         print(f"Built {name} (datapack + mod via fast ZIP)")
         return
 
-    write_json(v_old / "pack.mcmeta", {"pack": {"pack_format": 15, "description": f"{name} (1.16 - 1.20.1)"}})
-    icon.save(v_old / "pack.png", format="PNG")
-    write_text(v_old / "readme.txt", readme_txt)
-    if name == "ExtraMobHeads":
-        write_loot_overrides(v_old, JAR_1201, False, False, False, True, False)
-    elif name == "ExtraMobEggDrops":
-        write_loot_overrides(v_old, JAR_1201, False, False, False, False, True)
-    else:
-        builder_fn(v_old, False, "1.16")
+    if pv["legacy"]:
+        leg_label, leg_min, leg_max = pv["legacy"]
+        v_leg = dp_dir / "versions" / f"{name}-{leg_label}"
+        write_json(v_leg / "pack.mcmeta", {"pack": {"pack_format": leg_max, "supported_formats": {"min_inclusive": leg_min, "max_inclusive": leg_max}, "description": f"{name} ({leg_label.replace('-', ' - ')})"}})
+        icon.save(v_leg / "pack.png", format="PNG")
+        write_text(v_leg / "readme.txt", readme_txt)
+        if name == "ExtraMobHeads":
+            write_loot_overrides(v_leg, JAR_1201, False, False, False, True, False)
+        elif name == "ExtraMobEggDrops":
+            write_loot_overrides(v_leg, JAR_1201, False, False, False, False, True)
+        else:
+            builder_fn(v_leg, False, "1.16")
 
-    old_zip = dp_dir / "builds" / f"{name}-1.16-1.20.1.zip"
-    zip_dir(v_old, old_zip)
-    with zipfile.ZipFile(old_zip, "a", zipfile.ZIP_DEFLATED) as zf:
-        write_letterheads_to_zip(zf, "", False, "1.16", include_load_tag=False)
-    make_mod_jar(v_old, ns, name, desc, "[1.16.5,1.20.2)", mod_dir / f"{name}-Mod-1.16.5-1.20.1.jar", old_zip)
+        old_zip = dp_dir / "builds" / f"{name}-{leg_label}.zip"
+        zip_dir(v_leg, old_zip)
+        make_mod_jar(v_leg, ns, name, desc, f"[{leg_label.split('-')[0]},1.20.2)", mod_dir / f"{name}-Mod-{leg_label}.jar", old_zip)
 
-    v_mod = dp_dir / "versions" / f"{name}-Modern-1.20.2+"
-    if name == "ExtraLetterHeads":
-        write_json(v_mod / "pack.mcmeta", {
-            "pack": {
-                "pack_format": 18,
-                "supported_formats": {"min_inclusive": 18, "max_inclusive": 999},
-                "min_format": 18,
-                "max_format": 999,
-                "description": f"{name} | Minecraft 1.20.2 - 26.2+",
-            },
-            "overlays": {
-                "entries": [
-                    {"directory": "overlay_1_20_5_to_1_20_6", "formats": {"min_inclusive": 41, "max_inclusive": 47}, "min_format": 41, "max_format": 47},
-                    {"directory": "overlay_1_21_to_1_21_4",   "formats": {"min_inclusive": 48, "max_inclusive": 70}, "min_format": 48, "max_format": 70},
-                    {"directory": "overlay_1_21_5_plus",      "formats": {"min_inclusive": 71, "max_inclusive": 999},"min_format": 71, "max_format": 999},
-                ]
-            },
-        })
-    else:
-        write_json(v_mod / "pack.mcmeta", {
-            "pack": {
-                "pack_format": 18,
-                "supported_formats": {"min_inclusive": 18, "max_inclusive": 999},
-                "min_format": 18,
-                "max_format": 999,
-                "description": f"{name} | Minecraft 1.20.2 - 26.2+",
-            },
-            "overlays": {
-                "entries": [
-                    {"directory": "overlay_1_20_5_to_1_20_6", "formats": {"min_inclusive": 41, "max_inclusive": 47}, "min_format": 41, "max_format": 47},
-                    {"directory": "overlay_1_21_to_1_21_1",   "formats": {"min_inclusive": 48, "max_inclusive": 56}, "min_format": 48, "max_format": 56},
-                    {"directory": "overlay_1_21_2_to_1_21_4", "formats": {"min_inclusive": 57, "max_inclusive": 70}, "min_format": 57, "max_format": 70},
-                    {"directory": "overlay_1_21_5_to_1_21_10","formats": {"min_inclusive": 71, "max_inclusive": 93}, "min_format": 71, "max_format": 93},
-                    {"directory": "overlay_1_21_11_plus",     "formats": {"min_inclusive": 94, "max_inclusive": 999},"min_format": 94, "max_format": 999},
-                ]
-            },
-        })
+    mod_label = f"{pv['mod_min_mc']}+"
+    mod_fmt = pv["mod_fmt"]
+    v_mod = dp_dir / "versions" / f"{name}-Modern-{mod_label}"
+    overlays = [
+        {"directory": "overlay_1_20_5_to_1_20_6", "formats": {"min_inclusive": 41, "max_inclusive": 47}, "min_format": 41, "max_format": 47},
+        {"directory": "overlay_1_21_to_1_21_1",   "formats": {"min_inclusive": 48, "max_inclusive": 56}, "min_format": 48, "max_format": 56},
+        {"directory": "overlay_1_21_2_to_1_21_4", "formats": {"min_inclusive": 57, "max_inclusive": 70}, "min_format": 57, "max_format": 70},
+        {"directory": "overlay_1_21_5_to_1_21_10","formats": {"min_inclusive": 71, "max_inclusive": 93}, "min_format": 71, "max_format": 93},
+        {"directory": "overlay_1_21_11_plus",     "formats": {"min_inclusive": 94, "max_inclusive": 999},"min_format": 94, "max_format": 999},
+    ]
+    if name == "ExtraNoLocateBar":
+        overlays = [
+            {"directory": "overlay_1_21_11_plus", "formats": {"min_inclusive": 94, "max_inclusive": 999}, "min_format": 94, "max_format": 999},
+        ]
+    elif name == "ExtraStackUnlocker":
+        overlays = [
+            {"directory": "overlay_1_21_to_1_21_1",   "formats": {"min_inclusive": 48, "max_inclusive": 56}, "min_format": 48, "max_format": 56},
+            {"directory": "overlay_1_21_2_to_1_21_4", "formats": {"min_inclusive": 57, "max_inclusive": 70}, "min_format": 57, "max_format": 70},
+            {"directory": "overlay_1_21_5_to_1_21_10","formats": {"min_inclusive": 71, "max_inclusive": 93}, "min_format": 71, "max_format": 93},
+            {"directory": "overlay_1_21_11_plus",     "formats": {"min_inclusive": 94, "max_inclusive": 999},"min_format": 94, "max_format": 999},
+        ]
+    write_json(v_mod / "pack.mcmeta", {
+        "pack": {
+            "pack_format": mod_fmt,
+            "supported_formats": {"min_inclusive": mod_fmt, "max_inclusive": 999},
+            "min_format": mod_fmt,
+            "max_format": 999,
+            "description": f"{name} | Minecraft {pv['mod_min_mc']} - 26.2+",
+        },
+        "overlays": {"entries": overlays},
+    })
     icon.save(v_mod / "pack.png", format="PNG")
     write_text(v_mod / "readme.txt", readme_txt)
 
-    if name == "ExtraLetterHeads":
-        builder_fn(v_mod, False, "1.20.2")
-        builder_fn(v_mod / "overlay_1_20_5_to_1_20_6", False, "1.20.5+")
-        builder_fn(v_mod / "overlay_1_21_to_1_21_4", True, "1.21+")
-        builder_fn(v_mod / "overlay_1_21_5_plus", True, "1.21.5+")
+    if name == "ExtraNoLocateBar":
+        builder_fn(v_mod, True, "1.21.5+")
+        builder_fn(v_mod / "overlay_1_21_11_plus", True, "1.21.11+")
+    elif name == "ExtraStackUnlocker":
+        builder_fn(v_mod, False, "1.20.5+")
+        builder_fn(v_mod / "overlay_1_21_to_1_21_1", True, "1.21+")
+        builder_fn(v_mod / "overlay_1_21_2_to_1_21_4", True, "1.21.2+")
+        builder_fn(v_mod / "overlay_1_21_5_to_1_21_10", True, "1.21.5+")
+        builder_fn(v_mod / "overlay_1_21_11_plus", True, "1.21.11+")
     elif name == "ExtraMobHeads":
         write_loot_overrides(v_mod, JAR_1201, False, False, False, True, False)
         write_loot_overrides(v_mod / "overlay_1_20_5_to_1_20_6", JAR_1201, False, False, True, True, False)
@@ -1543,16 +1557,9 @@ def build_single_pack(name: str, ns: str, plugin_name: str, sym: str, accent: tu
         builder_fn(v_mod / "overlay_1_21_5_to_1_21_10", True, "1.21.5+")
         builder_fn(v_mod / "overlay_1_21_11_plus", True, "1.21.11+")
 
-    mod_zip = dp_dir / "builds" / f"{name}-Modern-1.20.2+.zip"
+    mod_zip = dp_dir / "builds" / f"{name}-Modern-{mod_label}.zip"
     zip_dir(v_mod, mod_zip)
-    with zipfile.ZipFile(mod_zip, "a", zipfile.ZIP_DEFLATED) as zf:
-        write_letterheads_to_zip(zf, "", False, "1.20.2", include_load_tag=False)
-        write_letterheads_to_zip(zf, "overlay_1_20_5_to_1_20_6", False, "1.20.5+", include_load_tag=False)
-        write_letterheads_to_zip(zf, "overlay_1_21_to_1_21_1", True, "1.21+", include_load_tag=False)
-        write_letterheads_to_zip(zf, "overlay_1_21_2_to_1_21_4", True, "1.21.2+", include_load_tag=False)
-        write_letterheads_to_zip(zf, "overlay_1_21_5_to_1_21_10", True, "1.21.5+", include_load_tag=False)
-        write_letterheads_to_zip(zf, "overlay_1_21_11_plus", True, "1.21.11+", include_load_tag=False)
-    make_mod_jar(v_mod, ns, name, desc, "[1.20.2,)", mod_dir / f"{name}-Mod-1.20.2+.jar", mod_zip)
+    make_mod_jar(v_mod, ns, name, desc, f"[{pv['mod_min_mc']},)", mod_dir / f"{name}-Mod-{mod_label}.jar", mod_zip)
     print(f"Built {name} (datapack + mod)")
 
 

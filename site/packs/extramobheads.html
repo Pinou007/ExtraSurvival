@@ -12,16 +12,31 @@
   <div class="container header-inner">
     <a href="../index.html" class="brand">EXTRASURVIVAL</a>
     <nav class="nav-links" aria-label="Categories">
+      
       <a class="nav-link" href="../search.html?type=datapack"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M6 6h4v4H6z"/></svg><span data-i18n="nav_datapacks">Datapacks</span></a>
       <a class="nav-link" href="../search.html?type=texture"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5"/><circle cx="6" cy="6" r="1.2"/><path d="M2.5 12l3.5-3.5 2.5 2 3-3.5 2 2.5"/></svg><span data-i18n="nav_textures">Texture Packs</span></a>
       <a class="nav-link" href="../search.html?type=plugin"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 01-8 0V5zM8 12v2.5"/></svg><span data-i18n="nav_plugins">Plugins</span></a>
       <a class="nav-link" href="../search.html?type=mod"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg><span data-i18n="nav_mods">Mods</span></a>
       <a class="nav-link" href="../search.html?type=addon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v3H2zm1 4h10v6H3zm2 1.5v3h6v-3z"/></svg><span data-i18n="nav_addons">Addons</span></a>
+      <a class="nav-link nav-link-bug" href="../bug-report.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M5 7H2M11 7h3M5 10H2M11 10h3M6.5 3.5L5 2M9.5 3.5L11 2"/></svg><span data-i18n="nav_bug">Report a Bug</span></a>
     </nav>
-    <a href="../search.html" class="header-search-btn" aria-label="Search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span data-i18n="nav_search">Search</span>
-    </a>
+    <div class="header-actions">
+      <form class="header-search-form" action="../search.html" method="get" role="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input class="header-search-input" type="search" name="q" data-i18n-placeholder="nav_search" placeholder="Search..." aria-label="Search">
+      </form>
+      <button id="burger-btn" type="button" class="burger-btn" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
   </div>
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
+    
+      <a class="nav-link" href="../search.html?type=datapack"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M6 6h4v4H6z"/></svg><span data-i18n="nav_datapacks">Datapacks</span></a>
+      <a class="nav-link" href="../search.html?type=texture"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5"/><circle cx="6" cy="6" r="1.2"/><path d="M2.5 12l3.5-3.5 2.5 2 3-3.5 2 2.5"/></svg><span data-i18n="nav_textures">Texture Packs</span></a>
+      <a class="nav-link" href="../search.html?type=plugin"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 01-8 0V5zM8 12v2.5"/></svg><span data-i18n="nav_plugins">Plugins</span></a>
+      <a class="nav-link" href="../search.html?type=mod"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg><span data-i18n="nav_mods">Mods</span></a>
+      <a class="nav-link" href="../search.html?type=addon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v3H2zm1 4h10v6H3zm2 1.5v3h6v-3z"/></svg><span data-i18n="nav_addons">Addons</span></a>
+      <a class="nav-link nav-link-bug" href="../bug-report.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M5 7H2M11 7h3M5 10H2M11 10h3M6.5 3.5L5 2M9.5 3.5L11 2"/></svg><span data-i18n="nav_bug">Report a Bug</span></a>
+  </nav>
 </header>
 <div id="pack-detail-root" data-pack-id="ExtraMobHeads" data-pack-kind="datapack">
   <section class="pack-hero">
@@ -61,8 +76,8 @@
     <p>Adds a bonus head drop roll onto vanilla mob loot tables triggered only by player kills. Normal drops stay 100% intact while head rates scale from 10% up to 35% with Looting III.</p>
     <h2>Key Features</h2>
     <ul><li>10% to 20% base chance by tier (100% Bosses)</li><li>Looting I–III bonus up to 35%</li><li>Preserves 100% of vanilla drops</li></ul>
-    
-    <div class="table-scroll"><table class="mc-table"><thead><tr><th>Category</th><th>Base</th><th>Looting I</th><th>Looting II</th><th>Looting III</th></tr></thead><tbody><tr><td>Common Mobs (Zombie, Skeleton, Creeper, Cow, Pig, Sheep, Chicken...)</td><td>10%</td><td>13%</td><td>16%</td><td>19%</td></tr><tr><td>Medium Mobs (Blaze, Enderman, Cave Spider, Magma Cube, Piglin...)</td><td>12%</td><td>15%</td><td>18%</td><td>21%</td></tr><tr><td>Rare Passive / Neutral (Mooshroom, Ocelot, Villager, Witch)</td><td>15%</td><td>19%</td><td>23%</td><td>27%</td></tr><tr><td>Tough Mobs (Ghast, Iron Golem, Guardian)</td><td>20%</td><td>25%</td><td>30%</td><td>35%</td></tr><tr><td>Bosses (Ender Dragon, Wither)</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr></tbody></table></div>
+    <img src="../assets/packs/ExtraMobHeads/mob_heads_chart.png" alt="ExtraMobHeads visual" class="craft-overview-img">
+    <div class="table-scroll"><table class="mc-table"><thead><tr><th>Category</th><th>Base</th><th>Looting I</th><th>Looting II</th><th>Looting III</th></tr></thead><tbody><tr><td>Common Mobs (Zombie, Skeleton, Creeper, Cow, Pig, Sheep, Chicken...)</td><td>10%</td><td>13%</td><td>16%</td><td>19%</td></tr><tr><td>Medium Mobs (Blaze, Enderman, Cave Spider, Magma Cube, Piglin...)</td><td>12%</td><td>15%</td><td>18%</td><td>21%</td></tr><tr><td>Rare Passive / Neutral (Mooshroom, Ocelot, Villager, Witch)</td><td>15%</td><td>19%</td><td>23%</td><td>27%</td></tr><tr><td>Tough Mobs (Ghast, Iron Golem, Guardian)</td><td>20%</td><td>25%</td><td>30%</td><td>35%</td></tr><tr><td>Bosses (Ender Dragon, Wither)</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr></tbody></table></div><div class="table-scroll" style="margin-top:14px;"><table class="mc-table"><thead><tr><th>Mob</th><th>Head Item</th><th>Base</th><th>Looting I</th><th>Looting II</th><th>Looting III</th></tr></thead><tbody><tr><td>Ender Dragon</td><td>Dragon Head</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td>Wither</td><td>Wither Head</td><td>100%</td><td>100%</td><td>100%</td><td>100%</td></tr><tr><td>Ghast / Iron Golem / Guardian</td><td>Mob Head</td><td>20%</td><td>25%</td><td>30%</td><td>35%</td></tr><tr><td>Mooshroom / Ocelot / Villager / Witch</td><td>Mob Head</td><td>15%</td><td>19%</td><td>23%</td><td>27%</td></tr><tr><td>Blaze / Enderman / Cave Spider / Magma Cube / Wither Skeleton / Piglin</td><td>Head / Skull</td><td>12%</td><td>15%</td><td>18%</td><td>21%</td></tr><tr><td>Zombie / Skeleton / Creeper / Cow / Pig / Sheep / Chicken / Spider / Squid / Slime / Zombified Piglin</td><td>Head / Skull</td><td>10%</td><td>13%</td><td>16%</td><td>19%</td></tr></tbody></table></div>
     <h2>In-Game Commands</h2>
     <ul><li><code class='inline-code'>Automatic on player kill</code></li></ul>
     <h2>Compatibility &amp; Archives</h2>

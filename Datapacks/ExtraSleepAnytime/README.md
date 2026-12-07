@@ -21,7 +21,7 @@ Skip ahead whenever you need without waiting for sunset. Clicking any bed—even
 | Archive | Supported Minecraft Versions |
 | :--- | :--- |
 | `builds/ExtraSleepAnytime-Modern-1.20.2+.zip` | 1.20.2 through 26.2+ (automatic overlays) |
-| `builds/ExtraSleepAnytime-1.16-1.20.1.zip` | 1.16 through 1.20.1 |
+| `builds/ExtraSleepAnytime-1.17-1.20.1.zip` | 1.17 through 1.20.1 |
 
 ## Installation
 

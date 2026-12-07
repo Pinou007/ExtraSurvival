@@ -1,6 +1,8 @@
 # ExtraMultitool
 
-![ExtraMultitool icon](./icon.png)
+![ExtraMultitool icon](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraMultitool/icon.png)
+
+![ExtraMultitool Overview](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraMultitool/images/multitool_overview.png)
 
 Replace five hotbar slots with one smart adaptive tool. Available in Stone, Iron, Diamond, and Netherite tiers, the ExtraMultitool inspects your target block or mob and transforms seamlessly into an Axe, Shovel, Hoe, Sword, or defaults back to Pickaxe.
 
@@ -25,7 +27,7 @@ Every morph preserves 100% of remaining durability and all applied enchantments.
 | Archive | Supported Minecraft Versions |
 | :--- | :--- |
 | `builds/ExtraMultitool-Modern-1.20.2+.zip` | 1.20.2 through 26.2+ (automatic overlays) |
-| `builds/ExtraMultitool-1.16-1.20.1.zip` | 1.16 through 1.20.1 |
+| `builds/ExtraMultitool-1.17-1.20.1.zip` | 1.17 through 1.20.1 |
 
 ## Installation
 

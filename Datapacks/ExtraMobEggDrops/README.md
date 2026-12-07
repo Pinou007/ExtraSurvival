@@ -1,6 +1,8 @@
 # ExtraMobEggDrops
 
-![ExtraMobEggDrops icon](./icon.png)
+![ExtraMobEggDrops icon](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraMobEggDrops/icon.png)
+
+![ExtraMobEggDrops Tiers Overview](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraMobEggDrops/images/egg_drops_chart.png)
 
 Move villagers, stock custom spawners, or build survival zoos without tedious boat transport. ExtraMobEggDrops assigns the official Minecraft Spawn Egg drop to every supported mob entity killed by a player.
 

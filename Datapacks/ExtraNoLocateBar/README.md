@@ -20,8 +20,7 @@ Keep hidden bases secret on survival SMPs and UHC servers. ExtraNoLocateBar auto
 
 | Archive | Supported Minecraft Versions |
 | :--- | :--- |
-| `builds/ExtraNoLocateBar-Modern-1.20.2+.zip` | 1.20.2 through 26.2+ (automatic overlays) |
-| `builds/ExtraNoLocateBar-1.16-1.20.1.zip` | 1.16 through 1.20.1 |
+| `builds/ExtraNoLocateBar-Modern-1.21.6+.zip` | 1.21.6 through 26.2+ (automatic overlays) |
 
 ## Installation
 

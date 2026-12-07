@@ -1,6 +1,8 @@
 # ExtraDeathBan
 
-![ExtraDeathBan icon](./icon.png)
+![ExtraDeathBan icon](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraDeathBan/icon.png)
+
+![ExtraDeathBan Overview](https://raw.githubusercontent.com/Pinou007/ExtraSurvival/main/Datapacks/ExtraDeathBan/images/overview.png)
 
 Raise the survival stakes without kicking friends off the server. On death, ExtraDeathBan locks the player in Spectator mode right at their death block and displays a crisp countdown title (MM:SS).
 

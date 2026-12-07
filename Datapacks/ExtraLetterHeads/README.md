@@ -38,7 +38,7 @@ Includes verified official `textures.minecraft.net` skin heads sourced from the 
 
 | Archive | Supported Minecraft Versions |
 | :--- | :--- |
-| `builds/ExtraLetterHeads-Modern-1.20.2+.zip` | 1.20.2 through 26.2+ (automatic overlays for 1.20.5+ / 1.21+ / 1.21.5+) |
+| `builds/ExtraLetterHeads-Modern-1.20.2+.zip` | 1.20.2 through 26.2+ (automatic overlays) |
 | `builds/ExtraLetterHeads-1.16-1.20.1.zip` | 1.16 through 1.20.1 |
 
 ## Installation
