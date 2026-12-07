@@ -302,12 +302,21 @@
         const vMinStr = DATA.versions[item.vmin] || "1.16";
         const vMaxStr = DATA.versions[item.vmax] || "26.2+";
         const fmt = item.type === "plugin" ? "Plugin" : (item.type === "texture" ? "Resource Pack" : "Datapack");
+        const ed = item.edition === "bedrock" ? "Bedrock" : "Java";
+        const cat = (item.cat || "survival").charAt(0).toUpperCase() + (item.cat || "survival").slice(1);
+        const dlTxt = (DATA.ui[currentLang] && DATA.ui[currentLang].btn_card_download) || "Download";
         return `<a class="carousel-card" data-kind="${item.type}" href="${item.url}">` +
           `<img src="./assets/icons/${item.icon}" alt="${item.name}">` +
           `<div class="carousel-card-meta">` +
             `<div class="carousel-card-title">${item.name}</div>` +
             `<div class="carousel-card-sub" data-carousel-desc="${item.id}">${item.desc[currentLang] || item.desc.en}</div>` +
-            `<span class="carousel-card-badge">${fmt} • ${vMinStr} – ${vMaxStr}</span>` +
+            `<div class="carousel-card-tags">` +
+              `<span class="carousel-card-badge accent">${fmt}</span>` +
+              `<span class="carousel-card-badge">${vMinStr} – ${vMaxStr}</span>` +
+              `<span class="carousel-card-badge">${ed}</span>` +
+              `<span class="carousel-card-badge">${cat}</span>` +
+            `</div>` +
+            `<span class="carousel-dl-btn" data-i18n="btn_card_download">${dlTxt}</span>` +
           `</div></a>`;
       };
       const cardsMarkup = shuffled.map(renderCardHtml).join("");

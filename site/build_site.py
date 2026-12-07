@@ -21,7 +21,8 @@ UI_I18N = {
         "btn_back": "Retour",
         "hf_modal_title": "Choisissez votre police HyperFonts",
         "hf_modal_sub": "Sélectionnez le pack AllInOne ou la police individuelle à télécharger :",
-        "carousel_title": "À découvrir aléatoirement",
+        "carousel_title": "✨ À découvrir",
+        "carousel_sub": "Explorez une sélection aléatoire de datapacks, packs de textures et plugins ExtraSurvival.",
         "bug_title": "Signaler un bug",
         "bug_sub": "Décrivez le problème rencontré : votre demande sera pré-remplie sur GitHub Issues.",
         "bug_type": "Type de contenu",
@@ -130,7 +131,8 @@ UI_I18N = {
         "btn_back": "Back",
         "hf_modal_title": "Choose Your HyperFonts Pack",
         "hf_modal_sub": "Select the AllInOne bundle or an individual font style to download:",
-        "carousel_title": "Random Spotlight",
+        "carousel_title": "✨ Discover & Featured",
+        "carousel_sub": "Explore a randomized showcase of ExtraSurvival datapacks, resource packs & plugins.",
         "bug_title": "Report a Bug",
         "bug_sub": "Fill out the details below and submit directly to GitHub Issues.",
         "bug_type": "Content Type",
@@ -1727,7 +1729,10 @@ a { color: inherit; text-decoration: none; }
 .pack-tagline { margin: 6px 0 0; color: var(--muted); font-size: 1rem; max-width: 650px; }
 .pack-cta-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
 
-.detail-grid { display: grid; grid-template-columns: 2.25fr 1fr; gap: 24px; margin-top: 28px; }
+.detail-grid { display: grid; grid-template-columns: 2.25fr 1fr; gap: 24px; margin-top: 28px; align-items: start; }
+@media (min-width: 861px) {
+  .detail-grid aside { position: sticky; top: 84px; }
+}
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 26px; margin-bottom: 20px; }
 .panel h2 { margin-top: 0; font-size: 1.28rem; font-weight: 800; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 16px; }
 .readme-body h2 { margin-top: 22px; font-size: 1.18rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
@@ -1853,7 +1858,7 @@ a { color: inherit; text-decoration: none; }
   font-size: 0.78rem; font-weight: 800; text-transform: uppercase; flex-shrink: 0;
 }
 
-/* Random Featured Carousel Banner (Auto-scrolling + Edge Fades + Larger Cards) */
+/* Random Featured Carousel Banner (Slow Smooth Marquee + Edge Fades + Big Rich Cards) */
 @keyframes carouselMarquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -1861,48 +1866,61 @@ a { color: inherit; text-decoration: none; }
 .carousel-section {
   border-bottom: 1px solid var(--border);
   background: var(--surface);
-  padding: 28px 0 32px;
+  padding: 36px 0 42px;
   overflow: hidden;
 }
 .carousel-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;
+  display: flex; flex-direction: column; gap: 4px; margin-bottom: 20px;
 }
-.carousel-header h2 { margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: 0.02em; }
-.carousel-viewport { overflow: hidden; width: 100%; position: relative; }
+.carousel-header h2 { margin: 0; font-size: 1.5rem; font-weight: 900; letter-spacing: 0.01em; }
+.carousel-header p { margin: 0; color: var(--muted); font-size: 0.96rem; }
+.carousel-viewport { overflow: hidden; width: 100%; position: relative; padding: 4px 0; }
 .carousel-viewport::before,
 .carousel-viewport::after {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 76px; z-index: 4; pointer-events: none;
+  content: ""; position: absolute; top: 0; bottom: 0; width: 92px; z-index: 4; pointer-events: none;
 }
 .carousel-viewport::before { left: 0; background: linear-gradient(to right, var(--surface) 0%, transparent 100%); }
 .carousel-viewport::after { right: 0; background: linear-gradient(to left, var(--surface) 0%, transparent 100%); }
 .carousel-track {
-  display: flex; gap: 16px; width: max-content; will-change: transform;
-  animation: carouselMarquee 42s linear infinite;
+  display: flex; gap: 20px; width: max-content; will-change: transform;
+  animation: carouselMarquee 95s linear infinite;
 }
 .carousel-viewport:hover .carousel-track { animation-play-state: paused; }
 .carousel-card {
-  flex: 0 0 350px; min-height: 106px; border: 1px solid var(--border);
-  border-radius: 11px; padding: 16px 18px; display: flex; align-items: center; gap: 14px;
-  background: linear-gradient(135deg, var(--surface-2) 0%, rgba(82,165,53,0.10) 100%);
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  flex: 0 0 430px; min-height: 162px; border: 1px solid var(--border);
+  border-radius: 14px; padding: 20px 22px; display: flex; align-items: center; gap: 18px;
+  background: radial-gradient(circle at top right, rgba(82,165,53,0.14), transparent 62%), var(--surface-2);
+  transition: border-color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
 }
 .carousel-card[data-kind="texture"] {
-  background: linear-gradient(135deg, var(--surface-2) 0%, rgba(56,189,248,0.11) 100%);
+  background: radial-gradient(circle at top right, rgba(56,189,248,0.14), transparent 62%), var(--surface-2);
 }
 .carousel-card[data-kind="plugin"] {
-  background: linear-gradient(135deg, var(--surface-2) 0%, rgba(245,158,11,0.11) 100%);
+  background: radial-gradient(circle at top right, rgba(245,158,11,0.14), transparent 62%), var(--surface-2);
 }
-.carousel-card:hover { border-color: var(--mc-green-hi); transform: translateY(-2px); }
-.carousel-card img { width: 60px; height: 60px; border-radius: 10px; flex-shrink: 0; }
-.carousel-card-meta { min-width: 0; flex: 1; }
-.carousel-card-title { font-weight: 800; font-size: 1.04rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carousel-card:hover { border-color: var(--mc-green-hi); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.22); }
+.carousel-card img { width: 90px; height: 90px; border-radius: 14px; flex-shrink: 0; }
+.carousel-card-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 7px; }
+.carousel-card-title { font-weight: 900; font-size: 1.14rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .carousel-card-sub {
-  font-size: 0.83rem; color: var(--muted); margin-top: 3px;
+  font-size: 0.86rem; color: var(--muted); line-height: 1.42;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
+.carousel-card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .carousel-card-badge {
-  display: inline-block; margin-top: 6px; font-size: 0.72rem; font-weight: 700;
-  padding: 2px 8px; border-radius: 5px; background: var(--badge-bg); color: var(--mc-green-hi);
+  display: inline-block; font-size: 0.72rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 5px; background: var(--badge-bg); color: var(--text);
+}
+.carousel-card-badge.accent { color: var(--mc-green-hi); }
+.carousel-dl-btn {
+  display: inline-flex; align-items: center; justify-content: center; align-self: flex-start;
+  margin-top: 2px; padding: 7px 14px; border-radius: 6px;
+  font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.carousel-card:hover .carousel-dl-btn {
+  background: var(--mc-green); color: #ffffff; border-color: var(--mc-green-hi);
 }
 
 /* Bug Report Questionnaire */
@@ -1932,7 +1950,9 @@ a { color: inherit; text-decoration: none; }
   .container { padding: 0 15px; }
   .header-search-form { width: 135px; }
   .header-search-form:focus-within { width: 165px; }
-  .carousel-card { flex: 0 0 250px; }
+  .carousel-card { flex: 0 0 330px; padding: 16px; gap: 14px; }
+  .carousel-card img { width: 72px; height: 72px; }
+  .carousel-viewport::before, .carousel-viewport::after { width: 40px; }
   .hero { padding: 48px 0 42px; }
   .grid { grid-template-columns: 1fr; }
   .pack-title-row { flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -2450,12 +2470,21 @@ APP_JS = r"""
         const vMinStr = DATA.versions[item.vmin] || "1.16";
         const vMaxStr = DATA.versions[item.vmax] || "26.2+";
         const fmt = item.type === "plugin" ? "Plugin" : (item.type === "texture" ? "Resource Pack" : "Datapack");
+        const ed = item.edition === "bedrock" ? "Bedrock" : "Java";
+        const cat = (item.cat || "survival").charAt(0).toUpperCase() + (item.cat || "survival").slice(1);
+        const dlTxt = (DATA.ui[currentLang] && DATA.ui[currentLang].btn_card_download) || "Download";
         return `<a class="carousel-card" data-kind="${item.type}" href="${item.url}">` +
           `<img src="./assets/icons/${item.icon}" alt="${item.name}">` +
           `<div class="carousel-card-meta">` +
             `<div class="carousel-card-title">${item.name}</div>` +
             `<div class="carousel-card-sub" data-carousel-desc="${item.id}">${item.desc[currentLang] || item.desc.en}</div>` +
-            `<span class="carousel-card-badge">${fmt} • ${vMinStr} – ${vMaxStr}</span>` +
+            `<div class="carousel-card-tags">` +
+              `<span class="carousel-card-badge accent">${fmt}</span>` +
+              `<span class="carousel-card-badge">${vMinStr} – ${vMaxStr}</span>` +
+              `<span class="carousel-card-badge">${ed}</span>` +
+              `<span class="carousel-card-badge">${cat}</span>` +
+            `</div>` +
+            `<span class="carousel-dl-btn" data-i18n="btn_card_download">${dlTxt}</span>` +
           `</div></a>`;
       };
       const cardsMarkup = shuffled.map(renderCardHtml).join("");
@@ -2718,7 +2747,8 @@ def build_index_html() -> str:
   <section class="carousel-section" aria-label="Featured">
     <div class="container">
       <div class="carousel-header">
-        <h2 data-i18n="carousel_title">Featured Creations</h2>
+        <h2 data-i18n="carousel_title">✨ Discover &amp; Featured</h2>
+        <p data-i18n="carousel_sub">Explore a randomized showcase of ExtraSurvival datapacks, resource packs &amp; plugins.</p>
       </div>
       <div class="carousel-viewport">
         <div id="featured-carousel-track" class="carousel-track"></div>
