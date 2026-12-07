@@ -288,7 +288,7 @@
       });
     }
 
-    // Random Featured Carousel Banner
+    // Random Featured Carousel Banner (seamless continuous auto-scroll)
     const carouselTrack = document.getElementById("featured-carousel-track");
     if (carouselTrack && DATA.catalog && DATA.catalog.length) {
       const shuffled = DATA.catalog.slice();
@@ -298,36 +298,36 @@
         shuffled[i] = shuffled[j];
         shuffled[j] = tmp;
       }
-      carouselTrack.innerHTML = shuffled.map(item => {
+      const renderCardHtml = (item) => {
         const vMinStr = DATA.versions[item.vmin] || "1.16";
         const vMaxStr = DATA.versions[item.vmax] || "26.2+";
         const fmt = item.type === "plugin" ? "Plugin" : (item.type === "texture" ? "Resource Pack" : "Datapack");
-        return `<a class="carousel-card" href="${item.url}">` +
+        return `<a class="carousel-card" data-kind="${item.type}" href="${item.url}">` +
           `<img src="./assets/icons/${item.icon}" alt="${item.name}">` +
           `<div class="carousel-card-meta">` +
             `<div class="carousel-card-title">${item.name}</div>` +
             `<div class="carousel-card-sub" data-carousel-desc="${item.id}">${item.desc[currentLang] || item.desc.en}</div>` +
             `<span class="carousel-card-badge">${fmt} • ${vMinStr} – ${vMaxStr}</span>` +
           `</div></a>`;
-      }).join("");
-
-      let cOffset = 0;
-      const stepPx = 304;
-      const moveCarousel = (dir) => {
-        const vp = carouselTrack.parentElement;
-        const maxScroll = Math.max(0, carouselTrack.scrollWidth - (vp ? vp.clientWidth : 300));
-        cOffset += dir * stepPx;
-        if (cOffset > maxScroll) cOffset = 0;
-        if (cOffset < 0) cOffset = maxScroll;
-        carouselTrack.style.transform = `translateX(-${cOffset}px)`;
       };
-      const prevBtn = document.getElementById("carousel-prev");
-      const nextBtn = document.getElementById("carousel-next");
-      if (prevBtn) prevBtn.addEventListener("click", () => moveCarousel(-1));
-      if (nextBtn) nextBtn.addEventListener("click", () => moveCarousel(1));
-      let autoTimer = setInterval(() => moveCarousel(1), 3800);
-      carouselTrack.addEventListener("mouseenter", () => clearInterval(autoTimer));
-      carouselTrack.addEventListener("mouseleave", () => { autoTimer = setInterval(() => moveCarousel(1), 3800); });
+      const cardsMarkup = shuffled.map(renderCardHtml).join("");
+      carouselTrack.innerHTML = cardsMarkup + cardsMarkup;
+    }
+
+    // HyperFonts Download Choice Modal
+    const hfModal = document.getElementById("hf-modal");
+    const hfClose = document.getElementById("hf-modal-close");
+    if (hfModal) {
+      document.querySelectorAll("[data-hf-trigger]").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          hfModal.classList.add("open");
+        });
+      });
+      if (hfClose) hfClose.addEventListener("click", () => hfModal.classList.remove("open"));
+      hfModal.addEventListener("click", (e) => {
+        if (e.target === hfModal) hfModal.classList.remove("open");
+      });
     }
 
     // Bug Report Form -> pre-filled from URL params when coming from a product page

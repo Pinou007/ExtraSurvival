@@ -17,6 +17,10 @@ UI_I18N = {
     "fr": {
         "nav_search": "Rechercher...",
         "nav_bug": "Signaler un bug",
+        "nav_legal": "CGU & Mentions légales",
+        "btn_back": "Retour",
+        "hf_modal_title": "Choisissez votre police HyperFonts",
+        "hf_modal_sub": "Sélectionnez le pack AllInOne ou la police individuelle à télécharger :",
         "carousel_title": "À découvrir aléatoirement",
         "bug_title": "Signaler un bug",
         "bug_sub": "Décrivez le problème rencontré : votre demande sera pré-remplie sur GitHub Issues.",
@@ -122,6 +126,10 @@ UI_I18N = {
     "en": {
         "nav_search": "Search...",
         "nav_bug": "Report a Bug",
+        "nav_legal": "Terms & Legal",
+        "btn_back": "Back",
+        "hf_modal_title": "Choose Your HyperFonts Pack",
+        "hf_modal_sub": "Select the AllInOne bundle or an individual font style to download:",
         "carousel_title": "Random Spotlight",
         "bug_title": "Report a Bug",
         "bug_sub": "Fill out the details below and submit directly to GitHub Issues.",
@@ -610,8 +618,9 @@ SVGS = {
     "addon": '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v3H2zm1 4h10v6H3zm2 1.5v3h6v-3z"/></svg>',
     "plugin": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 01-8 0V5zM8 12v2.5"/></svg>',
     "mod": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg>',
-    "curseforge": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.3 6.2H14V4H5.2l1.6 3.7C4.8 8.7 3.7 10.6 3.7 12.8c0 2.7 1.8 4.8 4.3 5.5L6.5 21h11l-1.5-2.7c2.2-.7 3.8-2.6 4.1-5-.8.7-2.1 1-3.3.5 1.1-.8 2.1-2.5 1.5-7.6z"/></svg>',
-    "modrinth": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.1 14.8l-3.4-3.4 1.6-1.6 1.8 1.8 4.9-4.9 1.6 1.6-6.5 6.5z"/></svg>',
+    "curseforge": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.326 9.215s4.9-.773 5.674-3.027h-7.507V4.4H0l2.032 2.358v2.415s5.127-.266 7.11 1.237c2.714 2.516-3.053 5.917-3.053 5.917l-.99 3.273c1.547-1.473 4.494-3.377 9.899-3.286-2.057.65-4.125 1.665-5.735 3.286h10.925l-1.029-3.273s-7.918-4.668-.833-7.112z"/></svg>',
+    "modrinth": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.252.004a11.78 11.768 0 0 0-8.92 3.73a11 11 0 0 0-2.17 3.11a11.37 11.359 0 0 0-1.16 5.169c0 1.42.17 2.5.6 3.77c.24.759.77 1.899 1.17 2.529a12.3 12.298 0 0 0 8.85 5.639c.44.05 2.54.07 2.76.02c.2-.04.22.1-.26-1.7l-.36-1.37l-1.01-.06a8.5 8.489 0 0 1-5.18-1.8a5.3 5.3 0 0 1-1.3-1.26c0-.05.34-.28.74-.5a37.572 37.545 0 0 1 2.88-1.629c.03 0 .5.45 1.06.98l1 .97l2.07-.43l2.06-.43l1.47-1.47c.8-.8 1.48-1.5 1.48-1.52c0-.09-.42-1.63-.46-1.7c-.04-.06-.2-.03-1.02.18c-.53.13-1.2.3-1.45.4l-.48.15l-.53.53l-.53.53l-.93.1l-.93.07l-.52-.5a2.7 2.7 0 0 1-.96-1.7l-.13-.6l.43-.57c.68-.9.68-.9 1.46-1.1c.4-.1.65-.2.83-.33c.13-.099.65-.579 1.14-1.069l.9-.9l-.7-.7l-.7-.7l-1.95.54c-1.07.3-1.96.53-1.97.53c-.03 0-2.23 2.48-2.63 2.97l-.29.35l.28 1.03c.16.56.3 1.16.31 1.34l.03.3l-.34.23c-.37.23-2.22 1.3-2.84 1.63c-.36.2-.37.2-.44.1c-.08-.1-.23-.6-.32-1.03c-.18-.86-.17-2.75.02-3.73a8.84 8.84 0 0 1 7.9-6.93c.43-.03.77-.08.78-.1c.06-.17.5-2.999.47-3.039c-.01-.02-.1-.02-.2-.03Zm3.68.67c-.2 0-.3.1-.37.38c-.06.23-.46 2.42-.46 2.52c0 .04.1.11.22.16a8.51 8.499 0 0 1 2.99 2a8.38 8.379 0 0 1 2.16 3.449a6.9 6.9 0 0 1 .4 2.8c0 1.07 0 1.27-.1 1.73a9.4 9.4 0 0 1-1.76 3.769c-.32.4-.98 1.06-1.37 1.38c-.38.32-1.54 1.1-1.7 1.14c-.1.03-.1.06-.07.26c.03.18.64 2.56.7 2.78l.06.06a12.07 12.058 0 0 0 7.27-9.4c.13-.77.13-2.58 0-3.4a11.96 11.948 0 0 0-5.73-8.578c-.7-.42-2.05-1.06-2.25-1.06Z"/></svg>',
+    "back": '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 3L5.5 8l5 5"/></svg>',
     "github": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>',
     "instagram": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
     "tiktok": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V8.8a8.26 8.26 0 004.76 1.52V6.86a4.85 4.85 0 01-1-.17z"/></svg>',
@@ -1792,42 +1801,108 @@ a { color: inherit; text-decoration: none; }
   border-radius: 8px; padding: 8px 12px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
 }
 
-/* Random Featured Carousel Banner */
+/* Real Back Button & Info Bug Button */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px; border-radius: 8px; margin-bottom: 16px;
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+  font-weight: 700; font-size: 0.88rem; cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.14s ease;
+}
+.back-btn svg { width: 15px; height: 15px; }
+.back-btn:hover { border-color: var(--mc-green-hi); color: var(--mc-green-hi); transform: translateX(-2px); }
+
+.info-bug-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%; margin-top: 14px; padding: 9px 12px; border-radius: 7px;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+  font-weight: 700; font-size: 0.84rem; transition: border-color 0.15s ease, color 0.15s ease;
+}
+.info-bug-btn svg { width: 14px; height: 14px; }
+.info-bug-btn:hover { border-color: #f59e0b; color: #f59e0b; }
+
+/* HyperFonts Download Modal */
+.hf-modal-backdrop {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.68); backdrop-filter: blur(4px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.hf-modal-backdrop.open { display: flex; }
+.hf-modal {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  max-width: 680px; width: 100%; max-height: 85vh; overflow-y: auto;
+  padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); animation: popMenu 0.16s ease both;
+}
+.hf-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.hf-modal-head h3 { margin: 0; font-size: 1.25rem; font-weight: 900; }
+.hf-modal-close {
+  width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface-2); color: var(--text); font-size: 1.1rem; cursor: pointer;
+}
+.hf-font-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 16px; }
+.hf-font-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
+  padding: 11px 14px; transition: border-color 0.14s ease, transform 0.14s ease;
+}
+.hf-font-item:hover { border-color: var(--mc-green-hi); transform: translateY(-1px); }
+.hf-font-name { font-weight: 800; font-size: 0.94rem; }
+.hf-font-base { font-size: 0.78rem; color: var(--muted); }
+.hf-font-dl {
+  padding: 6px 11px; border-radius: 6px; background: var(--mc-green); color: #fff;
+  font-size: 0.78rem; font-weight: 800; text-transform: uppercase; flex-shrink: 0;
+}
+
+/* Random Featured Carousel Banner (Auto-scrolling + Edge Fades + Larger Cards) */
+@keyframes carouselMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
 .carousel-section {
   border-bottom: 1px solid var(--border);
   background: var(--surface);
-  padding: 24px 0 28px;
+  padding: 28px 0 32px;
   overflow: hidden;
 }
 .carousel-header {
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px;
 }
-.carousel-header h2 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: 0.02em; }
-.carousel-controls { display: flex; gap: 6px; }
-.carousel-nav-btn {
-  width: 32px; height: 32px; border-radius: 7px; border: 1px solid var(--border);
-  background: var(--surface-2); color: var(--text); cursor: pointer; font-weight: 800;
-  display: inline-flex; align-items: center; justify-content: center;
-}
-.carousel-nav-btn:hover { border-color: var(--mc-green-hi); color: var(--mc-green-hi); }
+.carousel-header h2 { margin: 0; font-size: 1.2rem; font-weight: 800; letter-spacing: 0.02em; }
 .carousel-viewport { overflow: hidden; width: 100%; position: relative; }
-.carousel-track {
-  display: flex; gap: 14px; will-change: transform;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+.carousel-viewport::before,
+.carousel-viewport::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 76px; z-index: 4; pointer-events: none;
 }
+.carousel-viewport::before { left: 0; background: linear-gradient(to right, var(--surface) 0%, transparent 100%); }
+.carousel-viewport::after { right: 0; background: linear-gradient(to left, var(--surface) 0%, transparent 100%); }
+.carousel-track {
+  display: flex; gap: 16px; width: max-content; will-change: transform;
+  animation: carouselMarquee 42s linear infinite;
+}
+.carousel-viewport:hover .carousel-track { animation-play-state: paused; }
 .carousel-card {
-  flex: 0 0 290px; background: var(--surface-2); border: 1px solid var(--border);
-  border-radius: 10px; padding: 14px; display: flex; align-items: center; gap: 12px;
+  flex: 0 0 350px; min-height: 106px; border: 1px solid var(--border);
+  border-radius: 11px; padding: 16px 18px; display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, var(--surface-2) 0%, rgba(82,165,53,0.10) 100%);
   transition: border-color 0.15s ease, transform 0.15s ease;
 }
+.carousel-card[data-kind="texture"] {
+  background: linear-gradient(135deg, var(--surface-2) 0%, rgba(56,189,248,0.11) 100%);
+}
+.carousel-card[data-kind="plugin"] {
+  background: linear-gradient(135deg, var(--surface-2) 0%, rgba(245,158,11,0.11) 100%);
+}
 .carousel-card:hover { border-color: var(--mc-green-hi); transform: translateY(-2px); }
-.carousel-card img { width: 48px; height: 48px; border-radius: 8px; flex-shrink: 0; }
-.carousel-card-meta { min-width: 0; }
-.carousel-card-title { font-weight: 800; font-size: 0.96rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.carousel-card-sub { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.carousel-card img { width: 60px; height: 60px; border-radius: 10px; flex-shrink: 0; }
+.carousel-card-meta { min-width: 0; flex: 1; }
+.carousel-card-title { font-weight: 800; font-size: 1.04rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.carousel-card-sub {
+  font-size: 0.83rem; color: var(--muted); margin-top: 3px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
 .carousel-card-badge {
-  display: inline-block; margin-top: 5px; font-size: 0.7rem; font-weight: 700;
-  padding: 2px 7px; border-radius: 5px; background: var(--badge-bg); color: var(--mc-green-hi);
+  display: inline-block; margin-top: 6px; font-size: 0.72rem; font-weight: 700;
+  padding: 2px 8px; border-radius: 5px; background: var(--badge-bg); color: var(--mc-green-hi);
 }
 
 /* Bug Report Questionnaire */
@@ -2361,7 +2436,7 @@ APP_JS = r"""
       });
     }
 
-    // Random Featured Carousel Banner
+    // Random Featured Carousel Banner (seamless continuous auto-scroll)
     const carouselTrack = document.getElementById("featured-carousel-track");
     if (carouselTrack && DATA.catalog && DATA.catalog.length) {
       const shuffled = DATA.catalog.slice();
@@ -2371,36 +2446,36 @@ APP_JS = r"""
         shuffled[i] = shuffled[j];
         shuffled[j] = tmp;
       }
-      carouselTrack.innerHTML = shuffled.map(item => {
+      const renderCardHtml = (item) => {
         const vMinStr = DATA.versions[item.vmin] || "1.16";
         const vMaxStr = DATA.versions[item.vmax] || "26.2+";
         const fmt = item.type === "plugin" ? "Plugin" : (item.type === "texture" ? "Resource Pack" : "Datapack");
-        return `<a class="carousel-card" href="${item.url}">` +
+        return `<a class="carousel-card" data-kind="${item.type}" href="${item.url}">` +
           `<img src="./assets/icons/${item.icon}" alt="${item.name}">` +
           `<div class="carousel-card-meta">` +
             `<div class="carousel-card-title">${item.name}</div>` +
             `<div class="carousel-card-sub" data-carousel-desc="${item.id}">${item.desc[currentLang] || item.desc.en}</div>` +
             `<span class="carousel-card-badge">${fmt} • ${vMinStr} – ${vMaxStr}</span>` +
           `</div></a>`;
-      }).join("");
-
-      let cOffset = 0;
-      const stepPx = 304;
-      const moveCarousel = (dir) => {
-        const vp = carouselTrack.parentElement;
-        const maxScroll = Math.max(0, carouselTrack.scrollWidth - (vp ? vp.clientWidth : 300));
-        cOffset += dir * stepPx;
-        if (cOffset > maxScroll) cOffset = 0;
-        if (cOffset < 0) cOffset = maxScroll;
-        carouselTrack.style.transform = `translateX(-${cOffset}px)`;
       };
-      const prevBtn = document.getElementById("carousel-prev");
-      const nextBtn = document.getElementById("carousel-next");
-      if (prevBtn) prevBtn.addEventListener("click", () => moveCarousel(-1));
-      if (nextBtn) nextBtn.addEventListener("click", () => moveCarousel(1));
-      let autoTimer = setInterval(() => moveCarousel(1), 3800);
-      carouselTrack.addEventListener("mouseenter", () => clearInterval(autoTimer));
-      carouselTrack.addEventListener("mouseleave", () => { autoTimer = setInterval(() => moveCarousel(1), 3800); });
+      const cardsMarkup = shuffled.map(renderCardHtml).join("");
+      carouselTrack.innerHTML = cardsMarkup + cardsMarkup;
+    }
+
+    // HyperFonts Download Choice Modal
+    const hfModal = document.getElementById("hf-modal");
+    const hfClose = document.getElementById("hf-modal-close");
+    if (hfModal) {
+      document.querySelectorAll("[data-hf-trigger]").forEach(el => {
+        el.addEventListener("click", (e) => {
+          e.preventDefault();
+          hfModal.classList.add("open");
+        });
+      });
+      if (hfClose) hfClose.addEventListener("click", () => hfModal.classList.remove("open"));
+      hfModal.addEventListener("click", (e) => {
+        if (e.target === hfModal) hfModal.classList.remove("open");
+      });
     }
 
     // Bug Report Form -> pre-filled from URL params when coming from a product page
@@ -2506,6 +2581,7 @@ def render_footer(prefix: str = "./") -> str:
       <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.</p>
       <div class="footer-controls">
         <a href="{prefix}bug-report.html" class="nav-link" style="padding:6px 10px;">{SVGS['bug']}<span data-i18n="nav_bug">Report a Bug</span></a>
+        <a href="{prefix}legal.html" class="nav-link" style="padding:6px 10px;" data-i18n="nav_legal">Terms &amp; Legal</a>
         <button id="theme-cycle" type="button" class="theme-cycle-btn" aria-label="Theme"></button>
         <select id="lang-select" class="ctrl-select" aria-label="Language">
           <option value="fr">Français</option>
@@ -2643,10 +2719,6 @@ def build_index_html() -> str:
     <div class="container">
       <div class="carousel-header">
         <h2 data-i18n="carousel_title">Featured Creations</h2>
-        <div class="carousel-controls">
-          <button id="carousel-prev" type="button" class="carousel-nav-btn" aria-label="Previous">‹</button>
-          <button id="carousel-next" type="button" class="carousel-nav-btn" aria-label="Next">›</button>
-        </div>
       </div>
       <div class="carousel-viewport">
         <div id="featured-carousel-track" class="carousel-track"></div>
@@ -2703,7 +2775,7 @@ def build_search_html() -> str:
 <body>
 {render_header("./")}
 <main class="section container">
-  <a href="./index.html" data-i18n="back_home" style="color:var(--mc-green-hi);font-weight:700;display:inline-block;margin-bottom:14px;">← Back to home</a>
+  <a href="./index.html" class="back-btn" onclick="if(history.length>1){{history.back();return false;}}">{SVGS['back']}<span data-i18n="btn_back">Back</span></a>
   <div class="section-head" style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;">
     <div>
       <h1 style="margin:0 0 6px;font-size:2rem;font-weight:900;" data-i18n="search_title">Search &amp; Filters</h1>
@@ -2757,16 +2829,48 @@ def _build_product_page(item: dict, kind: str) -> str:
     readme_default = _build_localized_readme_html(item, "en")
     bug_href = f"../bug-report.html?pack={quote(title)}&type={quote(bug_type_param)}"
 
+    hf_trig = ' data-hf-trigger="1"' if item["id"] == "HyperFonts" else ""
     split_download = f"""
     <div class="split-dl" data-split-dl>
-      <a href="{cf_url}" target="_blank" rel="noopener noreferrer" class="mc-btn split-main" data-i18n="btn_download_cf">Download on CurseForge</a>
+      <a href="{cf_url}"{hf_trig} target="_blank" rel="noopener noreferrer" class="mc-btn split-main" data-i18n="btn_download_cf">Download on CurseForge</a>
       <button type="button" class="mc-btn split-arrow" aria-haspopup="true" aria-expanded="false" aria-label="More platforms"><span>▾</span></button>
       <div class="split-menu" role="menu">
-        <a href="{cf_url}" target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['curseforge']}<span data-i18n="opt_curseforge">Download on CurseForge</span></a>
-        <a href="{mr_url}" target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['modrinth']}<span data-i18n="opt_modrinth">Download on Modrinth</span></a>
-        <a href="{gh_url}" target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['github']}<span data-i18n="opt_github">Download on GitHub</span></a>
+        <a href="{cf_url}"{hf_trig} target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['curseforge']}<span data-i18n="opt_curseforge">Download on CurseForge</span></a>
+        <a href="{mr_url}"{hf_trig} target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['modrinth']}<span data-i18n="opt_modrinth">Download on Modrinth</span></a>
+        <a href="{gh_url}"{hf_trig} target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['github']}<span data-i18n="opt_github">Download on GitHub</span></a>
       </div>
     </div>"""
+
+    hf_modal_html = ""
+    if item["id"] == "HyperFonts":
+        hf_packs = [
+            ("HyperFonts AllInOne", "All 8 fonts bundled", "https://github.com/Pinou007/HyperFonts/releases/latest"),
+            ("HyperFonts MinecraftHD", "Pixelify Sans (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
+            ("HyperFonts PvP", "Oxanium (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
+            ("HyperFonts CyberHUD", "Orbitron (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
+            ("HyperFonts Roboto", "Roboto (Apache 2.0)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
+            ("HyperFonts Arial", "Arimo (Apache 2.0)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
+            ("HyperFonts Handwriting", "Patrick Hand (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
+            ("HyperFonts Rounded", "Fredoka (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
+            ("HyperFonts SpaceTech", "Space Grotesk (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
+        ]
+        hf_items = "".join(
+            f'<div class="hf-font-item"><div><div class="hf-font-name">{html.escape(n)}</div>'
+            f'<div class="hf-font-base">{html.escape(b)}</div></div>'
+            f'<a href="{u}" target="_blank" rel="noopener noreferrer" class="hf-font-dl">Download</a></div>'
+            for n, b, u in hf_packs
+        )
+        hf_modal_html = f"""
+<div id="hf-modal" class="hf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hf-modal-h">
+  <div class="hf-modal">
+    <div class="hf-modal-head">
+      <h3 id="hf-modal-h" data-i18n="hf_modal_title">Choose Your HyperFonts Pack</h3>
+      <button id="hf-modal-close" type="button" class="hf-modal-close" aria-label="Close">✕</button>
+    </div>
+    <p data-i18n="hf_modal_sub" style="margin:0;color:var(--muted);font-size:0.92rem;">Select the AllInOne bundle or an individual font style to download:</p>
+    <div class="hf-font-grid">{hf_items}</div>
+  </div>
+</div>"""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -2781,7 +2885,7 @@ def _build_product_page(item: dict, kind: str) -> str:
 <div id="pack-detail-root" data-pack-id="{item['id']}" data-pack-kind="{kind}">
   <section class="pack-hero">
     <div class="container">
-      <a href="../index.html" data-i18n="back_home" style="color:var(--mc-green-hi);font-weight:700;display:inline-block;margin-bottom:14px;">← Back to home</a>
+      <a href="../index.html" class="back-btn" onclick="if(history.length>1){{history.back();return false;}}">{SVGS['back']}<span data-i18n="btn_back">Back</span></a>
       <div class="pack-hero-inner">
         <div class="pack-title-row">
           <img src="../assets/icons/{icon_file}" alt="{title}">
@@ -2809,9 +2913,6 @@ def _build_product_page(item: dict, kind: str) -> str:
       <section class="panel">
         <h2 data-i18n="commands_h">Commands &amp; Settings</h2>
         <div class="cmd-list">{cmds_html}</div>
-        <div class="bug-btn-row">
-          <a href="{bug_href}" class="mc-btn mc-btn-secondary">{SVGS['bug']}<span data-i18n="btn_report_pack">Report a bug for this pack</span></a>
-        </div>
       </section>
     </div>
 
@@ -2821,6 +2922,7 @@ def _build_product_page(item: dict, kind: str) -> str:
         <div class="info-kv"><span class="info-k" data-i18n="platform_label">Format</span><span class="info-v">{fmt_label}</span></div>
         <div class="info-kv"><span class="info-k" data-i18n="compat_label">Versions</span><span class="info-v">Java {ver_label}</span></div>
         <div class="info-kv"><span class="info-k" data-i18n="category_label">Category</span><span class="info-v">{item['cat'].capitalize()}</span></div>
+        <a href="{bug_href}" class="info-bug-btn">{SVGS['bug']}<span data-i18n="btn_report_pack">Report a bug for this pack</span></a>
       </section>
       <section class="panel">
         <h2 data-i18n="features_h">Highlights</h2>
@@ -2833,6 +2935,7 @@ def _build_product_page(item: dict, kind: str) -> str:
     </aside>
   </main>
 </div>
+{hf_modal_html}
 {render_footer("../")}
 <script src="../data.js"></script>
 <script src="../app.js"></script>
@@ -2877,7 +2980,7 @@ def build_bug_report_html() -> str:
 <body>
 {render_header("./")}
 <main class="section container">
-  <a href="./index.html" data-i18n="back_home" style="color:var(--mc-green-hi);font-weight:700;display:inline-block;margin-bottom:14px;">← Back to home</a>
+  <a href="./index.html" class="back-btn" onclick="if(history.length>1){{history.back();return false;}}">{SVGS['back']}<span data-i18n="btn_back">Back</span></a>
   <div class="section-head">
     <h1 style="margin:0 0 6px;font-size:2rem;font-weight:900;" data-i18n="bug_title">Report a Bug</h1>
     <p data-i18n="bug_sub">Answer a few quick questions to open a pre-filled GitHub issue.</p>
@@ -2945,6 +3048,56 @@ def build_bug_report_html() -> str:
 </html>"""
 
 
+def build_legal_html() -> str:
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conditions Générales &amp; Mentions Légales — ExtraSurvival</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+{render_header("./")}
+<main class="section container" style="max-width:860px;">
+  <a href="./index.html" class="back-btn" onclick="if(history.length>1){{history.back();return false;}}">{SVGS['back']}<span data-i18n="btn_back">Back</span></a>
+  <div class="panel readme-body">
+    <h1>Conditions Générales d'Utilisation (CGU) &amp; Mentions Légales</h1>
+    <p><em>Dernière mise à jour : 2026</em></p>
+
+    <h2>1. Éditeur du site (Mentions Légales)</h2>
+    <p>Le site <strong>ExtraSurvival</strong> est édité à titre personnel par <strong>Pinou007</strong>.<br>
+    Contact : <a href="mailto:contact@pinou007.fr" style="color:var(--mc-green-hi);">contact@pinou007.fr</a> — Discord : <a href="https://discord.gg/Y3w3tBsqE6" target="_blank" rel="noopener noreferrer" style="color:var(--mc-green-hi);">discord.gg/Y3w3tBsqE6</a>.</p>
+    <p><strong>Hébergement :</strong> Site statique hébergé via GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA).</p>
+
+    <h2>2. Objet &amp; Conditions Générales d'Utilisation (CGU)</h2>
+    <p>ExtraSurvival met gratuitement à disposition des datapacks, packs de textures et plugins Minecraft développés par Pinou007, ainsi que des liens de téléchargement vers CurseForge, Modrinth et GitHub.</p>
+    <ul>
+      <li>Les créations sont fournies « en l'état » sans garantie expresse ou implicite. Sauvegardez toujours vos mondes et serveurs avant d'installer un datapack ou un plugin.</li>
+      <li>Vous êtes autorisé à utiliser les packs sur vos mondes solo et serveurs multijoueurs. La redistribution commerciale ou l'appropriation de la paternité sans autorisation est interdite.</li>
+      <li>Les polices intégrées dans <strong>HyperFonts</strong> restent soumises à leurs licences libres respectives (SIL Open Font License 1.1 et Apache License 2.0), détaillées dans le fichier <code>CREDITS.txt</code> et sur la page dédiée.</li>
+    </ul>
+
+    <h2>3. Données personnelles &amp; Cookies</h2>
+    <p>Ce site est entièrement statique et <strong>ne collecte aucune donnée personnelle</strong>, n'utilise aucun traceur publicitaire et ne dépose aucun cookie de suivi. Seules vos préférences d'affichage (langue et thème clair/sombre/système) sont enregistrées localement dans votre navigateur via <code>localStorage</code>.</p>
+
+    <h2>4. Non-affiliation Mojang / Microsoft</h2>
+    <p>ExtraSurvival n'est pas un produit officiel de Minecraft et n'est ni approuvé ni affilié à Mojang AB ou Microsoft Corporation.</p>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:28px 0;">
+
+    <h1>Terms of Use &amp; Legal Notice (EN)</h1>
+    <p><strong>Publisher:</strong> Pinou007 (<a href="mailto:contact@pinou007.fr" style="color:var(--mc-green-hi);">contact@pinou007.fr</a>). Hosted on GitHub Pages.</p>
+    <p>All datapacks, resource packs, and plugins are provided "as is" for personal and server use. Always back up your world before installation. This static website collects zero personal data and only stores your theme and language preferences locally in <code>localStorage</code>. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.</p>
+  </div>
+</main>
+{render_footer("./")}
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>"""
+
+
 def main():
     ROOT.mkdir(parents=True, exist_ok=True)
     (ROOT / "packs").mkdir(parents=True, exist_ok=True)
@@ -2962,6 +3115,7 @@ def main():
     (ROOT / "index.html").write_text(build_index_html(), encoding="utf-8")
     (ROOT / "search.html").write_text(build_search_html(), encoding="utf-8")
     (ROOT / "bug-report.html").write_text(build_bug_report_html(), encoding="utf-8")
+    (ROOT / "legal.html").write_text(build_legal_html(), encoding="utf-8")
 
     for p in PACKS:
         (ROOT / "packs" / f"{p['id'].lower()}.html").write_text(_build_product_page(p, "datapack"), encoding="utf-8")
