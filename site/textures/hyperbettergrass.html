@@ -3,39 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HyperBetterGrass — ExtraSurvival</title>
+  <title>HyperBetterGrass — MCTool</title>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="../index.html" class="brand">EXTRASURVIVAL</a>
+<header class="mobile-topbar">
+  <a href="../index.html" class="brand" style="padding:0;">MCTOOL <span class="brand-sub">Pinou007</span></a>
+  <button id="burger-btn" type="button" class="burger-btn" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+<aside id="saas-sidebar" class="saas-sidebar" aria-label="Navigation">
+  <div class="sidebar-top">
+    <a href="../index.html" class="brand">MCTOOL <span class="brand-sub">Pinou007</span></a>
+    <form class="header-search-form" action="../search.html" method="get" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input class="header-search-input" type="search" name="q" data-i18n-placeholder="nav_search" placeholder="Search..." aria-label="Search">
+    </form>
     <nav class="nav-links" aria-label="Categories">
-      
+      <a class="nav-link" href="../index.html"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1"/><rect x="9" y="9" width="5.5" height="5.5" rx="1"/></svg><span data-i18n="nav_home">Home</span></a>
       <a class="nav-link" href="../search.html?type=datapack"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M6 6h4v4H6z"/></svg><span data-i18n="nav_datapacks">Datapacks</span></a>
       <a class="nav-link" href="../search.html?type=texture"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5"/><circle cx="6" cy="6" r="1.2"/><path d="M2.5 12l3.5-3.5 2.5 2 3-3.5 2 2.5"/></svg><span data-i18n="nav_textures">Texture Packs</span></a>
       <a class="nav-link" href="../search.html?type=plugin"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 01-8 0V5zM8 12v2.5"/></svg><span data-i18n="nav_plugins">Plugins</span></a>
       <a class="nav-link" href="../search.html?type=mod"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg><span data-i18n="nav_mods">Mods</span></a>
       <a class="nav-link" href="../search.html?type=addon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v3H2zm1 4h10v6H3zm2 1.5v3h6v-3z"/></svg><span data-i18n="nav_addons">Addons</span></a>
     </nav>
-    <div class="header-actions">
-      <form class="header-search-form" action="../search.html" method="get" role="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input class="header-search-input" type="search" name="q" data-i18n-placeholder="nav_search" placeholder="Search..." aria-label="Search">
-      </form>
-      <button id="burger-btn" type="button" class="burger-btn" aria-label="Menu" aria-expanded="false">☰</button>
-    </div>
   </div>
-  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
-    
-      <a class="nav-link" href="../search.html?type=datapack"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h10v10H3z"/><path d="M6 6h4v4H6z"/></svg><span data-i18n="nav_datapacks">Datapacks</span></a>
-      <a class="nav-link" href="../search.html?type=texture"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1.5"/><circle cx="6" cy="6" r="1.2"/><path d="M2.5 12l3.5-3.5 2.5 2 3-3.5 2 2.5"/></svg><span data-i18n="nav_textures">Texture Packs</span></a>
-      <a class="nav-link" href="../search.html?type=plugin"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 2v3M10 2v3M4 5h8v3a4 4 0 01-8 0V5zM8 12v2.5"/></svg><span data-i18n="nav_plugins">Plugins</span></a>
-      <a class="nav-link" href="../search.html?type=mod"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg><span data-i18n="nav_mods">Mods</span></a>
-      <a class="nav-link" href="../search.html?type=addon"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 3h12v3H2zm1 4h10v6H3zm2 1.5v3h6v-3z"/></svg><span data-i18n="nav_addons">Addons</span></a>
-  </nav>
-</header>
+  <div class="sidebar-bottom">
+    <a class="nav-link" href="../bug-report.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M5 7H2M11 7h3M5 10H2M11 10h3M6.5 3.5L5 2M9.5 3.5L11 2"/></svg><span data-i18n="nav_bug">Report a Bug</span></a>
+    <a class="nav-link" href="https://pinou007.fr" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg><span>pinou007.fr</span></a>
+  </div>
+</aside>
+<div class="app-shell">
 <div id="pack-detail-root" data-pack-id="HyperBetterGrass" data-pack-kind="texture">
   <section class="pack-hero">
     <div class="container">
@@ -124,7 +122,7 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-author">
-        <h3><a href="https://pinou007.fr" target="_blank" rel="noopener noreferrer" style="color:var(--mc-green-hi);">Pinou007 — pinou007.fr</a></h3>
+        <h3>MCTool — Pinou007</h3>
         <p data-i18n="author_bio">Creator of Minecraft datapacks, resource packs, and custom survival tools.</p>
       </div>
       <div class="social-links">
@@ -132,8 +130,9 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.</p>
+      <p data-i18n="footer_note" style="margin:0;">MCTool • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.</p>
       <div class="footer-controls">
+        <a href="https://pinou007.fr" target="_blank" rel="noopener noreferrer" class="nav-link" style="padding:6px 10px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg><span>pinou007.fr</span></a>
         <a href="../bug-report.html" class="nav-link" style="padding:6px 10px;"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="6" height="8" rx="3"/><path d="M5 7H2M11 7h3M5 10H2M11 10h3M6.5 3.5L5 2M9.5 3.5L11 2"/></svg><span data-i18n="nav_bug">Report a Bug</span></a>
         <a href="../legal.html" class="nav-link" style="padding:6px 10px;" data-i18n="nav_legal">Terms &amp; Legal</a>
         <button id="theme-cycle" type="button" class="theme-cycle-btn" aria-label="Theme"></button>
@@ -149,6 +148,7 @@
     </div>
   </div>
 </footer>
+</div>
 <script src="../data.js"></script>
 <script src="../app.js"></script>
 </body>

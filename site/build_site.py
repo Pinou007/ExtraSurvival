@@ -16,11 +16,13 @@ VERSION_STOPS = ["1.8", "1.12", "1.16", "1.17", "1.18", "1.19", "1.20.2", "1.20.
 UI_I18N = {
     "fr": {
         "nav_search": "Rechercher...",
+        "nav_home": "Accueil",
         "nav_bug": "Signaler un bug",
         "nav_legal": "CGU & Mentions légales",
         "btn_back": "Retour",
+        "btn_choose_font": "Choisir la police",
         "hf_modal_title": "Choisissez votre police HyperFonts",
-        "hf_modal_sub": "Sélectionnez le pack AllInOne ou la police individuelle à télécharger :",
+        "hf_modal_sub": "Prévisualisez chaque police lissée et téléchargez directement le pack .zip :",
         "carousel_title": "À découvrir",
         "carousel_sub": "Explorez une sélection aléatoire de datapacks, packs de textures et plugins ExtraSurvival.",
         "bug_title": "Signaler un bug",
@@ -114,7 +116,7 @@ UI_I18N = {
             "Activez le pack dans la colonne de droite et validez."
         ],
         "author_bio": "Créateur de jeux, datapacks et packs de textures Minecraft.",
-        "footer_note": "ExtraSurvival • Créé par Pinou007 pour Minecraft. Non affilié à Mojang ou Microsoft.",
+        "footer_note": "MCTool • Créé par Pinou007 pour Minecraft. Non affilié à Mojang ou Microsoft.",
         "theme_sys_title": "Thème : Système (cliquer pour changer)",
         "theme_dark_title": "Thème : Sombre (cliquer pour changer)",
         "theme_light_title": "Thème : Clair (cliquer pour changer)",
@@ -126,11 +128,13 @@ UI_I18N = {
     },
     "en": {
         "nav_search": "Search...",
+        "nav_home": "Home",
         "nav_bug": "Report a Bug",
         "nav_legal": "Terms & Legal",
         "btn_back": "Back",
-        "hf_modal_title": "Choose Your HyperFonts Pack",
-        "hf_modal_sub": "Select the AllInOne bundle or an individual font style to download:",
+        "btn_choose_font": "Choose Font",
+        "hf_modal_title": "Choose Your HyperFonts Style",
+        "hf_modal_sub": "Preview each smoothed font live and download its .zip pack directly:",
         "carousel_title": "Discover & Featured",
         "carousel_sub": "Explore a randomized showcase of ExtraSurvival datapacks, resource packs & plugins.",
         "bug_title": "Report a Bug",
@@ -224,7 +228,7 @@ UI_I18N = {
             "Enable the pack in Selected and click Done."
         ],
         "author_bio": "Creator of Minecraft datapacks, resource packs, and custom survival tools.",
-        "footer_note": "ExtraSurvival • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.",
+        "footer_note": "MCTool • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.",
         "theme_sys_title": "Theme: System (click to cycle)",
         "theme_dark_title": "Theme: Dark (click to cycle)",
         "theme_light_title": "Theme: Light (click to cycle)",
@@ -1216,40 +1220,44 @@ TEXTURES = [
         "id": "HyperFonts", "name": "HyperFonts", "slug": "hyperfonts", "repo": "HyperFonts",
         "type": "texture", "edition": "java", "vmin": 0, "vmax": 10, "cat": "utility",
         "desc": _d(
-            "8 polices lissées (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) avec symboles serveurs 4x HD.",
-            "8 smoothed custom fonts (MinecraftHD, Cyberpunk PvP, Roboto, Arial...) with 4x HD server symbols.",
-            "8 fuentes suavizadas (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) y símbolos 4x HD.",
-            "8 geglättete Schriftarten (MinecraftHD, PvP, Roboto, Arial...) mit 4x HD Server-Symbolen.",
-            "8 fontes suavizadas (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) com símbolos 4x HD.",
-            "8 font levigati (MinecraftHD, PvP Cyberpunk, Roboto, Arial...) con simboli server 4x HD.",
+            "12 polices lissées (MinecraftHD, Fantasy, Brush, PvP, Roboto, Arial...) avec symboles serveurs 4x HD.",
+            "12 smoothed custom fonts (MinecraftHD, Fantasy, Brush, PvP, Roboto, Arial...) with 4x HD server symbols.",
+            "12 fuentes suavizadas (MinecraftHD, Fantasy, Brush, PvP, Roboto...) y símbolos 4x HD.",
+            "12 geglättete Schriftarten (MinecraftHD, Fantasy, Brush, PvP, Roboto...) mit 4x HD Symbolen.",
+            "12 fontes suavizadas (MinecraftHD, Fantasy, Brush, PvP, Roboto...) com símbolos 4x HD.",
+            "12 font levigati (MinecraftHD, Fantasy, Brush, PvP, Roboto...) con simboli 4x HD.",
         ),
         "long_desc": _d(
-            "Propose 8 polices lissées (MinecraftHD, PvP Cyberpunk, CyberHUD, Roboto, Arial, Handwriting, Rounded et SpaceTech) ou le pack AllInOne tout en préservant les symboles et émojis vanilla en 4× Scale2x blanc pur colorable sur tous les serveurs.",
-            "Ships 8 clean custom font packs plus an AllInOne bundle while preserving every vanilla BMP server symbol and emoji in 4x Scale2x tintable pure white so server color codes work cleanly.",
-            "Incluye 8 tipografías limpias o paquete AllInOne preservando todos los símbolos y colores en servidores.",
-            "Bietet 8 geglättete Schriftstile sowie AllInOne-Paket samt 4x-Scale2x-Symbolen für Multiplayer-Server.",
-            "Traz 8 estilos de fonte suavizados ou pacote AllInOne mantendo símbolos e cores em servidores.",
-            "Include 8 stili di font levigati o pacchetto AllInOne preservando simboli e codici colore dei server.",
+            "Propose 12 polices lissées et créditées (MinecraftHD, Fantasy Cinzel, Brush Caveat, Montserrat, Playfair Serif, PvP Cyberpunk, CyberHUD, Roboto, Arial, Handwriting, Rounded et SpaceTech) téléchargeables directement ici, tout en préservant les symboles vanilla en 4× Scale2x.",
+            "Ships 12 clean, credited custom font packs (MinecraftHD, Fantasy Cinzel, Brush Caveat, Montserrat, Playfair Serif, PvP Cyberpunk, CyberHUD, Roboto, Arial, Handwriting, Rounded, and SpaceTech) for direct download while preserving 4x Scale2x tintable vanilla server symbols.",
+            "Incluye 12 tipografías limpias descargables directamente preservando símbolos y colores en servidores.",
+            "Bietet 12 geglättete Schriftstile zum direkten Download samt 4x-Scale2x-Symbolen.",
+            "Traz 12 estilos de fonte suavizados para download direto mantendo símbolos em servidores.",
+            "Include 12 stili di font levigati scaricabili direttamente preservando i simboli server.",
         ),
         "features": _d(
-            ["8 styles de police + AllInOne inclus", "Symboles & émojis vanilla en 4× Scale2x", "Codes couleurs serveurs préservés", "Builds 1.8 à 26.2+"],
-            ["8 font styles + AllInOne included", "4x Scale2x tintable vanilla server symbols", "Preserves multiplayer color codes", "1.8 through 26.2+ supported"],
-            ["8 estilos + AllInOne", "Símbolos 4x HD", "Colores de servidor", "Soporte 1.8 – 26.2+"],
-            ["8 Stile + AllInOne", "4x Scale2x Symbole", "Farbcode-kompatibel", "Unterstützt 1.8 – 26.2+"],
-            ["8 estilos + AllInOne", "Símbolos 4x HD", "Cores preservadas", "Suporte 1.8 – 26.2+"],
-            ["8 stili + AllInOne", "Simboli 4x HD", "Codici colore intatti", "Supporto 1.8 – 26.2+"],
+            ["12 styles de police lissés (sans-serif, serif, fantasy, manuscrite)", "Téléchargement direct avec aperçu en direct", "Symboles vanilla en 4× Scale2x & crédits fonderies", "Builds 1.8 à 26.2+"],
+            ["12 smoothed font styles (sans, serif, fantasy, handwritten)", "Direct download with live font preview", "4x Scale2x tintable symbols & full foundry credits", "1.8 through 26.2+ supported"],
+            ["12 estilos suavizados", "Descarga directa con vista previa", "Símbolos 4x HD y créditos", "Soporte 1.8 – 26.2+"],
+            ["12 geglättete Stile", "Direkt-Download mit Vorschau", "4x Scale2x Symbole & Credits", "Unterstützt 1.8 – 26.2+"],
+            ["12 estilos suavizados", "Download direto com prévia", "Símbolos 4x HD e créditos", "Suporte 1.8 – 26.2+"],
+            ["12 stili levigati", "Download diretto con anteprima", "Simboli 4x HD e crediti", "Supporto 1.8 – 26.2+"],
         ),
-        "cmds": ["Select any single font style or HyperFonts-AllInOne in Resource Packs"],
+        "cmds": ["Click 'Choose Font' above to preview and download any .zip directly"],
         "table": (
-            ["Font Archive", "Base Typography", "Author & License"],
+            ["Font Archive", "Base Typography", "Foundry / Author & License"],
             [
                 ["HyperFonts-MinecraftHD.zip", "Pixelify Sans", "Stefie Justprince (SIL OFL 1.1)"],
+                ["HyperFonts-Fantasy.zip", "Cinzel", "Natanael Gama / Ndiscovered (SIL OFL 1.1)"],
+                ["HyperFonts-Brush.zip", "Caveat", "Pablo Impallari & Cyreal (SIL OFL 1.1)"],
+                ["HyperFonts-Montserrat.zip", "Montserrat", "Julieta Ulanovsky / ZkySky (SIL OFL 1.1)"],
+                ["HyperFonts-Serif.zip", "Playfair Display", "Claus Eggers Sørensen (SIL OFL 1.1)"],
                 ["HyperFonts-PvP.zip", "Oxanium", "Severin Meyer (SIL OFL 1.1)"],
                 ["HyperFonts-CyberHUD.zip", "Orbitron", "Matt McInerney (SIL OFL 1.1)"],
                 ["HyperFonts-Roboto.zip", "Roboto", "Christian Robertson / Google Fonts (Apache 2.0)"],
                 ["HyperFonts-Arial.zip", "Arimo", "Steve Matteson / Google Fonts (Apache 2.0)"],
                 ["HyperFonts-Handwriting.zip", "Patrick Hand", "Patrick Wagesreiter (SIL OFL 1.1)"],
-                ["HyperFonts-Rounded.zip", "Fredoka", "Milena Brandao (SIL OFL 1.1)"],
+                ["HyperFonts-Rounded.zip", "Fredoka", "Milena Brandao / Hafonton (SIL OFL 1.1)"],
                 ["HyperFonts-SpaceTech.zip", "Space Grotesk", "Florian Karsten (SIL OFL 1.1)"],
             ],
         ),
@@ -1494,60 +1502,62 @@ a { color: inherit; text-decoration: none; }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Header: Brand + Category Links + Search Icon Button */
-.site-header {
-  position: sticky; top: 0; z-index: 60;
-  background: var(--header-bg);
-  border-bottom: 1px solid var(--border);
+/* SaaS Left Sidebar + Mobile Topbar */
+.saas-sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 248px; z-index: 80;
+  background: var(--header-bg); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 22px 16px; gap: 18px; overflow-y: auto;
+  transition: transform 0.22s ease;
 }
-.header-inner {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 14px; min-height: 66px; padding: 8px 0;
-}
+.sidebar-top { display: flex; flex-direction: column; gap: 16px; }
 .brand {
-  font-weight: 900; font-size: 1.26rem; letter-spacing: 0.09em; text-transform: uppercase;
-  flex-shrink: 0;
+  display: flex; align-items: baseline; gap: 8px;
+  font-weight: 900; font-size: 1.32rem; letter-spacing: 0.09em; text-transform: uppercase;
+  padding: 2px 6px;
 }
-.nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; }
-.nav-link {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 11px; border-radius: 7px; font-weight: 700; font-size: 0.86rem; color: var(--muted);
-  white-space: nowrap;
-  transition: background 0.14s ease, color 0.14s ease;
-}
-.nav-link svg { width: 15px; height: 15px; flex-shrink: 0; }
-.nav-link:hover { background: var(--surface-2); color: var(--text); }
-.nav-link-bug { color: #f59e0b; }
-.nav-link-bug:hover { color: #fbbf24; }
-
-.header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.brand-sub { font-size: 0.72rem; font-weight: 700; color: var(--mc-green-hi); letter-spacing: 0.04em; text-transform: none; }
 .header-search-form {
-  display: inline-flex; align-items: center; position: relative;
+  display: flex; align-items: center;
   background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px;
-  padding: 0 10px; height: 36px; width: 185px;
-  transition: border-color 0.15s ease, width 0.18s ease;
+  padding: 0 10px; height: 38px; width: 100%;
+  transition: border-color 0.15s ease;
 }
-.header-search-form:focus-within { border-color: var(--mc-green-hi); width: 225px; }
-.header-search-form svg { width: 15px; height: 15px; color: var(--muted); flex-shrink: 0; margin-right: 7px; }
+.header-search-form:focus-within { border-color: var(--mc-green-hi); }
+.header-search-form svg { width: 15px; height: 15px; color: var(--muted); flex-shrink: 0; margin-right: 8px; }
 .header-search-input {
   width: 100%; border: none; background: transparent; color: var(--text);
   font-size: 0.86rem; font-weight: 600; outline: none; padding: 0;
 }
 .header-search-input::placeholder { color: var(--muted); }
+.nav-links { display: flex; flex-direction: column; gap: 4px; }
+.nav-link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 8px; font-weight: 700; font-size: 0.9rem; color: var(--muted);
+  white-space: nowrap; transition: background 0.14s ease, color 0.14s ease;
+}
+.nav-link svg { width: 16px; height: 16px; flex-shrink: 0; }
+.nav-link:hover { background: var(--surface-2); color: var(--text); }
+.sidebar-bottom {
+  display: flex; flex-direction: column; gap: 4px;
+  padding-top: 14px; border-top: 1px solid var(--border);
+}
+.mobile-topbar {
+  display: none; position: sticky; top: 0; z-index: 75;
+  background: var(--header-bg); border-bottom: 1px solid var(--border);
+  padding: 10px 16px; align-items: center; justify-content: space-between;
+}
 .burger-btn {
-  display: none; align-items: center; justify-content: center;
+  display: inline-flex; align-items: center; justify-content: center;
   width: 38px; height: 38px; border-radius: 8px;
   background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
   cursor: pointer; font-size: 1.2rem; line-height: 1;
 }
 .burger-btn:hover { border-color: var(--mc-green-hi); color: var(--mc-green-hi); }
-.mobile-nav-drawer {
-  display: none; flex-direction: column; gap: 6px;
-  padding: 12px 16px 16px; border-top: 1px solid var(--border);
-  background: var(--surface); animation: popMenu 0.16s ease both;
+.app-shell {
+  margin-left: 248px; min-height: 100vh; display: flex; flex-direction: column;
 }
-.mobile-nav-drawer.open { display: flex; }
-.mobile-nav-drawer .nav-link { padding: 10px 12px; font-size: 0.94rem; }
+.app-shell > main, .app-shell > #pack-detail-root { flex: 1; }
 
 /* Primary / Secondary Buttons */
 .mc-btn {
@@ -1707,22 +1717,25 @@ a { color: inherit; text-decoration: none; }
 }
 .split-arrow[aria-expanded="true"] span { transform: rotate(180deg); display: inline-block; }
 .split-menu {
-  display: none; position: absolute; right: 0; top: calc(100% + 7px); z-index: 40;
-  min-width: 255px; background: var(--surface); border: 1px solid var(--border);
-  border-radius: 9px; padding: 6px; box-shadow: 0 14px 30px rgba(0,0,0,0.34);
+  display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 200;
+  min-width: 225px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 9px; padding: 4px; box-shadow: 0 14px 30px rgba(0,0,0,0.34);
   animation: popMenu 0.16s ease both;
 }
-.split-menu.open { display: flex; flex-direction: column; gap: 4px; }
+.split-menu.open { display: flex; flex-direction: column; gap: 2px; }
 .split-menu a {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 12px; border-radius: 6px; font-size: 0.88rem; font-weight: 700;
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: 6px; font-size: 0.87rem; font-weight: 700;
   transition: background 0.12s ease, color 0.12s ease;
 }
-.split-menu a svg { width: 18px; height: 18px; flex-shrink: 0; }
+.split-menu a svg { width: 17px; height: 17px; flex-shrink: 0; }
 .split-menu a:hover { background: var(--surface-2); color: var(--mc-green-hi); }
 
 /* Product Page */
-.pack-hero { padding: 40px 0; border-bottom: 1px solid var(--border); background: var(--hero-bg); animation: fadeUp 0.3s ease both; }
+.pack-hero {
+  position: relative; z-index: 35;
+  padding: 40px 0; border-bottom: 1px solid var(--border); background: var(--hero-bg); animation: fadeUp 0.3s ease both;
+}
 .pack-hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .pack-title-row { display: flex; align-items: center; gap: 22px; }
 .pack-title-row img { width: 92px; height: 92px; border-radius: 14px; flex-shrink: 0; }
@@ -1847,13 +1860,14 @@ a { color: inherit; text-decoration: none; }
 }
 .hf-font-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 16px; }
 .hf-font-item {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
   background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px;
-  padding: 11px 14px; transition: border-color 0.14s ease, transform 0.14s ease;
+  padding: 12px 14px; transition: border-color 0.14s ease, transform 0.14s ease;
 }
 .hf-font-item:hover { border-color: var(--mc-green-hi); transform: translateY(-1px); }
 .hf-font-name { font-weight: 800; font-size: 0.94rem; }
-.hf-font-base { font-size: 0.78rem; color: var(--muted); }
+.hf-font-preview { font-size: 1.05rem; color: var(--text); margin: 3px 0; }
+.hf-font-base { font-size: 0.76rem; color: var(--muted); }
 .hf-font-dl {
   padding: 6px 11px; border-radius: 6px; background: var(--mc-green); color: #fff;
   font-size: 0.78rem; font-weight: 800; text-transform: uppercase; flex-shrink: 0;
@@ -1924,8 +1938,10 @@ a { color: inherit; text-decoration: none; }
 .bug-input:focus, .bug-select:focus, .bug-textarea:focus { outline: 2px solid var(--mc-green-hi); border-color: transparent; }
 
 @media (max-width: 980px) {
-  .nav-links { display: none; }
-  .burger-btn { display: inline-flex; }
+  .saas-sidebar { transform: translateX(-100%); box-shadow: 8px 0 32px rgba(0,0,0,0.35); }
+  .saas-sidebar.open { transform: translateX(0); }
+  .mobile-topbar { display: flex; }
+  .app-shell { margin-left: 0; }
 }
 @media (max-width: 860px) {
   .detail-grid { grid-template-columns: 1fr; }
@@ -1933,9 +1949,7 @@ a { color: inherit; text-decoration: none; }
   .split-menu { left: 0; right: auto; }
 }
 @media (max-width: 580px) {
-  .container { padding: 0 15px; }
-  .header-search-form { width: 135px; }
-  .header-search-form:focus-within { width: 165px; }
+  .container { padding: 0 16px; }
   .carousel-card { flex: 0 0 340px; padding: 18px; gap: 16px; min-height: 170px; }
   .carousel-card img { width: 84px; height: 84px; }
   .carousel-viewport::before, .carousel-viewport::after { width: 42px; }
@@ -2425,9 +2439,9 @@ APP_JS = r"""
     syncPills("ed-filter", activeEd);
     syncPills("cat-filter", activeCat);
 
-    // Burger menu toggle
+    // Burger menu toggle for SaaS sidebar on mobile
     const burgerBtn = document.getElementById("burger-btn");
-    const mobileDrawer = document.getElementById("mobile-nav-drawer");
+    const mobileDrawer = document.getElementById("saas-sidebar");
     if (burgerBtn && mobileDrawer) {
       burgerBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -2540,31 +2554,33 @@ APP_JS = r"""
 
 
 def render_header(prefix: str) -> str:
-    nav_items = f"""
+    return f"""
+<header class="mobile-topbar">
+  <a href="{prefix}index.html" class="brand" style="padding:0;">MCTOOL <span class="brand-sub">Pinou007</span></a>
+  <button id="burger-btn" type="button" class="burger-btn" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+<aside id="saas-sidebar" class="saas-sidebar" aria-label="Navigation">
+  <div class="sidebar-top">
+    <a href="{prefix}index.html" class="brand">MCTOOL <span class="brand-sub">Pinou007</span></a>
+    <form class="header-search-form" action="{prefix}search.html" method="get" role="search">
+      {SVGS['search']}
+      <input class="header-search-input" type="search" name="q" data-i18n-placeholder="nav_search" placeholder="Search..." aria-label="Search">
+    </form>
+    <nav class="nav-links" aria-label="Categories">
+      <a class="nav-link" href="{prefix}index.html">{SVGS['all']}<span data-i18n="nav_home">Home</span></a>
       <a class="nav-link" href="{prefix}search.html?type=datapack">{SVGS['datapack']}<span data-i18n="nav_datapacks">Datapacks</span></a>
       <a class="nav-link" href="{prefix}search.html?type=texture">{SVGS['texture']}<span data-i18n="nav_textures">Texture Packs</span></a>
       <a class="nav-link" href="{prefix}search.html?type=plugin">{SVGS['plugin']}<span data-i18n="nav_plugins">Plugins</span></a>
       <a class="nav-link" href="{prefix}search.html?type=mod">{SVGS['mod']}<span data-i18n="nav_mods">Mods</span></a>
-      <a class="nav-link" href="{prefix}search.html?type=addon">{SVGS['addon']}<span data-i18n="nav_addons">Addons</span></a>"""
-    return f"""
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="{prefix}index.html" class="brand">EXTRASURVIVAL</a>
-    <nav class="nav-links" aria-label="Categories">
-      {nav_items}
+      <a class="nav-link" href="{prefix}search.html?type=addon">{SVGS['addon']}<span data-i18n="nav_addons">Addons</span></a>
     </nav>
-    <div class="header-actions">
-      <form class="header-search-form" action="{prefix}search.html" method="get" role="search">
-        {SVGS['search']}
-        <input class="header-search-input" type="search" name="q" data-i18n-placeholder="nav_search" placeholder="Search..." aria-label="Search">
-      </form>
-      <button id="burger-btn" type="button" class="burger-btn" aria-label="Menu" aria-expanded="false">☰</button>
-    </div>
   </div>
-  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation">
-    {nav_items}
-  </nav>
-</header>"""
+  <div class="sidebar-bottom">
+    <a class="nav-link" href="{prefix}bug-report.html">{SVGS['bug']}<span data-i18n="nav_bug">Report a Bug</span></a>
+    <a class="nav-link" href="https://pinou007.fr" target="_blank" rel="noopener noreferrer">{SVGS['globe']}<span>pinou007.fr</span></a>
+  </div>
+</aside>
+<div class="app-shell">"""
 
 
 def render_footer(prefix: str = "./") -> str:
@@ -2586,7 +2602,7 @@ def render_footer(prefix: str = "./") -> str:
   <div class="container">
     <div class="footer-top">
       <div class="footer-author">
-        <h3><a href="https://pinou007.fr" target="_blank" rel="noopener noreferrer" style="color:var(--mc-green-hi);">Pinou007 — pinou007.fr</a></h3>
+        <h3>MCTool — Pinou007</h3>
         <p data-i18n="author_bio">Creator of Minecraft datapacks, resource packs, and custom survival tools.</p>
       </div>
       <div class="social-links">
@@ -2594,8 +2610,9 @@ def render_footer(prefix: str = "./") -> str:
       </div>
     </div>
     <div class="footer-bottom">
-      <p data-i18n="footer_note" style="margin:0;">ExtraSurvival • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.</p>
+      <p data-i18n="footer_note" style="margin:0;">MCTool • Created by Pinou007 for Minecraft. Not affiliated with Mojang or Microsoft.</p>
       <div class="footer-controls">
+        <a href="https://pinou007.fr" target="_blank" rel="noopener noreferrer" class="nav-link" style="padding:6px 10px;">{SVGS['globe']}<span>pinou007.fr</span></a>
         <a href="{prefix}bug-report.html" class="nav-link" style="padding:6px 10px;">{SVGS['bug']}<span data-i18n="nav_bug">Report a Bug</span></a>
         <a href="{prefix}legal.html" class="nav-link" style="padding:6px 10px;" data-i18n="nav_legal">Terms &amp; Legal</a>
         <button id="theme-cycle" type="button" class="theme-cycle-btn" aria-label="Theme"></button>
@@ -2610,7 +2627,8 @@ def render_footer(prefix: str = "./") -> str:
       </div>
     </div>
   </div>
-</footer>"""
+</footer>
+</div>"""
 
 
 def render_filter_controls(drawer_open_default: bool = False) -> str:
@@ -2713,7 +2731,7 @@ def build_index_html() -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ExtraSurvival — Minecraft Datapacks &amp; Resource Packs</title>
+  <title>MCTool by Pinou007 — Minecraft Datapacks, Resource Packs &amp; Plugins</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -2786,7 +2804,7 @@ def build_search_html() -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Search — ExtraSurvival</title>
+  <title>Search — MCTool</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -2846,56 +2864,64 @@ def _build_product_page(item: dict, kind: str) -> str:
     readme_default = _build_localized_readme_html(item, "en")
     bug_href = f"../bug-report.html?pack={quote(title)}&type={quote(bug_type_param)}"
 
-    hf_trig = ' data-hf-trigger="1"' if item["id"] == "HyperFonts" else ""
-    split_download = f"""
-    <div class="split-dl" data-split-dl>
-      <a href="{cf_url}"{hf_trig} target="_blank" rel="noopener noreferrer" class="mc-btn split-main" data-i18n="btn_download_cf">Download on CurseForge</a>
-      <button type="button" class="mc-btn split-arrow" aria-haspopup="true" aria-expanded="false" aria-label="More platforms"><span>▾</span></button>
-      <div class="split-menu" role="menu">
-        <a href="{cf_url}"{hf_trig} target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['curseforge']}<span data-i18n="opt_curseforge">Download on CurseForge</span></a>
-        <a href="{mr_url}"{hf_trig} target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['modrinth']}<span data-i18n="opt_modrinth">Download on Modrinth</span></a>
-        <a href="{gh_url}"{hf_trig} target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['github']}<span data-i18n="opt_github">Download on GitHub</span></a>
-      </div>
-    </div>"""
-
     hf_modal_html = ""
+    hf_fonts_css = ""
     if item["id"] == "HyperFonts":
+        hf_fonts_css = '\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@500&family=Caveat:wght@600&family=Cinzel:wght@600&family=Fredoka:wght@500&family=Montserrat:wght@500&family=Orbitron:wght@600&family=Oxanium:wght@600&family=Patrick+Hand&family=Pixelify+Sans:wght@500&family=Playfair+Display:wght@500&family=Roboto:wght@500&family=Space+Grotesk:wght@500&display=swap">'
+        split_download = """
+    <button type="button" class="mc-btn" data-hf-trigger="1" data-i18n="btn_choose_font">Choose Font</button>"""
         hf_packs = [
-            ("HyperFonts AllInOne", "All 8 fonts bundled", "https://github.com/Pinou007/HyperFonts/releases/latest"),
-            ("HyperFonts MinecraftHD", "Pixelify Sans (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
-            ("HyperFonts PvP", "Oxanium (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
-            ("HyperFonts CyberHUD", "Orbitron (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
-            ("HyperFonts Roboto", "Roboto (Apache 2.0)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
-            ("HyperFonts Arial", "Arimo (Apache 2.0)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
-            ("HyperFonts Handwriting", "Patrick Hand (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
-            ("HyperFonts Rounded", "Fredoka (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
-            ("HyperFonts SpaceTech", "Space Grotesk (SIL OFL 1.1)", "https://github.com/Pinou007/HyperFonts/releases/latest"),
+            ("MinecraftHD", "Pixelify Sans", "Stefie Justprince (SIL OFL 1.1)", "'Pixelify Sans', sans-serif"),
+            ("Fantasy", "Cinzel", "Natanael Gama / Ndiscovered (SIL OFL 1.1)", "'Cinzel', serif"),
+            ("Brush", "Caveat", "Pablo Impallari & Cyreal (SIL OFL 1.1)", "'Caveat', cursive"),
+            ("Montserrat", "Montserrat", "Julieta Ulanovsky / ZkySky (SIL OFL 1.1)", "'Montserrat', sans-serif"),
+            ("Serif", "Playfair Display", "Claus Eggers Sørensen (SIL OFL 1.1)", "'Playfair Display', serif"),
+            ("PvP", "Oxanium", "Severin Meyer (SIL OFL 1.1)", "'Oxanium', sans-serif"),
+            ("CyberHUD", "Orbitron", "Matt McInerney (SIL OFL 1.1)", "'Orbitron', sans-serif"),
+            ("Roboto", "Roboto", "Christian Robertson / Google Fonts (Apache 2.0)", "'Roboto', sans-serif"),
+            ("Arial", "Arimo", "Steve Matteson / Google Fonts (Apache 2.0)", "'Arimo', sans-serif"),
+            ("Handwriting", "Patrick Hand", "Patrick Wagesreiter (SIL OFL 1.1)", "'Patrick Hand', cursive"),
+            ("Rounded", "Fredoka", "Milena Brandao / Hafonton (SIL OFL 1.1)", "'Fredoka', sans-serif"),
+            ("SpaceTech", "Space Grotesk", "Florian Karsten (SIL OFL 1.1)", "'Space Grotesk', sans-serif"),
         ]
         hf_items = "".join(
-            f'<div class="hf-font-item"><div><div class="hf-font-name">{html.escape(n)}</div>'
-            f'<div class="hf-font-base">{html.escape(b)}</div></div>'
-            f'<a href="{u}" target="_blank" rel="noopener noreferrer" class="hf-font-dl">Download</a></div>'
-            for n, b, u in hf_packs
+            f'<div class="hf-font-item">'
+            f'<div><div class="hf-font-name">{html.escape(n)}</div>'
+            f'<div class="hf-font-preview" style="font-family:{ff};">Minecraft 123 — Abc</div>'
+            f'<div class="hf-font-base">{html.escape(base)} — {html.escape(cred)}</div></div>'
+            f'<a href="../downloads/hyperfonts/HyperFonts-{n}.zip" download class="hf-font-dl">Download</a></div>'
+            for n, base, cred, ff in hf_packs
         )
         hf_modal_html = f"""
 <div id="hf-modal" class="hf-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="hf-modal-h">
   <div class="hf-modal">
     <div class="hf-modal-head">
-      <h3 id="hf-modal-h" data-i18n="hf_modal_title">Choose Your HyperFonts Pack</h3>
+      <h3 id="hf-modal-h" data-i18n="hf_modal_title">Choose Your HyperFonts Style</h3>
       <button id="hf-modal-close" type="button" class="hf-modal-close" aria-label="Close">✕</button>
     </div>
-    <p data-i18n="hf_modal_sub" style="margin:0;color:var(--muted);font-size:0.92rem;">Select the AllInOne bundle or an individual font style to download:</p>
+    <p data-i18n="hf_modal_sub" style="margin:0;color:var(--muted);font-size:0.92rem;">Preview each smoothed font live and download its .zip pack directly:</p>
     <div class="hf-font-grid">{hf_items}</div>
   </div>
 </div>"""
+    else:
+        split_download = f"""
+    <div class="split-dl" data-split-dl>
+      <a href="{cf_url}" target="_blank" rel="noopener noreferrer" class="mc-btn split-main" data-i18n="btn_download_cf">Download on CurseForge</a>
+      <button type="button" class="mc-btn split-arrow" aria-haspopup="true" aria-expanded="false" aria-label="More platforms"><span>▾</span></button>
+      <div class="split-menu" role="menu">
+        <a href="{cf_url}" target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['curseforge']}<span data-i18n="opt_curseforge">Download on CurseForge</span></a>
+        <a href="{mr_url}" target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['modrinth']}<span data-i18n="opt_modrinth">Download on Modrinth</span></a>
+        <a href="{gh_url}" target="_blank" rel="noopener noreferrer" role="menuitem">{SVGS['github']}<span data-i18n="opt_github">Download on GitHub</span></a>
+      </div>
+    </div>"""
 
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{title} — ExtraSurvival</title>
-  <link rel="stylesheet" href="../styles.css">
+  <title>{title} — MCTool</title>
+  <link rel="stylesheet" href="../styles.css">{hf_fonts_css}
 </head>
 <body>
 {render_header("../")}
@@ -2991,7 +3017,7 @@ def build_bug_report_html() -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Report a Bug — ExtraSurvival</title>
+  <title>Report a Bug — MCTool</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -3071,7 +3097,7 @@ def build_legal_html() -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conditions Générales &amp; Mentions Légales — ExtraSurvival</title>
+  <title>Conditions Générales &amp; Mentions Légales — MCTool</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -3115,6 +3141,123 @@ def build_legal_html() -> str:
 </html>"""
 
 
+def build_404_html(is_root: bool = False) -> str:
+    prefix = "/ExtraSurvival/site/" if is_root else "./"
+    css_href = "/ExtraSurvival/site/styles.css" if is_root else "./styles.css"
+    home_href = "/ExtraSurvival/site/index.html" if is_root else "./index.html"
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — MCTool</title>
+  <link rel="stylesheet" href="{css_href}">
+  <style>
+    .nf-wrap {{ max-width: 680px; margin: 56px auto; padding: 0 20px; text-align: center; }}
+    .nf-card {{ background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 36px 28px; }}
+    .nf-code {{ font-size: 3.2rem; font-weight: 900; color: var(--mc-green-hi); margin: 0 0 8px; line-height: 1; }}
+    .nf-title {{ font-size: 1.55rem; font-weight: 800; margin: 0 0 10px; }}
+    .nf-desc {{ color: var(--muted); margin: 0 0 24px; font-size: 1rem; }}
+    .nf-actions {{ display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }}
+    .nf-game-box {{ border-top: 1px solid var(--border); padding-top: 22px; }}
+    .nf-game-canvas {{
+      width: 100%; max-width: 560px; height: 170px; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 8px; display: block; margin: 12px auto 8px; cursor: pointer;
+    }}
+  </style>
+</head>
+<body>
+<div class="nf-wrap">
+  <div class="nf-card">
+    <p class="nf-code">404</p>
+    <h1 id="nf-title" class="nf-title">Page introuvable</h1>
+    <p id="nf-desc" class="nf-desc">Cette page n'existe pas ou a été déplacée.</p>
+    <div id="nf-actions" class="nf-actions">
+      <a id="nf-home" href="{home_href}" class="mc-btn">Retour à l'accueil</a>
+    </div>
+    <div class="nf-game-box">
+      <div style="display:flex;justify-content:space-between;max-width:560px;margin:0 auto;font-size:0.86rem;font-weight:700;color:var(--muted);">
+        <span>Block Jumper — Espace ou Clic pour sauter</span>
+        <span>Score : <strong id="nf-score" style="color:var(--mc-green-hi);">0</strong></span>
+      </div>
+      <canvas id="nf-game" class="nf-game-canvas" width="560" height="170"></canvas>
+    </div>
+  </div>
+</div>
+<script>
+(function() {{
+  var p = (window.location.pathname || "").toLowerCase();
+  var titleEl = document.getElementById("nf-title");
+  var descEl = document.getElementById("nf-desc");
+  var actEl = document.getElementById("nf-actions");
+  var homeEl = document.getElementById("nf-home");
+  if (window.location.hostname && window.location.hostname.indexOf("github.io") === -1 && window.location.protocol !== "file:") {{
+    homeEl.href = "/site/index.html";
+  }}
+  var m = p.match(/\\/(packs|datapacks|textures|plugins|mods)\\/([a-z0-9_-]+)(?:\\.html)?$/);
+  if (m) {{
+    var kind = m[1];
+    var slug = m[2];
+    var cfClass = "data-packs";
+    var label = "Pack introuvable";
+    if (kind === "textures") {{ cfClass = "texture-packs"; label = "Pack de textures introuvable"; }}
+    else if (kind === "plugins") {{ cfClass = "bukkit-plugins"; label = "Plugin introuvable"; }}
+    else if (kind === "mods") {{ cfClass = "mc-mods"; label = "Mod introuvable"; }}
+    titleEl.textContent = label + " (" + slug + ")";
+    descEl.textContent = "Ce contenu n'est pas disponible ici ou a été retiré. Vous pouvez le consulter directement sur CurseForge.";
+    var cfBtn = document.createElement("a");
+    cfBtn.href = "https://www.curseforge.com/minecraft/" + cfClass + "/" + encodeURIComponent(slug);
+    cfBtn.target = "_blank";
+    cfBtn.rel = "noopener noreferrer";
+    cfBtn.className = "mc-btn";
+    cfBtn.textContent = "Voir sur CurseForge";
+    actEl.insertBefore(cfBtn, homeEl);
+    homeEl.className = "mc-btn mc-btn-secondary";
+  }}
+
+  // Minimalist Block Jumper Canvas mini-game (zero emojis)
+  var cvs = document.getElementById("nf-game");
+  var ctx = cvs.getContext("2d");
+  var scoreEl = document.getElementById("nf-score");
+  var py = 122, vy = 0, jumping = false, obs = [], score = 0, speed = 4.2, dead = false, tick = 0;
+  function reset() {{ py = 122; vy = 0; jumping = false; obs = []; score = 0; speed = 4.2; dead = false; scoreEl.textContent = "0"; }}
+  function jump() {{ if (dead) {{ reset(); return; }} if (!jumping) {{ vy = -10.5; jumping = true; }} }}
+  document.addEventListener("keydown", function(e) {{ if (e.code === "Space" || e.code === "ArrowUp") {{ e.preventDefault(); jump(); }} }});
+  cvs.addEventListener("pointerdown", jump);
+  function loop() {{
+    ctx.clearRect(0, 0, cvs.width, cvs.height);
+    ctx.fillStyle = "#32363e";
+    ctx.fillRect(0, 150, cvs.width, 2);
+    if (!dead) {{
+      tick++;
+      vy += 0.56;
+      py += vy;
+      if (py >= 122) {{ py = 122; vy = 0; jumping = false; }}
+      if (tick % 75 === 0) {{ obs.push({{ x: cvs.width, w: 22, h: 24 + (tick % 14) }}); }}
+      for (var i = obs.length - 1; i >= 0; i--) {{
+        obs[i].x -= speed;
+        ctx.fillStyle = "#4b5563";
+        ctx.fillRect(obs[i].x, 150 - obs[i].h, obs[i].w, obs[i].h);
+        if (obs[i].x < 84 && obs[i].x + obs[i].w > 56 && py + 28 > 150 - obs[i].h) {{ dead = true; }}
+        if (obs[i].x + obs[i].w < 0) {{ obs.splice(i, 1); score++; speed = Math.min(8.5, 4.2 + score * 0.12); scoreEl.textContent = String(score); }}
+      }}
+    }} else {{
+      ctx.fillStyle = "#f0f2f5";
+      ctx.font = "bold 15px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Game Over — Cliquez ou Espace pour rejouer", cvs.width / 2, 75);
+    }}
+    ctx.fillStyle = "#52a535";
+    ctx.fillRect(56, py, 28, 28);
+    requestAnimationFrame(loop);
+  }}
+  loop();
+}})();
+</script>
+</body>
+</html>"""
+
+
 def main():
     ROOT.mkdir(parents=True, exist_ok=True)
     (ROOT / "packs").mkdir(parents=True, exist_ok=True)
@@ -3133,6 +3276,7 @@ def main():
     (ROOT / "search.html").write_text(build_search_html(), encoding="utf-8")
     (ROOT / "bug-report.html").write_text(build_bug_report_html(), encoding="utf-8")
     (ROOT / "legal.html").write_text(build_legal_html(), encoding="utf-8")
+    (ROOT / "404.html").write_text(build_404_html(is_root=False), encoding="utf-8")
 
     for p in PACKS:
         (ROOT / "packs" / f"{p['id'].lower()}.html").write_text(_build_product_page(p, "datapack"), encoding="utf-8")
@@ -3142,7 +3286,7 @@ def main():
         (ROOT / "plugins" / f"{pl['slug']}.html").write_text(_build_product_page(pl, "plugin"), encoding="utf-8")
 
     (WS_ROOT / "index.html").write_text(REDIRECT_HTML + "\n", encoding="utf-8")
-    (WS_ROOT / "404.html").write_text(REDIRECT_HTML + "\n", encoding="utf-8")
+    (WS_ROOT / "404.html").write_text(build_404_html(is_root=True), encoding="utf-8")
 
     print(f"Generated site/index.html, site/search.html, site/bug-report.html, {len(PACKS)} pack pages, {len(TEXTURES)} texture pages, {len(PLUGINS)} plugin pages ({len(LANGS)} langs)!")
 

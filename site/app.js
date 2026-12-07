@@ -271,9 +271,9 @@
     syncPills("ed-filter", activeEd);
     syncPills("cat-filter", activeCat);
 
-    // Burger menu toggle
+    // Burger menu toggle for SaaS sidebar on mobile
     const burgerBtn = document.getElementById("burger-btn");
-    const mobileDrawer = document.getElementById("mobile-nav-drawer");
+    const mobileDrawer = document.getElementById("saas-sidebar");
     if (burgerBtn && mobileDrawer) {
       burgerBtn.addEventListener("click", (e) => {
         e.stopPropagation();
